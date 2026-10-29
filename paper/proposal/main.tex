@@ -9,6 +9,12 @@
 \usepackage{url}
 \input{settings}
 
+% Enlarge reference entries while preserving the template heading and layout.
+\let\DynaLiteTheBibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \DynaLiteTheBibliography{#1}%
+  \fontsize{11pt}{13pt}\selectfont}
+
 \title{Decision-Relevant Computation in Cosmos Policy Planning\\
   \vspace{1em}
   \small{\normalfont UNIST AI50201 \ProjectType{} Project}}
