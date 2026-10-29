@@ -20,7 +20,7 @@ DynaLite — AI50201 proposal
 - 지혜님 역할은 원문을 유지하며 planning performance 표현만 action-selection consistency로 조정.
 - 참고문헌은 Cosmos Policy, Adaptive-WAM, Fast-WAM, DINO-WM 4편. 공식 arXiv·PMLR 서지 정보로 저자·출판 정보를 보완하고 본문에 모두 인용.
 - 변경 표시본에는 추가된 저자·본문 문장·인용과 DINO-WM 참고문헌 전체를 파란색으로 표시하고, 논문명 대문자 표기 수정도 빨간 취소선과 파란색으로 표시.
-- 정훈 이름(Jeonghoon Park)과 학과(Department of Computer Science and Engineering)는 변경 표시 없이 일반 검정색으로 정정.
+- 정훈 이름은 변경 표시본에서 Jeonghun을 빨간 취소선, Jeonghoon을 파란색으로 표시. 제출본에는 수정된 이름만 사용. 학과(Department of Computer Science and Engineering)는 변경 표시 없이 일반 검정색으로 정정.
 - 지혜님 작성자 이름·학과·이메일은 원문 유지.
 
 범위

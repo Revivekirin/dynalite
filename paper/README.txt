@@ -28,9 +28,10 @@ observations and action-selection consistency against the full-budget planner,
 rather than implying measured physical-robot task success. Jeonghoon's role
 follows the original structure with baseline implementation and runtime
 evaluation; Jihye's role has only the minimal consistency-wording change.
-Jeonghoon's name and Department of Computer Science and Engineering are
-corrected in normal black text, without change marks. Jihye's author header
-remains unchanged.
+The review marks the name correction from Jeonghun to Jeonghoon with a red
+strikethrough and a blue replacement. Department of Computer Science and
+Engineering is corrected in normal black text, without change marks.
+Clean PDFs use only the corrected name. Jihye's author header remains unchanged.
 
 template/ contains exactly the four files extracted from the supplied ZIP.
 Do not edit template/: make proposal changes under proposal/.

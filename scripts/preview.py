@@ -34,7 +34,7 @@ button[aria-pressed=true]{background:#142337;color:#fff}a{color:#285b87;text-dec
 iframe{display:block;width:100%;height:calc(100vh - 105px);border:0}#error{margin:0;background:#fff0eb;color:#8c2f16;padding:10px 22px;white-space:pre-wrap;max-height:180px;overflow:auto}
 footer{height:35px;padding:8px 22px;font-size:12px;color:#506476}a:focus-visible,button:focus-visible{outline:3px solid #d98c21;outline-offset:3px}
 </style>
-<header><strong>DynaLite / 제출본</strong><button data-person="jeonghoon" aria-pressed="true">정훈 제출본</button><button data-person="jihye" aria-pressed="false">지혜님 수정 추천본</button><button data-person="jihye_review" aria-pressed="false">지혜님 변경 표시본</button><a id="pdf-link" href="/pdf?person=jeonghoon" target="_blank" rel="noopener">PDF 열기 ↗</a><a href="/plan" target="_blank" rel="noopener">연구 계획 ↗</a><span id="status" role="status">컴파일 상태 확인 중</span><span id="review-legend" hidden>삭제: <span class="deleted">빨간 취소선</span> · 추가: <span class="added">파란색</span> · 이름/학과 정정은 변경 표시 제외</span></header>
+<header><strong>DynaLite / 제출본</strong><button data-person="jeonghoon" aria-pressed="true">정훈 제출본</button><button data-person="jihye" aria-pressed="false">지혜님 수정 추천본</button><button data-person="jihye_review" aria-pressed="false">지혜님 변경 표시본</button><a id="pdf-link" href="/pdf?person=jeonghoon" target="_blank" rel="noopener">PDF 열기 ↗</a><a href="/plan" target="_blank" rel="noopener">연구 계획 ↗</a><span id="status" role="status">컴파일 상태 확인 중</span><span id="review-legend" hidden>삭제: <span class="deleted">빨간 취소선</span> · 추가: <span class="added">파란색</span> · 학과 정정은 변경 표시 제외</span></header>
 <pre id="error" hidden></pre><iframe id="pdf" title="제출본 PDF"></iframe>
 <footer>paper/proposal/의 TeX·Bib 파일 저장 → 자동 컴파일 → PDF 갱신</footer>
 <script>
