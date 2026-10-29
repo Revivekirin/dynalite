@@ -44,7 +44,7 @@ Codex LaTeX 편집기에서는 `paper/proposal/` 폴더를 열어 편집. 위 �
 | 참고문헌 | `paper/proposal/references.bib` |
 | 참고문헌 변경 표시 | `paper/proposal/references_review.tex` — 서지 정보 변경 시 함께 갱신 |
 
-지혜님 원본 PDF의 제목과 초록을 기준으로 작성. 연구 목적을 반복하는 마지막 문단을 덜어내 초록은 세 문단으로 구성. 제목은 *Towards Efficient Planning with Video World Models*, 부제는 원문 그대로 `UNIST AI50201 Project`. 참고문헌은 Cosmos Policy, Adaptive-WAM, Fast-WAM, DINO-WM 4편으로 구성하며, 공식 서지 정보의 전체 저자와 본문 인용을 포함. DINO-WM은 이미지 복원 없이 시각적 특징을 예측해 planning을 수행하는 선행 사례로 초록에 한 문장 추가.
+지혜님 원본 PDF의 제목과 네 문단 초록을 기준으로 복원. 제목은 *Towards Efficient Planning with Video World Models*, 부제는 원문 그대로 `UNIST AI50201 Project`. 참고문헌은 Cosmos Policy, Adaptive-WAM, Fast-WAM, DINO-WM 4편으로 구성하며, 공식 서지 정보의 전체 저자와 본문 인용을 포함. DINO-WM은 이미지 복원 없이 시각적 특징을 예측해 planning을 수행하는 선행 사례로 초록에 한 문장 추가.
 
 최소 수정의 이유는 평가 범위 명확화. 기록된 ALOHA 관측을 활용하며, 실제 로봇 성공률 대신 전체 계산을 수행한 planner 대비 행동 선택의 일관성을 비교한다는 표현으로 조정. 정훈 개인 역할은 원문의 구조를 유지하며 baseline 구현·runtime 평가 중심으로 작성. 지혜님 역할은 평가 표현만 최소 수정.
 

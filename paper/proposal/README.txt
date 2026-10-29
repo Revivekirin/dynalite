@@ -14,7 +14,7 @@ DynaLite — AI50201 proposal
 - ../original/jihye.pdf: 마지막으로 전달받은 지혜님 PDF를 바이트 그대로 보존.
 - 제목: Towards Efficient Planning with Video World Models.
 - 부제: 원문 그대로 UNIST AI50201 Project. Custom 가정 및 settings.tex 제거.
-- 원문의 문장 대부분 유지. 연구 목적을 반복하는 마지막 문단을 덜어내 세 문단으로 구성하고, 변경 표시본에는 삭제한 문단을 빨간 취소선으로 표시. 기록된 ALOHA 관측을 사용한다는 범위와 DINO-WM의 특징 예측 기반 planning 사례 한 문장 추가.
+- 원문의 네 문단 초록과 문장 대부분 유지. 기록된 ALOHA 관측을 사용한다는 범위와 DINO-WM의 특징 예측 기반 planning 사례 한 문장 추가.
 - 실제 로봇 성공률 평가로 읽힐 수 있는 표현을 full-budget planner 대비 행동 선택 일관성으로 최소 수정.
 - 정훈 역할은 원문의 구조를 유지하며 baseline 구현·runtime 평가 중심으로 개인화.
 - 지혜님 역할은 원문을 유지하며 planning performance 표현만 action-selection consistency로 조정.
