@@ -1,8 +1,8 @@
 \paragraph{Description.}
-I will lead the analysis of intermediate future-state predictions and their relationship to action selection in Cosmos Policy.
+I will primarily focus on experimental design, implementation, and analysis of world-model inference in Cosmos Policy. My responsibilities include reproducing the baseline planning pipeline, profiling inference latency, and evaluating the relationship between intermediate denoising representations and action selection.
 
 \paragraph{Technical Contribution.}
-I will review relevant research, examine intermediate model outputs, and analyze how candidate-action rankings change with prediction effort. These analyses will help identify when additional computation changes the planner's choice and inform possible ways to reduce planning cost.
+I will implement intermediate latent and feature extraction from the world-model DiT and analyze their effects on downstream value estimation and action ranking. Based on these findings, I will investigate computation-efficient inference strategies, such as reducing denoising steps or adaptive early stopping, while evaluating the trade-off between computational cost and \Revision{planning performance}{action-selection consistency}.
 
 \paragraph{Collaboration Plan.}
-I will coordinate with Jeonghoon Park, who will lead baseline implementation and runtime evaluation. We will share code, configurations, and results through GitHub, agree on the interface between analysis and implementation, and jointly interpret the findings and prepare the report.
+I will collaborate with team members on baseline reproduction, efficient inference methods, and experimental evaluation. We will maintain a shared GitHub repository, coordinate implementation through regular discussions, and integrate our results into a unified evaluation pipeline.

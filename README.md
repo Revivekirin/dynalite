@@ -6,19 +6,20 @@ Cosmos Policy의 미래 예측 계산량과 행동 선택의 안정성을 분석
 
 - [최종 연구 계획 · Markdown](docs/research-plan.md)
 - [최종 연구 계획 · HTML](docs/research-plan.html) — 파일을 브라우저에서 열어 보기
-- [제출본 LaTeX](paper/proposal/main.tex) · [정훈 제출본](paper/proposal/jeonghoon.tex)
-- [지혜님 PDF](paper/pdf/jihye.pdf) · [정훈 PDF](paper/pdf/jeonghoon.pdf)
+- [정훈 제출본](paper/pdf/jeonghoon.pdf) · [지혜님 수정 추천본](paper/pdf/jihye.pdf) · [지혜님 변경 표시본](paper/pdf/jihye_review.pdf)
+- [정훈 LaTeX](paper/proposal/jeonghoon.tex) · [지혜님 LaTeX](paper/proposal/main.tex) · [변경 표시 LaTeX](paper/proposal/jihye_review.tex)
+- [지혜님 원본 PDF](paper/original/jihye.pdf) — 마지막으로 전달받은 파일을 그대로 보존
 - [원본 양식](paper/template/) — 제공된 ZIP을 그대로 압축 해제한 폴더
 
 ## 편집과 PDF 미리보기
 
-`paper/proposal/`의 파일을 수정하고 저장하면 두 제출본을 자동 컴파일하고 PDF 미리보기를 갱신.
+`paper/proposal/`의 파일을 수정하고 저장하면 세 버전을 자동 컴파일하고 PDF 미리보기를 갱신.
 
 ```bash
 python scripts/preview.py
 ```
 
-브라우저에서 <http://127.0.0.1:8765> 접속. 지혜님·정훈 버튼으로 제출본 전환. 같은 화면의 ‘연구 계획’ 링크로 HTML 열기. 종료는 `Ctrl+C`. 다른 포트는 `--port 8766`으로 지정.
+브라우저에서 <http://127.0.0.1:8765> 접속. 기본 화면은 정훈 제출본이며, 버튼으로 지혜님 수정 추천본·변경 표시본 전환. 같은 화면의 ‘연구 계획’ 링크로 HTML 열기. 종료는 `Ctrl+C`. 다른 포트는 `--port 8766`으로 지정.
 
 Python 3와 [Tectonic](https://tectonic-typesetting.github.io/en-US/install.html) 필요. 컴파일러 탐색 순서: `TECTONIC` 환경변수가 있으면 해당 실행 파일, 없으면 `PATH`의 `tectonic` 또는 `.tools/tectonic`. TeX 패키지는 첫 빌드 시 Tectonic이 받아 캐시하며, 모델·데이터 다운로드 기능은 없음.
 
@@ -30,7 +31,7 @@ TECTONIC=/path/to/tectonic python scripts/preview.py
 python scripts/preview.py --once
 ```
 
-결과: `paper/pdf/jihye.pdf`, `paper/pdf/jeonghoon.pdf`. 컴파일 성공 시 공유용 PDF도 갱신되므로 TeX 변경과 함께 커밋. 컴파일 오류가 발생하면 화면에 오류를 표시하고 마지막 정상 PDF 유지. 진단 로그가 있는 `build/`는 Git 추적 제외.
+결과: `paper/pdf/jeonghoon.pdf`, `paper/pdf/jihye.pdf`, `paper/pdf/jihye_review.pdf`. 컴파일 성공 시 공유용 PDF도 갱신되므로 TeX 변경과 함께 커밋. 컴파일 오류가 발생하면 화면에 오류를 표시하고 마지막 정상 PDF 유지. 진단 로그가 있는 `build/`는 Git 추적 제외.
 
 Codex LaTeX 편집기에서는 `paper/proposal/` 폴더를 열어 편집. 위 로컬 미리보기는 편집기의 내장 컴파일 지원 여부와 무관하게 사용 가능. Overleaf에서는 `paper/proposal/` 파일들을 업로드한 뒤 주 문서를 선택.
 
@@ -39,10 +40,14 @@ Codex LaTeX 편집기에서는 `paper/proposal/` 폴더를 열어 편집. 위 �
 | 공통 초록 | `paper/proposal/sections/abstract.tex` |
 | 지혜님 역할 | `paper/proposal/sections/role_jihye.tex` |
 | 정훈 역할 | `paper/proposal/sections/role_jeonghun.tex` |
-| 제출 유형 | `paper/proposal/settings.tex` — 현재 `Custom` 가정 |
+| 변경 표시 방식 | `paper/proposal/revisions.tex` — 빨간 취소선: 삭제, 파란색: 추가 |
 | 참고문헌 | `paper/proposal/references.bib` |
 
-원본 양식의 개인별 제출 안내에 따라 공통 초록과 개인별 이름·기여 부분을 분리. 역할 분담은 협의에 따라 수정 가능.
+지혜님 원본 PDF의 제목, 네 문단 초록, 참고문헌 3편을 기준으로 복원. 제목은 *Towards Efficient Planning with Video World Models*, 부제는 원문 그대로 `UNIST AI50201 Project`. 원본에 없던 참고문헌 저자 정보나 본문 인용은 추가하지 않음.
+
+최소 수정의 이유는 평가 범위 명확화. 기록된 ALOHA 관측을 활용하며, 실제 로봇 성공률 대신 전체 계산을 수행한 planner 대비 행동 선택의 일관성을 비교한다는 표현으로 조정. 정훈 개인 역할은 원문의 구조를 유지하며 baseline 구현·runtime 평가 중심으로 작성. 지혜님 역할은 평가 표현만 최소 수정.
+
+변경 표시본은 삭제를 빨간 취소선, 추가를 파란색으로 표시. 정훈의 이름(`Jeonghoon Park`)과 학과(`Department of Computer Science and Engineering`) 정정은 일반 검정색으로 반영하며, 지혜님 작성자 정보는 원문 유지. 원본 양식의 글꼴·여백·목록·참고문헌 스타일을 유지하고, 취소선용 `ulem`은 변경 표시본에만 사용.
 
 ## 저장소 범위
 

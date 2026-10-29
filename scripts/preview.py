@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the two proposals and refresh a local PDF preview when sources change."""
+"""Build the proposal variants and refresh a local PDF preview when sources change."""
 
 import argparse
 import hashlib
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "paper" / "proposal"
 BUILD = ROOT / "build" / "proposal"
 PDF_DIR = ROOT / "paper" / "pdf"
-DOCUMENTS = {"jihye": "main.tex", "jeonghoon": "jeonghoon.tex"}
+DOCUMENTS = {"jeonghoon": "jeonghoon.tex", "jihye": "main.tex", "jihye_review": "jihye_review.tex"}
 STATUS = {"building": False, "documents": {}}
 LOCK = threading.Lock()
 STOP = threading.Event()
@@ -30,16 +30,18 @@ PREVIEW = """<!doctype html>
 header{min-height:70px;display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:14px 22px;background:#fff;border-bottom:1px solid #d6dfe9}
 strong{margin-right:12px}button,a{font:inherit}button{border:1px solid #c8d3df;border-radius:7px;padding:7px 12px;background:#fff;cursor:pointer}
 button[aria-pressed=true]{background:#142337;color:#fff}a{color:#285b87;text-decoration:none}#status{color:#4b6075;font-size:13px}
+#review-legend{font-size:13px;color:#4b6075}.deleted{color:#bd2424;text-decoration:line-through}.added{color:#205cc5}
 iframe{display:block;width:100%;height:calc(100vh - 105px);border:0}#error{margin:0;background:#fff0eb;color:#8c2f16;padding:10px 22px;white-space:pre-wrap;max-height:180px;overflow:auto}
 footer{height:35px;padding:8px 22px;font-size:12px;color:#506476}a:focus-visible,button:focus-visible{outline:3px solid #d98c21;outline-offset:3px}
 </style>
-<header><strong>DynaLite / 제출본</strong><button data-person="jihye" aria-pressed="true">지혜님</button><button data-person="jeonghoon" aria-pressed="false">정훈</button><a id="pdf-link" href="/pdf?person=jihye" target="_blank" rel="noopener">PDF 열기 ↗</a><a href="/plan" target="_blank" rel="noopener">연구 계획 ↗</a><span id="status" role="status">컴파일 상태 확인 중</span></header>
+<header><strong>DynaLite / 제출본</strong><button data-person="jeonghoon" aria-pressed="true">정훈 제출본</button><button data-person="jihye" aria-pressed="false">지혜님 수정 추천본</button><button data-person="jihye_review" aria-pressed="false">지혜님 변경 표시본</button><a id="pdf-link" href="/pdf?person=jeonghoon" target="_blank" rel="noopener">PDF 열기 ↗</a><a href="/plan" target="_blank" rel="noopener">연구 계획 ↗</a><span id="status" role="status">컴파일 상태 확인 중</span><span id="review-legend" hidden>삭제: <span class="deleted">빨간 취소선</span> · 추가: <span class="added">파란색</span> · 이름/학과 정정은 변경 표시 제외</span></header>
 <pre id="error" hidden></pre><iframe id="pdf" title="제출본 PDF"></iframe>
 <footer>paper/proposal/의 TeX·Bib 파일 저장 → 자동 컴파일 → PDF 갱신</footer>
 <script>
-let person='jihye',shown='',latest=null;
+let person='jeonghoon',shown='',latest=null;
 const pdf=document.querySelector('#pdf'),status=document.querySelector('#status'),error=document.querySelector('#error');
 function render(){
+ document.querySelector('#review-legend').hidden=person!=='jihye_review';
  if(!latest)return;
  const doc=latest.documents[person]||{};
  document.querySelector('#pdf-link').href='/pdf?person='+person;
@@ -153,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/research-plan.md":
             self.send_file(ROOT / "docs" / "research-plan.md", "text/plain; charset=utf-8")
         elif url.path == "/pdf":
-            person = parse_qs(url.query).get("person", ["jihye"])[0]
+            person = parse_qs(url.query).get("person", ["jeonghoon"])[0]
             if person not in DOCUMENTS:
                 self.send_error(404)
                 return
@@ -186,7 +188,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--once", action="store_true", help="Build both PDFs once and exit")
+    parser.add_argument("--once", action="store_true", help="Build all PDF variants once and exit")
     parser.add_argument("--port", type=int, default=8765, help="Loopback preview port (default: 8765)")
     args = parser.parse_args()
     compiler = find_compiler()

@@ -39,12 +39,12 @@
 \usepackage{lipsum}
 
 \newcommand{\note}[1]{\textcolor{blue}{{#1}}}
-\input{settings}
+\input{revisions}
 
 \title{
-  Decision-Relevant Computation in Cosmos Policy Planning \\
+  Towards Efficient Planning with Video World Models \\
   \vspace{1em}
-  \small{\normalfont UNIST AI50201 \ProjectType{} Project}  % Select one and delete the other
+  \small{\normalfont UNIST AI50201 Project}
 }
 
 \ifdefined\JeonghunSubmission
@@ -66,6 +66,11 @@
 \begin{document}
 
 \maketitle
+
+\ifdefined\ShowChanges
+\noindent{\small \textcolor{red}{\sout{Removed}}\quad
+\textcolor{blue}{Added}}\par
+\fi
 
 % \begin{abstract}
 %   Required for final report
@@ -98,6 +103,7 @@
 \fi
 
 % acl.sty already selects acl_natbib; avoid a duplicate BibTeX declaration.
+\nocite{*}
 \bibliography{references}
 
 \end{document}
