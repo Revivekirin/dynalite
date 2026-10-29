@@ -13,10 +13,10 @@ the evaluation-scope recommendations and bibliography corrections below.
 
 The title is Towards Efficient Planning with Video World Models.
 The original subtitle is UNIST AI50201 Project, without a Custom assumption.
-The four references are Cosmos Policy, Adaptive-WAM, Fast-WAM, and Value
-Equivalence, with full authors and publication metadata verified from official
-arXiv/NeurIPS records. All four are cited in the abstract. No settings.tex is needed.
-The review marks added authors, the new entry, and in-text citations in blue;
+The three references are Cosmos Policy, Adaptive-WAM, and Fast-WAM, with full
+authors and publication metadata verified from official arXiv records.
+All three are cited in the abstract. No settings.tex is needed.
+The review marks added authors and in-text citations in blue;
 title capitalization corrections also show the original text in red strikethrough.
 When changing references.bib, update references_review.tex to match its accepted
 ACL BibTeX output. Clean submissions use the unmodified bibliography style directly.
