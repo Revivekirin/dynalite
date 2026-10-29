@@ -1,57 +1,101 @@
 \documentclass{article}
+
 \usepackage[final]{acl}
+
+% Standard package includes
 \usepackage{times}
 \usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
 \usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
 \usepackage[utf8]{inputenc}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
 \usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
 \usepackage{inconsolata}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
 \usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{lipsum}
+
+\newcommand{\note}[1]{\textcolor{blue}{{#1}}}
 \input{settings}
 
-% Enlarge reference entries while preserving the template heading and layout.
-\let\DynaLiteTheBibliography\thebibliography
-\renewcommand{\thebibliography}[1]{%
-  \DynaLiteTheBibliography{#1}%
-  \fontsize{11pt}{13pt}\selectfont}
-
-\title{Decision-Relevant Computation in Cosmos Policy Planning\\
+\title{
+  Decision-Relevant Computation in Cosmos Policy Planning \\
   \vspace{1em}
-  \small{\normalfont UNIST AI50201 \ProjectType{} Project}}
+  \small{\normalfont UNIST AI50201 \ProjectType{} Project}  % Select one and delete the other
+}
 
 \ifdefined\JeonghunSubmission
-\author{Jeonghoon Park\\
-  Department of Computer Science and Engineering\\
-  UNIST\\
-  \texttt{hoonably@unist.ac.kr}}
+\author{
+  Jeonghoon Park \\
+  Department of Computer Science and Engineering \\
+  UNIST \\
+  \texttt{hoonably@unist.ac.kr} \\
+}
 \else
-\author{Jihye Kim\\
-  Graduate School of Artificial Intelligence\\
-  UNIST\\
-  \texttt{rvqilin26@unist.ac.kr}}
+\author{
+  Jihye Kim \\
+  Graduate School of Artificial Intelligence \\
+  UNIST \\
+  \texttt{rvqilin26@unist.ac.kr} \\
+}
 \fi
 
 \begin{document}
+
 \maketitle
+
+% \begin{abstract}
+%   Required for final report
+% \end{abstract}
+
+
+
 \begin{abstract}
 \input{sections/abstract}
 \end{abstract}
 
-\noindent\begin{minipage}{\linewidth}
 \section{Team Organization}
-\noindent\textbf{Team Name:} DynaLite\\[3pt]
-\textbf{Team Leader:} Jihye Kim, 20265503\\
-\mbox{\texttt{rvqilin26@unist.ac.kr}}\\[3pt]
-\textbf{Team Member:} Jeonghoon Park, 20265541\\
-\mbox{\texttt{hoonably@unist.ac.kr}}
-\end{minipage}
+\begin{itemize}
+    \item \textbf{Team Name}: DynaLite
+    \item \textbf{Team Leader}: Jihye Kim, 20265503, rvqilin26@unist.ac.kr
+    \item \textbf{Team Members}:
+    \begin{itemize}
+        \item [–] Jeonghoon Park, 20265541, hoonably@unist.ac.kr
+    \end{itemize}
+\end{itemize}
 
 \section{Your Role in Contributing to the Project}
+
 \ifdefined\JeonghunSubmission
 \input{sections/role_jeonghun}
 \else
 \input{sections/role_jihye}
 \fi
 
+% acl.sty already selects acl_natbib; avoid a duplicate BibTeX declaration.
 \bibliography{references}
+
 \end{document}
