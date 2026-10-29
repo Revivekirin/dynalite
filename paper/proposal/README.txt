@@ -43,6 +43,7 @@ Codex LaTeX 편집기 또는 Overleaf에서 main.tex를 주 문서로 선택.
 
 원본 ZIP의 acl.sty와 acl_natbib.bst는 그대로 사용.
 글꼴·크기·여백·목록 구조 유지. ulem은 변경 표시본의 취소선에만 사용.
+세 버전 모두 초록 뒤의 단 나눔으로 Team Organization을 오른쪽 단 맨 위에서 시작.
 공유 Git 저장소에는 이 폴더를 paper/proposal/ 아래에 배치하는 구성 권장.
 체크포인트·데이터셋·raw 로그는 저장소 외부 보관.
 

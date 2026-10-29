@@ -48,7 +48,7 @@ Codex LaTeX 편집기에서는 `paper/proposal/` 폴더를 열어 편집. 위 �
 
 최소 수정의 이유는 평가 범위 명확화. 기록된 ALOHA 관측을 활용하며, 실제 로봇 성공률 대신 전체 계산을 수행한 planner 대비 행동 선택의 일관성을 비교한다는 표현으로 조정. 정훈 개인 역할은 원문의 구조를 유지하며 baseline 구현·runtime 평가 중심으로 작성. 지혜님 역할은 평가 표현만 최소 수정.
 
-변경 표시본은 삭제를 빨간 취소선, 추가를 파란색으로 표시. 정훈의 이름(`Jeonghoon Park`)과 학과(`Department of Computer Science and Engineering`) 정정은 일반 검정색으로 반영하며, 지혜님 작성자 정보는 원문 유지. 원본 양식의 글꼴·여백·목록·참고문헌 스타일을 유지하고, 취소선용 `ulem`은 변경 표시본에만 사용.
+변경 표시본은 삭제를 빨간 취소선, 추가를 파란색으로 표시. 정훈의 이름(`Jeonghoon Park`)과 학과(`Department of Computer Science and Engineering`) 정정은 일반 검정색으로 반영하며, 지혜님 작성자 정보는 원문 유지. 원본 양식의 글꼴·여백·목록·참고문헌 스타일을 유지하고, 취소선용 `ulem`은 변경 표시본에만 사용. 세 버전 모두 초록 뒤에 단 나눔을 넣어 `1 Team Organization`을 오른쪽 단 맨 위에서 시작.
 
 ## 저장소 범위
 

@@ -36,8 +36,10 @@ template/ contains exactly the four files extracted from the supplied ZIP.
 Do not edit template/: make proposal changes under proposal/.
 TEMPLATE_SOURCE.json records original archive and file hashes.
 The original acl.sty and acl_natbib.bst are used unchanged in proposal/.
-Preserve the template's typography, spacing, and list structures; edit only
-content. Do not change formatting to force a page count. The ulem package is
+Preserve the template's typography, spacing, and list structures. The requested
+column break after the abstract starts Team Organization at the top of the
+right column in all three versions. Do not change formatting to force a page count.
+The ulem package is
 loaded only for strikethrough in the change-marked review PDF.
 
 Compiled PDFs are generated under paper/pdf/:
