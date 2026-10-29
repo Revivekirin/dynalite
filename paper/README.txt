@@ -2,7 +2,7 @@ DynaLite proposal sources
 
 proposal/ contains the revised, editable submission.
   main.tex: Jihye Kim
-  jeonghun.tex: Jeonghun Park
+  jeonghun.tex: Jeonghoon Park
   sections/abstract.tex: shared scientific scope
   settings.tex: course category (Custom assumed)
 
