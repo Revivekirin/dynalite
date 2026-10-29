@@ -1,8 +1,10 @@
 DynaLite proposal sources
 
 original/jihye.pdf is a byte-for-byte copy of Jihye's latest supplied PDF.
-proposal/ restores that document's title and four-paragraph abstract, with
+proposal/ preserves that document's title and most abstract wording, with
 the evaluation-scope recommendations and bibliography corrections below.
+The repeated concluding paragraph is omitted from the clean three-paragraph
+abstract and shown as a red strikethrough in the review.
   jeonghoon.tex: Jeonghoon Park's individual submission
   main.tex: clean recommendation for Jihye Kim
   jihye_review.tex: the same recommendation with visible changes
