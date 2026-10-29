@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "paper" / "proposal"
 BUILD = ROOT / "build" / "proposal"
 PDF_DIR = ROOT / "paper" / "pdf"
-DOCUMENTS = {"jihye": "main.tex", "jeonghun": "jeonghun.tex"}
+DOCUMENTS = {"jihye": "main.tex", "jeonghoon": "jeonghoon.tex"}
 STATUS = {"building": False, "documents": {}}
 LOCK = threading.Lock()
 STOP = threading.Event()
@@ -33,7 +33,7 @@ button[aria-pressed=true]{background:#142337;color:#fff}a{color:#285b87;text-dec
 iframe{display:block;width:100%;height:calc(100vh - 105px);border:0}#error{margin:0;background:#fff0eb;color:#8c2f16;padding:10px 22px;white-space:pre-wrap;max-height:180px;overflow:auto}
 footer{height:35px;padding:8px 22px;font-size:12px;color:#506476}a:focus-visible,button:focus-visible{outline:3px solid #d98c21;outline-offset:3px}
 </style>
-<header><strong>DynaLite / 제출본</strong><button data-person="jihye" aria-pressed="true">지혜님</button><button data-person="jeonghun" aria-pressed="false">정훈</button><a id="pdf-link" href="/pdf?person=jihye" target="_blank" rel="noopener">PDF 열기 ↗</a><a href="/plan" target="_blank" rel="noopener">연구 계획 ↗</a><span id="status" role="status">컴파일 상태 확인 중</span></header>
+<header><strong>DynaLite / 제출본</strong><button data-person="jihye" aria-pressed="true">지혜님</button><button data-person="jeonghoon" aria-pressed="false">정훈</button><a id="pdf-link" href="/pdf?person=jihye" target="_blank" rel="noopener">PDF 열기 ↗</a><a href="/plan" target="_blank" rel="noopener">연구 계획 ↗</a><span id="status" role="status">컴파일 상태 확인 중</span></header>
 <pre id="error" hidden></pre><iframe id="pdf" title="제출본 PDF"></iframe>
 <footer>paper/proposal/의 TeX·Bib 파일 저장 → 자동 컴파일 → PDF 갱신</footer>
 <script>
@@ -165,13 +165,15 @@ class Handler(BaseHTTPRequestHandler):
         if not path.is_file():
             self.send_error(404, "File is not ready")
             return
-        self.send_payload(path.read_bytes(), mime)
+        self.send_payload(path.read_bytes(), mime, path.name if mime == "application/pdf" else None)
 
-    def send_payload(self, payload, mime):
+    def send_payload(self, payload, mime, filename=None):
         self.send_response(200)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
+        if filename:
+            self.send_header("Content-Disposition", f'inline; filename="{filename}"')
         self.end_headers()
         try:
             self.wfile.write(payload)

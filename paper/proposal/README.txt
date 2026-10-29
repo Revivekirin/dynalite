@@ -2,7 +2,7 @@ DynaLite — AI50201 proposal
 
 제출 대상
 - main.tex: 지혜님 개인 제출본
-- jeonghun.tex: 정훈님 개인 제출본
+- jeonghoon.tex: 정훈님 개인 제출본
 - sections/abstract.tex: 두 제출본이 공유하는 초록
 - sections/role_*.tex: 개인별 역할
 - settings.tex: Custom/Default 분류 설정. 현재 Custom으로 가정.
@@ -17,10 +17,10 @@ DynaLite — AI50201 proposal
 
 편집 및 빌드
 Codex LaTeX 편집기 또는 Overleaf에서 main.tex를 주 문서로 선택.
-정훈님 제출본은 jeonghun.tex를 주 문서로 선택.
+정훈님 제출본은 jeonghoon.tex를 주 문서로 선택.
 로컬 TeX Live 설치 시:
   latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-  latexmk -pdf -interaction=nonstopmode -halt-on-error jeonghun.tex
+  latexmk -pdf -interaction=nonstopmode -halt-on-error jeonghoon.tex
 
 원본 ZIP의 acl.sty와 acl_natbib.bst는 그대로 사용.
 공유 Git 저장소에는 이 폴더를 paper/proposal/ 아래에 배치하는 구성 권장.

@@ -6,8 +6,8 @@ Cosmos Policy의 미래 예측 계산량과 행동 선택의 안정성을 분석
 
 - [최종 연구 계획 · Markdown](docs/research-plan.md)
 - [최종 연구 계획 · HTML](docs/research-plan.html) — 파일을 브라우저에서 열어 보기
-- [제출본 LaTeX](paper/proposal/main.tex) · [정훈 제출본](paper/proposal/jeonghun.tex)
-- [지혜님 PDF](paper/pdf/jihye.pdf) · [정훈 PDF](paper/pdf/jeonghun.pdf)
+- [제출본 LaTeX](paper/proposal/main.tex) · [정훈 제출본](paper/proposal/jeonghoon.tex)
+- [지혜님 PDF](paper/pdf/jihye.pdf) · [정훈 PDF](paper/pdf/jeonghoon.pdf)
 - [원본 양식](paper/template/) — 제공된 ZIP을 그대로 압축 해제한 폴더
 
 ## 편집과 PDF 미리보기
@@ -30,7 +30,7 @@ TECTONIC=/path/to/tectonic python scripts/preview.py
 python scripts/preview.py --once
 ```
 
-결과: `paper/pdf/jihye.pdf`, `paper/pdf/jeonghun.pdf`. 컴파일 성공 시 공유용 PDF도 갱신되므로 TeX 변경과 함께 커밋. 컴파일 오류가 발생하면 화면에 오류를 표시하고 마지막 정상 PDF 유지. 진단 로그가 있는 `build/`는 Git 추적 제외.
+결과: `paper/pdf/jihye.pdf`, `paper/pdf/jeonghoon.pdf`. 컴파일 성공 시 공유용 PDF도 갱신되므로 TeX 변경과 함께 커밋. 컴파일 오류가 발생하면 화면에 오류를 표시하고 마지막 정상 PDF 유지. 진단 로그가 있는 `build/`는 Git 추적 제외.
 
 Codex LaTeX 편집기에서는 `paper/proposal/` 폴더를 열어 편집. 위 로컬 미리보기는 편집기의 내장 컴파일 지원 여부와 무관하게 사용 가능. Overleaf에서는 `paper/proposal/` 파일들을 업로드한 뒤 주 문서를 선택.
 

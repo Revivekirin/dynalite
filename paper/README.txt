@@ -2,7 +2,7 @@ DynaLite proposal sources
 
 proposal/ contains the revised, editable submission.
   main.tex: Jihye Kim
-  jeonghun.tex: Jeonghoon Park
+  jeonghoon.tex: Jeonghoon Park
   sections/abstract.tex: shared scientific scope
   settings.tex: course category (Custom assumed)
 
@@ -14,7 +14,7 @@ Preserve the template's typography, spacing, and list structures; edit only
 content and citations. Do not change formatting to force a page count.
 
 Compiled PDFs are generated under paper/pdf/jihye.pdf and
-paper/pdf/jeonghun.pdf and shared alongside their sources.
+paper/pdf/jeonghoon.pdf and shared alongside their sources.
 Run python scripts/preview.py from the repository root for live updates.
 The original template includes the bibliography style; proposal/main.tex
 does not declare it twice.
