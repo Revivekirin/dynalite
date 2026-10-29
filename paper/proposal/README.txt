@@ -10,7 +10,7 @@ DynaLite — AI50201 proposal
 범위
 - 공개 ALOHA base-policy + rollout-refined planning checkpoint의 오프라인 분석.
 - 실제 로봇 사용 계획 제외.
-- RoboCasa 성공률 평가는 해당 환경의 전용 checkpoint를 사용하는 별도 보조 실험.
+- 제출본은 ALOHA 오프라인 분석에 집중. RoboCasa의 1-step 결과는 선행연구 설명에만 사용.
 - 최종 계산의 행동 순위는 비교 기준이며 실제 행동 품질의 정답으로 간주하지 않음.
 - 규칙 개발/평가 episode 분리는 중단 기준의 검증을 위한 것. 기존 checkpoint가 공개 데모를 학습에 사용했으므로, 이 분리만으로 pretrained 모델의 미관측 환경 일반화를 주장하지 않음.
 - 역할 분담은 초안 기준: 지혜님 — 중간 표현·value/ranking 분석, 정훈님 — baseline·runtime·통제 평가. 팀 협의에 맞춰 role 파일에서 수정 가능.
