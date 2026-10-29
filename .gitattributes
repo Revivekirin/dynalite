@@ -1,0 +1,4 @@
+# Preserve the supplied template and its style files byte-for-byte.
+paper/template/** -whitespace linguist-vendored
+paper/proposal/acl.sty -whitespace linguist-vendored
+paper/proposal/acl_natbib.bst -whitespace linguist-vendored

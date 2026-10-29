@@ -1,0 +1,113 @@
+\documentclass{article}
+
+\usepackage[final]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{lipsum}
+
+\newcommand{\note}[1]{\textcolor{blue}{{#1}}}
+
+\title{
+  Title of your project \\
+  \vspace{1em}
+  \small{\normalfont UNIST AI50201 \{Custom, Default\} Project}  % Select one and delete the other
+}
+
+\author{
+  Name \\
+  Graduate School of Artificial Intelligence \\
+  UNIST \\
+  \texttt{name@unist.ac.kr} \\
+  % Examples of more authors
+%   \And
+%   Name \\
+%   Department of Computer Science \\
+%   Stanford University \\
+%   \texttt{name@stanford.edu} \\
+%   \And
+%   Name \\
+%   Department of Computer Science \\
+%   Stanford University \\
+%   \texttt{name@stanford.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+% \begin{abstract}
+%   Required for final report
+% \end{abstract}
+
+
+\note{This template is built on ACL* pub template template\footnote{\url{https://github.com/acl-org/acl-style-files?tab=readme-ov-file}} and provided for your convenience.}
+\note{Please note that the content of this template basically follows the proposal template provided in the Stanford NLP course.}
+
+\begin{abstract}
+    \textit{Please describe the abstract of your proposal for both cases -- when choosing the default project and when choosing a custom project.Note that each team member need to submit this individually, and it is acceptable if the contents differ slightly.}
+\end{abstract}
+
+\section{Team Organization}
+\begin{itemize}
+    \item \textbf{Team Name}: [Enter your team name here]
+    \item \textbf{Team Leader}: [Name, Student ID, Email]
+    \item \textbf{Team Members}:
+    \begin{itemize}
+        \item [–] [Student Name 1], [Student ID 1], [Email 1]
+        \item [–] [Student Name 2], [Student ID 2], [Email 2]
+        \item [–] [Student Name 3], [Student ID 3], [Email 3]
+    \end{itemize}
+\end{itemize}
+
+\section{Your Role in Contributing to the Project}
+
+\paragraph{Description.}
+Briefly describe your specific role and responsibilities within the team.  
+What part(s) of the project are you primarily in charge of (e.g., data collection, model implementation, experimental design, analysis, etc.)?  
+
+
+\paragraph{Technical Contribution.}
+Explain what technical or conceptual component you will personally contribute.  
+For example, are you implementing a new model module, designing a novel evaluation strategy, or improving an existing baseline?  
+
+\paragraph{Collaboration Plan.}
+If applicable, outline how you plan to collaborate with other team members.  
+How will you integrate your part into the overall system, and what checkpoints or communication channels will you use (e.g., GitHub, Slack, shared notebooks)?
+
+\bibliographystyle{acl_natbib}
+\bibliography{references}
+
+\end{document}

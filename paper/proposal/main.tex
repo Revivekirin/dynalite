@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{url}
+\input{settings}
+
+\title{Decision-Relevant Computation in Cosmos Policy Planning\\
+  \vspace{1em}
+  \small{\normalfont UNIST AI50201 \ProjectType{} Project}}
+
+\ifdefined\JeonghunSubmission
+\author{Jeonghun Park\\
+  Graduate School of Artificial Intelligence\\
+  UNIST\\
+  \texttt{hoonably@unist.ac.kr}}
+\else
+\author{Jihye Kim\\
+  Graduate School of Artificial Intelligence\\
+  UNIST\\
+  \texttt{rvqilin26@unist.ac.kr}}
+\fi
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\noindent\begin{minipage}{\linewidth}
+\section{Team Organization}
+\noindent\textbf{Team Name:} DynaLite\\[3pt]
+\textbf{Team Leader:} Jihye Kim, 20265503\\
+\mbox{\texttt{rvqilin26@unist.ac.kr}}\\[3pt]
+\textbf{Team Member:} Jeonghun Park, 20265541\\
+\mbox{\texttt{hoonably@unist.ac.kr}}
+\end{minipage}
+
+\section{Your Role in Contributing to the Project}
+\ifdefined\JeonghunSubmission
+\input{sections/role_jeonghun}
+\else
+\input{sections/role_jihye}
+\fi
+
+\bibliography{references}
+\end{document}

@@ -1,0 +1,18 @@
+DynaLite proposal sources
+
+proposal/ contains the revised, editable submission.
+  main.tex: Jihye Kim
+  jeonghun.tex: Jeonghun Park
+  sections/abstract.tex: shared scientific scope
+  settings.tex: course category (Custom assumed)
+
+template/ contains exactly the four files extracted from the supplied ZIP.
+Do not edit template/: make proposal changes under proposal/.
+TEMPLATE_SOURCE.json records original archive and file hashes.
+The original acl.sty and acl_natbib.bst are used unchanged in proposal/.
+
+Compiled PDFs are generated under paper/pdf/jihye.pdf and
+paper/pdf/jeonghun.pdf and shared alongside their sources.
+Run python scripts/preview.py from the repository root for live updates.
+The original template includes the bibliography style; proposal/main.tex
+does not declare it twice.

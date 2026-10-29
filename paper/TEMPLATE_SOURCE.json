@@ -1,0 +1,14 @@
+{
+  "archive_name": "DL___Default_project_abstract.zip",
+  "archive_sha256": "502869c8350a92bd1ed6f898d7b0b3bb398a8a20389c0157e8c281a66aa67f5d",
+  "extracted_files_sha256": {
+    "acl.sty": "57ec5021756530bd01dab30657a3ca88bd20b1fd5694122b7f0daa9cfaa3e3ac",
+    "references.bib": "f0c9fdac2f0223b38d02afe2eaa42c1df6f87ddb7c3590df41871ae023eb76c3",
+    "main.tex": "ae40aa3326a24e90bc8997da46b288ffd86854ca37a488ec4694ec4dd9445022",
+    "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c"
+  },
+  "proposal_style_files_unchanged": [
+    "acl.sty",
+    "acl_natbib.bst"
+  ]
+}

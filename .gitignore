@@ -1,0 +1,29 @@
+# Local compiler, environment, and generated documents
+.tools/
+.venv/
+__pycache__/
+build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Research assets stay outside Git
+data/
+datasets/
+models/
+checkpoints/
+runs/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+.env
+.env.*
+!.env.example
+.DS_Store

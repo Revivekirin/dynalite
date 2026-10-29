@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DynaLite: Cosmos Policy의 행동 선택에 필요한 미래 예측 계산량을 분석하는 6주 연구 진행안.">
+<title>DynaLite · 연구 진행안</title>
+<style>
+:root{color-scheme:light;--ink:#172e3d;--muted:#596c78;--line:#dce5e8;--paper:#fff;--bg:#f4f6f7;--accent:#146e67;--tint:#edf6f3;--nav:#153542}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}a{color:#156a73;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#0b444a}a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid #e2ad40;outline-offset:4px}p{margin:0 0 17px}strong{font-weight:700}ul,ol{margin:10px 0 18px;padding-left:21px}li{padding-left:3px;margin:7px 0}.topbar{background:var(--nav);color:#fff}.bar-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:17px 28px;gap:20px}.brand{font-size:20px;font-weight:760;letter-spacing:-.7px}.brand small{font-size:11px;font-weight:500;letter-spacing:1.2px;color:#a7c4ca;margin-left:13px}.team{font-size:12px;color:#c1d6db}.page{max-width:1160px;margin:0 auto;padding:38px 28px 56px}.hero{position:relative;border:1px solid var(--line);border-radius:17px;background:var(--paper);padding:35px 38px 24px;box-shadow:0 6px 24px #1c3a4610;overflow:hidden}.hero:before{content:"";position:absolute;width:8px;left:0;top:0;bottom:0;background:var(--accent)}h1{font-size:16px;color:var(--muted);letter-spacing:-.3px;margin:0 0 13px;font-weight:600}.hero>p:first-of-type{font-size:13px;color:var(--muted);line-height:1.9}.hero blockquote{padding:0;margin:25px 0 24px;border:0;font-size:clamp(23px,3vw,32px);font-weight:750;line-height:1.6;letter-spacing:-1px}.hero blockquote p{margin:0}.hero>p:last-child{margin-bottom:0;font-size:14px;max-width:930px}.quicknav{display:flex;flex-wrap:wrap;gap:8px;margin:23px 0 27px}.quicknav a{padding:7px 13px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:1.5;color:var(--muted);text-decoration:none}.quicknav a:hover{border-color:var(--accent);color:var(--accent)}.sections{display:grid;gap:22px}.section{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:26px 30px}.section>:last-child{margin-bottom:0}.section-heading{display:flex;align-items:center;gap:13px;margin-bottom:19px}.section-number{font-variant-numeric:tabular-nums;color:var(--accent);background:var(--tint);border:1px solid #d4e9e2;font-size:12px;font-weight:750;line-height:32px;text-align:center;min-width:34px;border-radius:8px}h2{margin:0;font-size:21px;line-height:1.45;letter-spacing:-.6px}.table-wrap{overflow-x:auto;margin:12px 0 22px;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.7}thead{background:#edf2f3;text-align:left;color:#324f5b}th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:650;font-size:13px}tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafcfc}th:first-child,td:first-child{width:24%}td:first-child{font-weight:550}.section-1 th:first-child,.section-1 td:first-child{width:19%}.section-1 th:nth-child(2){width:33%}.section-2 th:first-child,.section-2 td:first-child{width:20%}.section-2 th:nth-child(2){width:42%}.section-3 th:first-child,.section-3 td:first-child{width:29%}.section-4 ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.section-4 li{border-left:3px solid #d4e9e2;padding:0 0 0 13px;margin:0;font-size:14px}.section-4 li:last-child{grid-column:1/-1}.section-5 th:first-child,.section-5 td:first-child{width:12%}.section-6 th:first-child,.section-6 td:first-child{width:40%}.section-7{background:#eef3f4}.section-7 ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin-top:0}.section-7 li{font-size:13px;padding:0;margin:0}.section-7 p{font-size:12px;color:var(--muted);margin-top:18px;padding-top:16px;border-top:1px solid #d6e1e4}.footer{font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);padding-top:23px}.footer a{color:var(--muted)}
+@media(max-width:700px){body{font-size:14px}.bar-inner{padding:13px 18px}.brand small{display:none}.page{padding:20px 14px 30px}.hero{padding:24px 23px 21px;border-radius:12px}.hero blockquote{font-size:23px;letter-spacing:-.65px;margin:22px 0}.hero blockquote br{display:none}.hero>p:first-of-type{font-size:12px}.quicknav{gap:6px;margin:17px 0}.quicknav a{padding:6px 10px}.section{padding:22px 18px;border-radius:11px}.section-heading{gap:10px;margin-bottom:16px}h2{font-size:19px}.table-wrap{margin-bottom:18px}table{min-width:610px;font-size:13px}th,td{padding:10px 12px}.section-3 table,.section-6 table{min-width:500px}.section-4 ul,.section-7 ul{grid-template-columns:1fr}.section-4 li:last-child{grid-column:auto}.sections{gap:15px}.team{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:15mm}
+@media print{body{background:white;font-size:10pt;line-height:1.65;color:#182d38}.topbar,.quicknav,.footer{display:none}.page{max-width:none;padding:0}.hero{box-shadow:none;padding:16px 21px;border-radius:0;break-inside:avoid}.hero:before{width:4px}.hero blockquote{font-size:19pt;margin:14px 0;line-height:1.5}.hero>p:first-of-type{font-size:9pt}.hero>p:last-child{font-size:9.5pt}h1{font-size:10pt}.sections{display:block}.section{padding:18px 0 4px;margin-top:10px;border:none;border-radius:0}.section-heading{margin-bottom:10px;break-after:avoid}.section-number{font-size:9pt;line-height:24px;min-width:26px}h2{font-size:13pt}.table-wrap{overflow:visible;margin:8px 0 13px;border-radius:0;break-inside:auto}table{min-width:0!important;font-size:9pt;line-height:1.5}thead{display:table-header-group}tr{break-inside:avoid}th,td{padding:7px 9px}th{font-size:8.5pt}.section-4 ul{display:block}.section-4 li{font-size:9pt;margin-bottom:7px;break-inside:avoid}.section-7{background:white}.section-7 li{font-size:8.5pt}.section-7 p{font-size:8.5pt}a{color:inherit;text-decoration:none}p,li{orphans:3;widows:3}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="bar-inner"><div class="brand">DynaLite <small>DECISION-RELEVANT PLANNING</small></div><div class="team">지혜님 · 정훈 &nbsp; / &nbsp; 6주 연구 계획</div></div></header>
+<main class="page">
+<article class="hero" aria-label="연구 질문과 목표"><h1>DynaLite · 연구 진행안</h1>
+<p><strong>주제:</strong> Cosmos Policy의 행동 선택에 필요한 미래 예측 계산량 분석<br />
+<strong>기간:</strong> 6주 · <strong>기본 평가:</strong> 공개 ALOHA 데이터 기반 오프라인 분석 · <strong>실물 로봇:</strong> 범위 제외</p>
+<blockquote>
+<p>좋은 행동을 고르려면 미래를 얼마나 자세히 예측해야 할까?<br />
+판단에 필요한 정보가 이미 나왔다면, 남은 계산을 줄일 수 있을까?</p>
+</blockquote>
+<p><strong>목표:</strong> 후보 행동의 우열이 정해지는 시점을 찾고, 선택을 유지하면서 미래 예측 계산을 줄이는 조건의 확인. 아래 내용은 진행할 실험 설계이며 성능 향상은 미확정.</p>
+</article>
+<nav class="quicknav" aria-label="문서 목차"><a href="#section-1">연구 범위</a><a href="#section-2">실험 순서</a><a href="#section-3">비교·지표</a><a href="#section-4">검증 원칙</a><a href="#section-5">6주 일정</a><a href="#section-6">판단 기준</a><a href="#section-7">기준 자료</a></nav>
+<div class="sections"><section id="section-1" class="section section-1" aria-labelledby="heading-1"><div class="section-heading"><span class="section-number" aria-hidden="true">01</span><h2 id="heading-1">무엇을 줄이는 연구인가</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="무엇을 줄이는 연구인가 표"><table>
+<thead>
+<tr>
+  <th>과정</th>
+  <th>역할</th>
+  <th>이번 연구에서의 처리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>현재 관측</td>
+  <td>카메라 영상과 로봇 상태</td>
+  <td>공개 데이터의 기록된 관측 사용</td>
+</tr>
+<tr>
+  <td>후보 행동 생성</td>
+  <td>지금 실행할 수 있는 행동 여러 개 생성</td>
+  <td>ALOHA base policy 사용, 비교 시 동일 후보 고정</td>
+</tr>
+<tr>
+  <td>미래 예측</td>
+  <td>각 행동 이후의 상태를 반복 계산으로 예측</td>
+  <td><strong>계산을 줄일 핵심 대상</strong></td>
+</tr>
+<tr>
+  <td>점수 평가·행동 선택</td>
+  <td>예측된 미래의 점수로 행동 선택</td>
+  <td>평가 설정 고정, 선택 변화와 시간 비교</td>
+</tr>
+</tbody>
+</table></div>
+<p>사용 모델은 공개 <strong>ALOHA base policy</strong>와 <strong>rollout 데이터로 추가 학습된 ALOHA planning checkpoint</strong>. 기반 모델은 Cosmos-Predict2. 새 video model 학습이나 1-step 모델 재학습은 기본 범위 밖.</p>
+<p><strong>핵심 구분:</strong> 미래 영상의 선명함과 행동 선택의 안정성은 별개. 전체 계산을 마친 선택은 일치도 비교 기준이며, 실제로 좋은 행동이라는 정답은 아님.</p>
+</section><section id="section-2" class="section section-2" aria-labelledby="heading-2"><div class="section-heading"><span class="section-number" aria-hidden="true">02</span><h2 id="heading-2">실험 순서와 판단 기준</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="실험 순서와 판단 기준 표"><table>
+<thead>
+<tr>
+  <th>단계</th>
+  <th>실험</th>
+  <th>다음 단계 진행 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>① 실행 경로 확인</td>
+  <td>공식 추론 경로 재현, 시간 분해, 중간 표현 추출</td>
+  <td>계측 전후 최종 출력 일치, 중간 값을 평가기에 넣는 경로 확인</td>
+</tr>
+<tr>
+  <td>② 고정 계산량 비교</td>
+  <td>동일 denoising 경로의 여러 시점에서 미래 예측 중단 후 동일 설정으로 평가</td>
+  <td>계산량별 선택 안정성과 점수 손실의 관계 확인</td>
+</tr>
+<tr>
+  <td>③ 관측별 중단 규칙</td>
+  <td>현재까지의 점수 차이·순위 변화로 중단 여부 결정</td>
+  <td>분리된 평가 episode에서 고정 계산량보다 나은 비용·일치도 절충</td>
+</tr>
+<tr>
+  <td>④ 선택적 확장</td>
+  <td>여유가 있을 때 작은 예측기 또는 RoboCasa 평가</td>
+  <td>앞 단계 완료, 추가 비용 대비 분명한 질문의 존재</td>
+</tr>
+</tbody>
+</table></div>
+<p>추출 대상은 중간 시점의 <strong>clean latent estimate</strong>, 즉 현재 계산으로 추정한 깨끗한 미래 표현. 아직 잡음이 남은 raw latent를 완성된 미래로 그대로 취급하지 않는 구성. 중간 추정값이 실제 value 평가 입력으로 사용 가능한지와 점수 안정성을 먼저 확인.</p>
+<p>전체 계산과 축소 계산은 <strong>동일한 후보·초기 잡음·sampler 경로</strong>로 비교하고, 여러 seed에서 반복. step 수에 따라 시간 간격까지 바뀌는 별도 sampling 설정은 경로 중간 종료와 구분하여 기록.</p>
+</section><section id="section-3" class="section section-3" aria-labelledby="heading-3"><div class="section-heading"><span class="section-number" aria-hidden="true">03</span><h2 id="heading-3">비교군과 측정 지표</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="비교군과 측정 지표 표"><table>
+<thead>
+<tr>
+  <th>비교군</th>
+  <th>확인할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>전체 계산 planner</td>
+  <td>선택과 점수의 기준</td>
+</tr>
+<tr>
+  <td>고정 예산 planner</td>
+  <td>관측마다 같은 계산량을 쓰는 단순 기준</td>
+</tr>
+<tr>
+  <td>적응형 중단 planner</td>
+  <td>쉬운 관측에서는 일찍, 불확실한 관측에서는 늦게 종료</td>
+</tr>
+<tr>
+  <td>미래 예측 없는 저비용 선택</td>
+  <td>base policy 기본 선택, 무작위 후보 선택, 지원되는 경우 저비용 scorer</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="비교군과 측정 지표 표"><table>
+<thead>
+<tr>
+  <th>지표</th>
+  <th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Top-1 일치율·순위 상관</td>
+  <td>전체 계산과 같은 행동을 고르는 비율과 전체 순위의 유사도</td>
+</tr>
+<tr>
+  <td>1·2위 점수 차이</td>
+  <td>선택에 대한 점수상 구분 정도</td>
+</tr>
+<tr>
+  <td>기준 점수 손실</td>
+  <td>전체 계산 점수로 평가한 최선 후보와 선택 후보의 차이; 실제 성공률의 대체 지표 아님</td>
+</tr>
+<tr>
+  <td>계산량·실측 latency</td>
+  <td>denoising 연산 수와 실제 걸린 시간; 중간 점수 평가·중단 판정 비용 포함</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>시간 보고:</strong> 미래 예측 시간, planner 전체 시간, 후보 생성까지 포함한 전체 추론 시간의 분리. 같은 GPU에서 paired 비교, warm-up 및 GPU 동기화 적용, seed별 변동과 함께 보고.</p>
+<p><strong>해석의 전제:</strong> 전체 planner가 저비용 선택보다 유용한지는 별도 검증 대상. 오프라인 일치율만으로 planner의 유용성이나 로봇 성공률 유지 주장 불가. 가능할 경우 독립적인 결과 정보 또는 별도 시뮬레이션 평가로 확인.</p>
+</section><section id="section-4" class="section section-4" aria-labelledby="heading-4"><div class="section-heading"><span class="section-number" aria-hidden="true">04</span><h2 id="heading-4">중단 규칙의 검증</h2></div><ul>
+<li><strong>episode 단위 분리:</strong> 규칙 개발용과 평가용 기록의 분리, 같은 episode의 인접 프레임 교차 사용 방지</li>
+<li><strong>현재 정보만 사용:</strong> 현재까지 계산한 점수·표현·순위로 중단 판정; 이후 단계의 정답이나 전체 계산 점수 사용 금지</li>
+<li><strong>전체 계산은 사후 평가용:</strong> 일치도·기준 점수 손실 산출에만 사용, 실제 중단 비용과 분리</li>
+<li><strong>보수적 복귀:</strong> 불확실한 관측은 전체 계산까지 진행, 빠른 종료의 이득과 실패 사례 함께 분석</li>
+<li><strong>범위 제한:</strong> 공개 데모가 checkpoint 학습에 사용된 점 고려; episode 분리만으로 미관측 환경 일반화 주장 불가</li>
+</ul>
+</section><section id="section-5" class="section section-5" aria-labelledby="heading-5"><div class="section-heading"><span class="section-number" aria-hidden="true">05</span><h2 id="heading-5">6주 진행안</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="6주 진행안 표"><table>
+<thead>
+<tr>
+  <th>기간</th>
+  <th>주요 작업</th>
+  <th>남길 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1주</td>
+  <td>공식 baseline, 입력·출력 확인, 시간 측정 경로 정리</td>
+  <td>재현 가능한 실행 설정과 비용 분해</td>
+</tr>
+<tr>
+  <td>2주</td>
+  <td>동일 후보·seed의 중간 clean estimate 추출, 고정 예산 비교</td>
+  <td>계산량별 일치도·점수 손실·시간 곡선</td>
+</tr>
+<tr>
+  <td>3주</td>
+  <td>순위 변화와 실패 사례 분석, 간단한 중단 기준 개발</td>
+  <td>개발 episode에서 정한 규칙과 임계값</td>
+</tr>
+<tr>
+  <td>4주</td>
+  <td>분리된 episode와 여러 seed로 평가</td>
+  <td>고정 예산 대비 이득, 중단 비용 포함 결과</td>
+</tr>
+<tr>
+  <td>5주</td>
+  <td>부족한 통제 실험 보완, 여유 시 확장 하나 선택</td>
+  <td>저비용 비교군·어려운 사례 분석 또는 별도 RoboCasa 결과</td>
+</tr>
+<tr>
+  <td>6주</td>
+  <td>결과 고정, 재현성 확인, 보고서·발표 정리</td>
+  <td>실행 코드·설정·결과 표·실패 사례·최종 문서</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>역할 분담안:</strong> 지혜님 — 중간 표현 추출, value·순위 변화 분석. 정훈 — baseline, 실행 시간 분석, 통제 평가와 중단 규칙 구현. 실험 해석과 보고서 공동 진행.</p>
+</section><section id="section-6" class="section section-6" aria-labelledby="heading-6"><div class="section-heading"><span class="section-number" aria-hidden="true">06</span><h2 id="heading-6">종료·축소 기준과 완성 형태</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="종료·축소 기준과 완성 형태 표"><table>
+<thead>
+<tr>
+  <th>관찰</th>
+  <th>결정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>중간 표현 평가 경로가 불안정하거나 검증에 장기 작업 필요</td>
+  <td>적응형 중단 보류, 검증 가능한 고정 예산 분석으로 범위 축소</td>
+</tr>
+<tr>
+  <td>중간 평가·판정 비용을 포함하면 시간 이득 소멸</td>
+  <td>적응형 방식 중단, 고정 예산 또는 더 드문 판정 주기 검토</td>
+</tr>
+<tr>
+  <td>전체 계산도 저비용 선택보다 이득을 보이지 못함</td>
+  <td>성능을 유지한 가속 주장 보류, planner 사용 조건과 실패 원인 분석</td>
+</tr>
+<tr>
+  <td>적응형 중단이 고정 예산보다 개선되지 않음</td>
+  <td>복잡한 방법 확장 중단, 계산량·선택 안정성 분석으로 프로젝트 완성</td>
+</tr>
+</tbody>
+</table></div>
+<p>최소 완성물은 <strong>어떤 관측에서 계산을 줄여도 선택이 유지되는지 보여주는 재현 가능한 분석</strong>. 긍정적인 경우 비용을 포함해 검증한 중단 규칙까지 확장. 일반적인 early exit 자체의 신규성 주장 제외.</p>
+<p><strong>RoboCasa는 선택 사항:</strong> 해당 환경의 전용 checkpoint로 closed-loop 성공률 평가. ALOHA 분석과 별도 보고하며, ALOHA 실물 로봇 성공의 증거로 사용하지 않는 범위.</p>
+</section><section id="section-7" class="section section-7" aria-labelledby="heading-7"><div class="section-heading"><span class="section-number" aria-hidden="true">07</span><h2 id="heading-7">기준 자료</h2></div><ul>
+<li><a href="https://arxiv.org/abs/2601.16163">Cosmos Policy 논문</a> — 기반 접근과 planning 구성</li>
+<li><a href="https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Predict2-2B">ALOHA base policy</a> — 후보 행동 생성 모델</li>
+<li><a href="https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B">ALOHA planning checkpoint</a> — 미래 상태·value 예측 모델</li>
+<li><a href="https://huggingface.co/datasets/nvidia/ALOHA-Cosmos-Policy">공개 ALOHA 데이터</a> — 기록 기반 오프라인 분석 대상</li>
+<li><a href="https://arxiv.org/abs/2608.06008">Adaptive-WAM</a> — 중간 표현 기반 early-exit planning 관련 연구</li>
+<li><a href="https://arxiv.org/abs/2603.16666">Fast-WAM</a> — 추론 시 미래 예측의 필요성 관련 연구</li>
+</ul>
+<p><strong>현재 범위:</strong> 설계 문서와 제안서 정리. 모델·데이터 다운로드 및 새 실험 실행은 별도 진행.</p>
+</section></div>
+<footer class="footer"><span>DynaLite · Cosmos Policy planning analysis</span><a href="research-plan.md">Markdown 원문</a></footer>
+</main>
+</body>
+</html>
