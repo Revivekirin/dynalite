@@ -5,6 +5,8 @@ DynaLite — AI50201 proposal
 - main.tex → ../pdf/jihye.pdf: 지혜님 수정 추천본
 - jihye_review.tex → ../pdf/jihye_review.pdf: 지혜님 변경 표시본
 - revisions.tex: 삭제는 빨간 취소선, 추가는 파란색으로 표시
+- references.bib: 전체 저자와 출판 정보를 포함한 참고문헌 4편
+- references_review.tex: 참고문헌 변경 표시. 서지 정보 수정 시 정식 BibTeX 출력과 함께 갱신
 - sections/abstract.tex: 세 버전이 공유하는 초록
 - sections/role_*.tex: 개인별 역할
 
@@ -16,7 +18,8 @@ DynaLite — AI50201 proposal
 - 실제 로봇 성공률 평가로 읽힐 수 있는 표현을 full-budget planner 대비 행동 선택 일관성으로 최소 수정.
 - 정훈 역할은 원문의 구조를 유지하며 baseline 구현·runtime 평가 중심으로 개인화.
 - 지혜님 역할은 원문을 유지하며 planning performance 표현만 action-selection consistency로 조정.
-- 참고문헌은 원본 3편으로 복원. 원문에 없던 저자 정보와 본문 인용은 추가하지 않음.
+- 참고문헌은 Cosmos Policy, Adaptive-WAM, Fast-WAM, Value Equivalence 4편. 공식 arXiv/NeurIPS 서지 정보로 저자·출판 정보를 보완하고 본문에 모두 인용.
+- 변경 표시본에는 추가된 저자·신규 문헌·본문 인용을 파란색으로 표시하고, 논문명 대문자 표기 수정도 빨간 취소선과 파란색으로 표시.
 - 정훈 이름(Jeonghoon Park)과 학과(Department of Computer Science and Engineering)는 변경 표시 없이 일반 검정색으로 정정.
 - 지혜님 작성자 이름·학과·이메일은 원문 유지.
 
@@ -48,4 +51,4 @@ Codex LaTeX 편집기 또는 Overleaf에서 main.tex를 주 문서로 선택.
 - Planning model: https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B
 - 공개 ALOHA 데이터: https://huggingface.co/datasets/nvidia/ALOHA-Cosmos-Policy
 - 기반 video model: nvidia/Cosmos-Predict2-2B-Video2World
-- 논문 및 선행연구: references.bib의 공식 arXiv 링크
+- 논문 및 선행연구: references.bib의 공식 arXiv/NeurIPS 링크

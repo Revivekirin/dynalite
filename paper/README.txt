@@ -1,19 +1,25 @@
 DynaLite proposal sources
 
 original/jihye.pdf is a byte-for-byte copy of Jihye's latest supplied PDF.
-proposal/ restores that document's title, four-paragraph abstract, and three
-references, with only the evaluation-scope recommendations described below.
+proposal/ restores that document's title and four-paragraph abstract, with
+the evaluation-scope recommendations and bibliography corrections below.
   jeonghoon.tex: Jeonghoon Park's individual submission
   main.tex: clean recommendation for Jihye Kim
   jihye_review.tex: the same recommendation with visible changes
   revisions.tex: red deletions with strikethrough; blue additions
+  references_review.tex: review-only bibliography matching ACL BibTeX output
   sections/abstract.tex: shared abstract
   sections/role_*.tex: individual contributions
 
 The title is Towards Efficient Planning with Video World Models.
 The original subtitle is UNIST AI50201 Project, without a Custom assumption.
-The original reference list is retained without added authors or in-text
-citations. No settings.tex is needed.
+The four references are Cosmos Policy, Adaptive-WAM, Fast-WAM, and Value
+Equivalence, with full authors and publication metadata verified from official
+arXiv/NeurIPS records. All four are cited in the abstract. No settings.tex is needed.
+The review marks added authors, the new entry, and in-text citations in blue;
+title capitalization corrections also show the original text in red strikethrough.
+When changing references.bib, update references_review.tex to match its accepted
+ACL BibTeX output. Clean submissions use the unmodified bibliography style directly.
 
 The recommendations clarify offline evaluation using recorded ALOHA
 observations and action-selection consistency against the full-budget planner,

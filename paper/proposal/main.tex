@@ -103,7 +103,10 @@
 \fi
 
 % acl.sty already selects acl_natbib; avoid a duplicate BibTeX declaration.
-\nocite{*}
+\ifdefined\ShowChanges
+\input{references_review}
+\else
 \bibliography{references}
+\fi
 
 \end{document}
