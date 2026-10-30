@@ -12,7 +12,8 @@ the evaluation-scope recommendations and bibliography corrections below.
   sections/role_*.tex: individual contributions
 
 The title is Towards Efficient Planning with Video World Models.
-The original subtitle is UNIST AI50201 Project, without a Custom assumption.
+The subtitle is UNIST AI50201 Custom Project, selecting the project type required
+by the original template. The review marks the added word Custom in blue.
 The four references are Cosmos Policy, Adaptive-WAM, Fast-WAM, and DINO-WM, with full
 authors and publication metadata verified from official arXiv and PMLR records.
 All four are cited in the abstract. One added sentence introduces DINO-WM as an
