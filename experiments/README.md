@@ -38,3 +38,13 @@ full은 smoke audit 통과 및 worker source hash 일치 시에만 시작. 실�
 `REPORT.json`·`REPORT.md`는 2분마다 갱신. 모두 끝나면 1,080개 조합의 누락·중복·후보·prefix 수를 검증한 뒤 최종 보고서와 `FULL_COMPLETE.json` 저장. 검증 중 실패하면 완료로 표시하지 않음. 결과·모델·데이터·대규모 로그는 Git 밖에 보관.
 
 smoke 완료 후에는 compact한 `SMOKE_AUDIT.json`만 보존하고 일회성 smoke 출력·로그 삭제. 제출용 TeX/PDF는 실험 코드와 별개로 유지.
+
+## 완료 결과 정리
+
+[첫 실험 결과](../docs/results/aloha_v1/README.md)에 전체 표·그림·추가 진단 보관. 원래 자동 집계는 실행 폴더의 `REPORT.json`에 보존.
+
+아래 명령은 GPU 추론 없이 완료 표본·설정·원시 결과의 hash를 대조하고 공유용 Markdown·JSON·그림을 생성.
+
+```bash
+$PYTHON experiments/summarize_aloha_completed.py --run "$RUN" --output docs/results/aloha_v1
+```

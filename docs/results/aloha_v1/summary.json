@@ -1,0 +1,225 @@
+{
+  "audited": true,
+  "audit_time": 1793348894.9533668,
+  "run": "/home/hoon/vla/runs/dynalite_aloha_v1_20261030",
+  "execution_commit": "acf5d31b7929659d8d4f310e8422f6c30b609628",
+  "wall_minutes": 101.55140990416209,
+  "worker_gpu_hours": 6.666815453900231,
+  "rows": 1080,
+  "observations": 540,
+  "episodes": 180,
+  "candidates": 8,
+  "timing_observations": 42,
+  "prefixes": {
+    "1": {
+      "top1_agreement": 0.7101851851851851,
+      "alternate_value_seed_agreement": 0.5888888888888889,
+      "episode_cluster_ci95": [
+        0.6814814814814815,
+        0.7379629629629628
+      ],
+      "mean_reference_score_loss": 0.00021396124804461445,
+      "mean_spearman": 0.8033950617283951,
+      "mean_top_tie_count": 1.0,
+      "median_reference_margin": 0.0005738735198974609
+    },
+    "2": {
+      "top1_agreement": 0.7046296296296296,
+      "alternate_value_seed_agreement": 0.6018518518518519,
+      "episode_cluster_ci95": [
+        0.6759259259259258,
+        0.7324074074074073
+      ],
+      "mean_reference_score_loss": 0.00020983793117381909,
+      "mean_spearman": 0.8103174603174605,
+      "mean_top_tie_count": 1.0,
+      "median_reference_margin": 0.0005738735198974609
+    },
+    "3": {
+      "top1_agreement": 0.7527777777777778,
+      "alternate_value_seed_agreement": 0.6314814814814815,
+      "episode_cluster_ci95": [
+        0.7240509259259259,
+        0.7805555555555556
+      ],
+      "mean_reference_score_loss": 0.0001495752897527483,
+      "mean_spearman": 0.838453268130518,
+      "mean_top_tie_count": 1.0,
+      "median_reference_margin": 0.0005738735198974609
+    },
+    "4": {
+      "top1_agreement": 0.8083333333333333,
+      "alternate_value_seed_agreement": 0.7231481481481481,
+      "episode_cluster_ci95": [
+        0.7833101851851851,
+        0.8333333333333334
+      ],
+      "mean_reference_score_loss": 7.711160514089796e-05,
+      "mean_spearman": 0.8973208659334341,
+      "mean_top_tie_count": 1.0,
+      "median_reference_margin": 0.0005738735198974609
+    },
+    "5": {
+      "top1_agreement": 1.0,
+      "alternate_value_seed_agreement": 1.0,
+      "episode_cluster_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_reference_score_loss": 0.0,
+      "mean_spearman": 1.0,
+      "mean_top_tie_count": 1.0,
+      "median_reference_margin": 0.0005738735198974609
+    }
+  },
+  "latency": {
+    "1": {
+      "n": 42,
+      "median_s": 5.565556271001697,
+      "p95_s": 5.716291874274612,
+      "median_paired_speedup_vs5": 1.2206959629077514
+    },
+    "3": {
+      "n": 42,
+      "median_s": 6.186734341084957,
+      "p95_s": 6.277222562767565,
+      "median_paired_speedup_vs5": 1.099427893661574
+    },
+    "5": {
+      "n": 42,
+      "median_s": 6.814021883532405,
+      "p95_s": 6.914848875254393,
+      "median_paired_speedup_vs5": 1.0
+    }
+  },
+  "paired_time_reduction": {
+    "1": 0.18079518686253981,
+    "3": 0.09043602859972438
+  },
+  "value_noise_top1_agreement": 0.26666666666666666,
+  "world_noise_top1_agreement": 0.6185185185185185,
+  "swap_controls": {
+    "images": {
+      "n": 540,
+      "top1_agreement": 0.4444444444444444,
+      "mean_abs_score_change": 0.0011868969640798038
+    },
+    "proprio": {
+      "n": 540,
+      "top1_agreement": 0.7092592592592593,
+      "mean_abs_score_change": 0.0003694348658124606
+    },
+    "all_future": {
+      "n": 540,
+      "top1_agreement": 0.34074074074074073,
+      "mean_abs_score_change": 0.001280061293531347
+    }
+  },
+  "by_task": {
+    "fold shirt": {
+      "episodes": 14,
+      "rows": 84,
+      "prefix_agreement": {
+        "1": 0.5238095238095238,
+        "3": 0.5952380952380952,
+        "4": 0.7023809523809523
+      },
+      "value_noise_agreement": 0.34523809523809523
+    },
+    "put brown chicken wing on plate": {
+      "episodes": 39,
+      "rows": 234,
+      "prefix_agreement": {
+        "1": 0.7393162393162394,
+        "3": 0.7649572649572649,
+        "4": 0.8547008547008547
+      },
+      "value_noise_agreement": 0.3333333333333333
+    },
+    "put candies in bowl": {
+      "episodes": 44,
+      "rows": 264,
+      "prefix_agreement": {
+        "1": 0.7613636363636364,
+        "3": 0.7613636363636364,
+        "4": 0.8181818181818182
+      },
+      "value_noise_agreement": 0.2196969696969697
+    },
+    "put candy in bag": {
+      "episodes": 44,
+      "rows": 264,
+      "prefix_agreement": {
+        "1": 0.6553030303030303,
+        "3": 0.7234848484848485,
+        "4": 0.75
+      },
+      "value_noise_agreement": 0.23863636363636365
+    },
+    "put purple eggplant on plate": {
+      "episodes": 39,
+      "rows": 234,
+      "prefix_agreement": {
+        "1": 0.7521367521367521,
+        "3": 0.8205128205128205,
+        "4": 0.8547008547008547
+      },
+      "value_noise_agreement": 0.2564102564102564
+    }
+  },
+  "choice_counts": {
+    "0": {
+      "0": 44,
+      "1": 16,
+      "2": 25,
+      "3": 28,
+      "4": 237,
+      "5": 569,
+      "6": 150,
+      "7": 11
+    },
+    "1": {
+      "0": 212,
+      "1": 38,
+      "2": 45,
+      "3": 34,
+      "4": 137,
+      "5": 2,
+      "6": 248,
+      "7": 364
+    }
+  },
+  "posthoc_development_majority_control": {
+    "candidate": 5,
+    "evaluation_agreement": 0.5326576576576577,
+    "evaluation_rows": 888,
+    "scope": "Post-hoc diagnostic only; predicts this model's reference selection, not task success."
+  },
+  "raw_sha256": {
+    "full_part0/trajectory.jsonl": "1ad82e552ce5d272e4b8a4c49037a993a77712b47a424d05614342dad252a2a1",
+    "full_part1/trajectory.jsonl": "fce3d2e43744b8c9132c7f73ff6bb8f484f564f5763c5941f0bd70f550ee51d2",
+    "full_part2/trajectory.jsonl": "06b54a5faaea932b64d5db2fbe29e4ba815535f78035f943b8994d5d127f5565",
+    "full_part3/trajectory.jsonl": "e88acef0bde198d98ff3505c763b81cbf50fc4d4021da534ea36c3b75a0e0006"
+  },
+  "report_sha256": "3dfb8a428c58db9b0236ff7d016ad8d5d39014370f832e0d2379fec1ae3354fc",
+  "source": {
+    "repository": "https://github.com/hoonably/dynalite",
+    "commit": "acf5d31b7929659d8d4f310e8422f6c30b609628",
+    "time": 1793326986.202272,
+    "source_sha256": {
+      "experiments/aloha_study.py": "fc42cf1f65a4246100f9bf388f91f3a9affbec97e7d4c1c057accc3dd39a616f",
+      "experiments/audit_aloha_smoke.py": "db466e94fe2a48a64d564080189999b2b40fa85c6e57e928b11281ce007ab71b",
+      "experiments/campaign_aloha.py": "7296f20211fcf2d407e28d87570ac240b8cab7eeed4ea81b5abef3f7c0280b8e",
+      "experiments/prepare_aloha.py": "314d5e8b44c8885188894a03a70d188a05fcb481b216a74d35b28598ce3d2e40",
+      "experiments/report_aloha.py": "33306edfd319f09d83017aa4aaf2ae00256ec106aff56c9e782c65d87f16c47c"
+    }
+  },
+  "limitations": [
+    "Public successful training demonstrations, not unseen environments.",
+    "Full-budget scores are model predictions, not task-success ground truth.",
+    "Single future draw per seed and fixed five-step value evaluation; not the published 3-future/5-value ensemble.",
+    "Candidate-swap controls can be off distribution.",
+    "Fixed-budget replay is serial on one GPU, not the published multi-GPU serving setup.",
+    "Adaptive stopping has not yet been deployed or benchmarked."
+  ]
+}

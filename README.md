@@ -6,6 +6,7 @@ Cosmos Policy의 미래 예측 계산량과 행동 선택의 안정성을 분석
 
 - [최종 연구 계획 · Markdown](docs/research-plan.md)
 - [최종 연구 계획 · HTML](docs/research-plan.html) — 파일을 브라우저에서 열어 보기
+- [ALOHA 첫 실험 결과](docs/results/aloha_v1/README.md) — 180 episodes, 관측 540개. 계산 절감과 평가 잡음 민감도 분석
 - [정훈 제출본](paper/pdf/jeonghoon.pdf) · [지혜님 수정 추천본](paper/pdf/jihye.pdf) · [지혜님 변경 표시본](paper/pdf/jihye_review.pdf)
 - [정훈 LaTeX](paper/proposal/jeonghoon.tex) · [지혜님 LaTeX](paper/proposal/main.tex) · [변경 표시 LaTeX](paper/proposal/jihye_review.tex)
 - [지혜님 원본 PDF](paper/original/jihye.pdf) — 마지막으로 전달받은 파일을 그대로 보존
