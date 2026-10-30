@@ -97,4 +97,4 @@
 - [Adaptive-WAM](https://arxiv.org/abs/2608.06008) — 중간 표현 기반 early-exit planning 관련 연구
 - [Fast-WAM](https://arxiv.org/abs/2603.16666) — 추론 시 미래 예측의 필요성 관련 연구
 
-**현재 범위:** 설계 문서와 제안서 정리. 모델·데이터 다운로드 및 새 실험 실행은 별도 진행.
+**현재 진행:** 제안서 정리 및 ALOHA smoke 검증 완료. 공개 데모 180 episodes의 관측 540개에서 고정 예산·순위 안정성·추론 시간 실험 시작. 실행 설정과 검증 절차는 [experiments/README.md](../experiments/README.md)에 기록. 실제 로봇 성공률 및 adaptive 중단 규칙 검증은 후속 단계.

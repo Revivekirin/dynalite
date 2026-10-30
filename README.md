@@ -52,6 +52,6 @@ Codex LaTeX 편집기에서는 `paper/proposal/` 폴더를 열어 편집. 위 �
 
 ## 저장소 범위
 
-현재 포함 항목: 연구 계획, 원본 양식, 수정 제출본, 문서 미리보기 도구. 연구 모델 실행 코드는 아직 미구현.
+현재 포함 항목: 연구 계획, 원본 양식, 수정 제출본, 문서 미리보기 도구, [ALOHA 계산량 실험 코드](experiments/README.md). 공개 ALOHA base policy와 planning checkpoint로 중간 clean estimate·행동 순위·동일 GPU 추론 시간 비교.
 
 향후 실험 코드·설정·작은 결과 요약도 이 저장소에서 관리. 체크포인트·데이터셋·대규모 실행 로그는 Git 외부 보관. 기존 실험 폴더 전체를 복사하지 않음.
