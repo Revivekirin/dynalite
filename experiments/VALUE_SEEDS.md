@@ -56,3 +56,13 @@ smoke는 별도 episode 5개, 공식 future 일치·반복 value 일치·저장 
 기존 실제 GPU 작업을 피하고 GPU숫자 더미만 있는 GPU는 사용. 더미 tmux는 유지. 완료 행 fsync와 관측별 tensor 저장·hash 검증, worker 상태·ETA 기록. 실패를 무한 재시도하지 않으며, 재개 시 완료 관측 유지.
 
 `REPORT.json`·`REPORT.md`는 2분마다 갱신. full 완료 시 60개 index·8후보·8묶음·15-value·원본 재현·tensor hash/내용 검사 후 `FULL_COMPLETE.json` 저장. `complete: true`와 `passed: true` 확인 후 최종 결과 사용.
+
+## 완료 결과의 그래프 재생성
+
+`plot_value_seed_aloha.py`는 완료된 원시 결과 hash를 대조한 뒤 seed 평균의 선택 안정성, 독립 value 잡음 기준의 계산 예산 비교, 관측별 행동 거리 분포 생성. GPU 추론 없이 Matplotlib 사용. 한글 표시를 위해 정적 한글 폰트 파일 경로 지정.
+
+```bash
+CUDA_VISIBLE_DEVICES='' $PYTHON experiments/plot_value_seed_aloha.py --run "$RUN" --font /path/to/Korean-Regular.ttf
+```
+
+결과는 실행 폴더의 `figures/`에 PNG·SVG와 `FIGURE_DATA.json`으로 저장. 그래프의 수치·원시 결과 hash를 함께 보존. 행동 거리 그림은 모든 점이 보이도록 축 범위를 설정하고, 반복 분할의 후보 쌍을 독립 관측으로 표시하지 않음. 연구 해석과 통합 문서는 Notion에서 관리.
