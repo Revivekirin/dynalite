@@ -28,6 +28,8 @@ Timing is **value-stage only**, conditional on saved actions/futures. It is not 
 
 The timed baseline calls the official `get_value_prediction` directly. Raw-value capture, duplicate aggregation and parity assertions run outside timing in preflight, so audit overhead is not attributed to the native baseline.
 
+CPU-vs-GPU float32 score aggregation allows at most four ULP (and four float32 epsilons absolute), supported by an isolated same-input reduction audit. GPU native raw-value reproduction, repeated GPU outputs, selected candidate and actual NFE accounting remain exact checks. A preflight retry preserves the original selection time when its input hashes and selected plan are unchanged.
+
 ## Durable artifacts
 
 Runtime root: `/home/hoon/vla/runs/vls_decision_scout_20261104`.

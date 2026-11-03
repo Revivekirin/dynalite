@@ -111,6 +111,13 @@ def main():
         development_accuracy_gate_passed=bool(eligible),purpose=purpose,
         probe_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/'probes').glob('*.json')},
         development_only=True,full_episode_count=40)
+    previous=root/'SELECTION.json'
+    if previous.exists():
+        old=json.loads(previous.read_text())
+        if old['probe_sha256']==selection['probe_sha256'] and old['selected']['id']==chosen['id']:
+            selection['selected_at']=old['selected_at']
+            selection['scout_elapsed_s']=old['scout_elapsed_s']
+            selection['revalidated_at']=time.time()
     write(root/'SELECTION.json',selection)
     names=['decision_probe_aloha.py','decision_runtime_aloha.py','decision_plans.py','campaign_decision_scout.py',
            'ensemble_aloha.py','prepare_aloha.py','value_budget_aloha.py','campaign_aloha.py']

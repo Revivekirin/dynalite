@@ -154,7 +154,16 @@ def main():
                 expected=evaluate(cheap,calls,cached,np.array(native['scores']),reference,plan)
                 assert selected['selected']==expected['selected'],('Offline vs actual policy selection',selected,expected)
                 assert selected['nfe']==expected['calls'],('NFE accounting',selected['nfe'],expected['calls'])
-                assert np.max(np.abs(np.array(selected['cheap_scores'])-cheap))<1e-7
+                comparison=dict(index=index,actual=selected['cheap_scores'],offline=cheap.tolist(),
+                    max_abs_diff=float(np.max(np.abs(np.array(selected['cheap_scores'])-cheap))))
+                actual32=np.asarray(selected['cheap_scores'],dtype=np.float32)
+                offline32=np.asarray(cheap,dtype=np.float32)
+                comparison['max_ulp']=int(np.max(np.abs(actual32.view(np.uint32).astype(np.int64)-
+                    offline32.view(np.uint32).astype(np.int64))))
+                write(out/'CHEAP_SCORE_AUDIT.json',comparison)
+                # Different float32 CPU/GPU reduction orders can differ by 2 ULP.
+                # Selection and NFE are still required to match exactly above.
+                assert comparison['max_ulp']<=4 and comparison['max_abs_diff']<=4*np.finfo(np.float32).eps,comparison
             result=dict(index=index,block=block,episode=row['episode'],task=row['task'],physical_gpu=a.gpu,
                 baseline=native,selected=selected,timings=timings,controls_passed=True,
                 matched_native=selected['selected']==native['selected'],
