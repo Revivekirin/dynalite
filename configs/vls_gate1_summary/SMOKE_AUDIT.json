@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "time": 1793691726.306464,
+  "cases": 5,
+  "source_sha256": "c4faeba4c4a6b8df2e91e43e8d76c1157f00d6ff4c6a81b1bdc00101d2eb5c91",
+  "contract_sha256": "1de6f8416e5f1c3a9d6bb2f86eccd4d5d0939e75ac1761af23f388661dd4dcfd",
+  "raw_sha256": {
+    "smoke_part0": "6a9e441e5f80b7832268d1047d4afe79c18a0fc52981862f185610a56bb5825c",
+    "smoke_part1": "183457890fce7b5fcd4db3d2f583c3d42aab804970c94e2944a7e1783035bf01",
+    "smoke_part2": "e57ef8298c7d3752ea305097654e2636bbfe67b3771ae1eb70308111c0df9e18",
+    "smoke_part3": "4642189f54fbd90c1022678ccb1699cd29042dd1cb8640fdac31d2d586d82976"
+  },
+  "original_value_parity_count": 10,
+  "verified_control_pairs": 40,
+  "max_summary_drift64": 0.0
+}

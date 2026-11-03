@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "checks": 138,
+  "time": 1793691618.4487388,
+  "methods": "independent avg_pool2d, real saved initial states, deterministic permutations, cross-group negative checks"
+}

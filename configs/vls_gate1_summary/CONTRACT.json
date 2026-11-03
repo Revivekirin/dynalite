@@ -1,0 +1,198 @@
+{
+  "assets": "/home/hoon/vla/data/dynalite_aloha_v1/ASSETS.json",
+  "repositories": {
+    "base": {
+      "repo": "nvidia/Cosmos-Policy-ALOHA-Predict2-2B",
+      "revision": "68e3f927e98e464a954cc157fd0b37e65e185b45"
+    },
+    "planner": {
+      "repo": "nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B",
+      "revision": "160f84b260b9a2f2f8807c8d5c6842fa4ca98c65"
+    },
+    "data": {
+      "repo": "nvidia/ALOHA-Cosmos-Policy",
+      "revision": "948656f0c73cc817b90781076ab317dc8dbe41ef"
+    }
+  },
+  "vendor": "/home/hoon/vla/vendor/cosmos-policy",
+  "vendor_commit": "18a2accadf4e7a3531e56754102af5a24d2316da",
+  "observation_bank_sha256": "fe7a72b74ca5567c2fa408f6d1872d3d0862bcf0cfc57b3e4d10c738d59adc20",
+  "native_utils_sha256": "a95c74f33f519f4c0ce048c3ba2694989d3a7c431bf0f324a274413cde4c0b47",
+  "version": "vls_gate1_summary",
+  "created": 1793691618.4491684,
+  "source_run": "/home/hoon/vla/runs/dynalite_aloha_seed_v3_20261103",
+  "source_raw_sha256": {
+    "full_part0": "f9dff501a91f6cebecbeffd337110b1b48e4c086a05749e2e5be375f7983b1f8",
+    "full_part1": "14478528dacd0387e35eed840cc725479c05cb119363499f113d15c509c4bdcc",
+    "full_part2": "d6e6089a2b4a3420f75511418b73ffa30f5aa82136a335d2b499a84f42cf9ab3",
+    "full_part3": "883e102d54ce4d96d0c1c2f1c3b34f2794780e4a0cc3a22b3353200dba21ce53"
+  },
+  "indices": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    16,
+    22,
+    25,
+    28,
+    31,
+    34,
+    40,
+    43,
+    58,
+    70,
+    76,
+    85,
+    97,
+    103,
+    115,
+    124,
+    133,
+    142,
+    154,
+    160,
+    169,
+    181,
+    193,
+    208,
+    229,
+    241,
+    250,
+    262,
+    265,
+    277,
+    289,
+    292,
+    307,
+    319,
+    325,
+    337,
+    349,
+    367,
+    379,
+    385,
+    397,
+    409,
+    418,
+    424,
+    439,
+    451,
+    457,
+    466,
+    478,
+    484,
+    496,
+    505,
+    514,
+    523,
+    535
+  ],
+  "smoke_indices": [
+    1,
+    43,
+    160,
+    292,
+    424
+  ],
+  "observations": 60,
+  "cases": 360,
+  "candidates": [
+    0,
+    4
+  ],
+  "future_members": [
+    0,
+    1,
+    2
+  ],
+  "anchor_blocks": [
+    0,
+    1
+  ],
+  "primary_anchor_blocks": [
+    0,
+    1
+  ],
+  "sigma_schedule": [
+    80.0,
+    42.29112243652344,
+    20.972448348999023,
+    9.618250846862793,
+    4.0
+  ],
+  "modes": [
+    "value_channel",
+    "value_grid2",
+    "value_grid4",
+    "aux_grid2",
+    "aux_grid4",
+    "joint_grid2",
+    "joint_grid4"
+  ],
+  "conditioned_frames": [
+    0,
+    6,
+    7,
+    8,
+    9
+  ],
+  "auxiliary_frames": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "value_frame": 10,
+  "epsilon": 0.0001,
+  "epsilon_sweep": [
+    0.0001,
+    0.0005,
+    0.001
+  ],
+  "widespread_fraction": 0.2,
+  "primary_scope": "Fixed per-frame/channel/spatial-tile summaries. Initial Gaussian within-group permutations followed by original native five-step endpoint.",
+  "numerical_controls": "Two native anchors and their full noisy states/clean value frames bit-exact to prior Gate 1; 8 control pairs/context exact; group multisets exact and mean drift <1e-10.",
+  "nfe_per_case": 458,
+  "actual_native_value_calls": 42,
+  "actual_native_planner_calls": 61,
+  "interpretation": "Observed endpoint R/2 conditional on the expanded summaries. Not a fitted model, general sufficiency, acceleration or success benchmark.",
+  "source_sha256": {
+    "experiments/vls_summary_features.py": "14dae3b3f5514608ba68568f621afb6945055d95c9a530d24b385331ec0e5631",
+    "experiments/vls_gate1_summary_aloha.py": "c4faeba4c4a6b8df2e91e43e8d76c1157f00d6ff4c6a81b1bdc00101d2eb5c91",
+    "experiments/report_vls_gate1_summary.py": "9dbd5e65810693bc7d941ca5281cf512757a2b3bf1b931fe83fe0c09a6b31066",
+    "experiments/campaign_vls_gate1_summary.py": "79df2ef0110a0cec43b3b6f93612fbabee19750ec21cddfde3007ff1681b41e4",
+    "experiments/vls_gate1_aloha.py": "311357973ac526c1bc879a9adc0489c321f7da1ea96701abbe28fff3d2f231e1",
+    "experiments/ensemble_aloha.py": "a0558578001434c44e1259f72421866e07f5bbdcd361a84e48027d55f9d2bed5",
+    "experiments/prepare_aloha.py": "314d5e8b44c8885188894a03a70d188a05fcb481b216a74d35b28598ce3d2e40",
+    "experiments/campaign_aloha.py": "7296f20211fcf2d407e28d87570ac240b8cab7eeed4ea81b5abef3f7c0280b8e"
+  },
+  "prior_gate1": "/home/hoon/vla/runs/vls_gate1_20261103",
+  "prior_gate1_raw_sha256": {
+    "full_part0": "243e967883c5317e2258a8eb3e5fec3f4851c513b4cf5a638d6ca77d2121da85",
+    "full_part1": "3d7d6fda48d48c90c316e867e3952bd1305281fcbc0f5ae707e8dbe2660153e8",
+    "full_part2": "10d723828fb908a20c4019871cfee297f2b21d0502f603d17cab95fe2499b10b",
+    "full_part3": "8bffb8d18c024d1ddf2315641c22283a9f542c9a5cb1a684b927a3022167e175"
+  },
+  "replicates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "summary_grids": [
+    1,
+    2,
+    4
+  ],
+  "summary_dimensions": {
+    "joint_grid2": 384,
+    "joint_grid4": 1536
+  },
+  "primary_mode": "joint_grid4",
+  "total_full_nfe": 164880
+}
