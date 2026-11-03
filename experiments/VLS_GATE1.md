@@ -46,6 +46,19 @@ smoke는 지시별 1개 미래 조건, 총 5개. source/입력 불변량/대조�
 
 `gate1.jsonl`은 조건마다 fsync. `STATE.json`·`HEARTBEAT.json`에 진행률·ETA, `REPORT.json`·`REPORT.md`는 2분 간격 갱신. 두 기준 경로의 실제 noisy 입력과 clean Value frame을 `states/`에 저장해 후속 분석에 재사용. 완료 시 360조건의 누락·중복, 원본 value 재현, 모든 대조군, NFE·평균·저장 상태 hash/내용을 검증한 후 완료 표시.
 
+## 완료 결과의 CPU 분석·그래프
+
+`FULL_COMPLETE.json`의 통과 여부와 원시 JSONL hash를 확인한 뒤 실행. 모델 로딩·새 GPU 실행 없음. 한글 TTF 파일 경로를 `--font`로 지정.
+
+```bash
+CUDA_VISIBLE_DEVICES='' "$PYTHON" experiments/plot_vls_gate1_aloha.py \
+  --run "$RUN" --font /path/to/NotoSansKR-Regular.ttf
+```
+
+`figures/`에 최종 응답 오차 하한과 허용오차별 반례 비율의 PNG·SVG, 원시 hash·집계값을 포함한 `FIGURE_DATA.json` 생성. 관측별 최대값과 360개 미래 조건·720개 기준 경로의 반례 수를 구분. 최종 Value clipping 전·후 일치 여부도 확인.
+
+`PARTIAL_AGGREGATION_DIAGNOSTIC.json`은 저장 값만 사용하는 사후 참고 분석. 후보 0·4의 미래별 다섯 번째 draw만 교체하고 나머지는 유지한 채 공식 `majority_mean`으로 재집계. 관측·기준 잡음·donor의 반복 조합은 독립 episode가 아니며, 이 분석을 학습된 가속기의 오류율·전체 planner 재실행·실제 성공률로 해석하지 않음. 연구 결과와 진행 판단은 Notion에서 관리.
+
 ## NFE 정정
 
 공식 `CosmosPolicySampler`는 설정 step 1·2·3·4·5에서 실제 forward 1·1·3·4·5회. 따라서 미래당 value는 14 NFE, 후보당 value 42 NFE, action+future 포함 61 NFE. 이전 45·64는 설정 step 합계이며 실제 NFE와 다름. 기존 선택 일치율·실측 시간에는 영향 없음. 이전 원시 결과·고정 소스는 provenance를 위해 유지.
