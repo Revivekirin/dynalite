@@ -16,6 +16,8 @@ The scout captures complete native value paths, their prefixes and matched signe
 
 Configured value steps 1/2/3/4/5 use 1/1/3/4/5 actual forwards. All inference calls and cache hits are accounted for. Each completed probe includes 774 planner forwards, original-output checks where prior references exist, and two exact initial-override/condition-frame controls. A separate CPU audit checks cache/recomputation accounting, the official majority threshold and tie semantics.
 
+The internal `independent` label means the original candidate-offset seed convention. Adjacent native candidate seeds can overlap across different draws; it does not assert mutual independence of every candidate/draw. Independent reference blocks are disjoint seed blocks. `common` deliberately shares the same seed across candidates at a matching draw.
+
 ## Selection gate and full runtime
 
 Each cheap query family selects a shortlist size or fallback threshold using calibration episodes. The exploratory validation set ranks the resulting candidates. Tier 1 requires >=95% matched-native choice, <=85% of native value calls, no more than five percentage points of loss against the independent model consensus and no more than 0.00005 extra mean model-score loss. Extra-seed stress agreement below 85% disqualifies a Tier 1 winner. If none qualifies, the controller explicitly labels the best affordable held-out run exploratory rather than declaring a validated accelerator.
@@ -23,6 +25,8 @@ Each cheap query family selects a shortlist size or fallback threshold using cal
 Full runs the selected policy and native baseline from the actual inference path, twice per case, in alternating order on the same physical GPU. Templates and fixed futures are prepared before timing. Actual execution must match the development simulator's selected candidate and NFE accounting in a two-case preflight. Full then covers 40 held-out episodes x four new seeds, 160 cases. Repeated seeds are not independent episodes.
 
 Timing is **value-stage only**, conditional on saved actions/futures. It is not complete planner E2E or robot success. Runtime reports keep matched-native choice, consensus agreement, model-score loss, actual NFE and paired latency separate. Concurrent engineering-smoke timings are discarded and never included in performance results.
+
+The timed baseline calls the official `get_value_prediction` directly. Raw-value capture, duplicate aggregation and parity assertions run outside timing in preflight, so audit overhead is not attributed to the native baseline.
 
 ## Durable artifacts
 

@@ -108,7 +108,7 @@ def main():
         chosen=max(affordable,key=lambda r:(r['validation']['match'],r['validation']['reference_match'],-r['validation']['reference_loss'],-r['validation']['calls']))
         purpose='Exploratory held-out test of the best affordable development frontier; accuracy gate not met.'
     selection=dict(selected=chosen,selected_at=time.time(),scout_elapsed_s=time.time()-scout['started'],
-        development_accuracy_gate_passed=chosen['tier']==1,purpose=purpose,
+        development_accuracy_gate_passed=bool(eligible),purpose=purpose,
         probe_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/'probes').glob('*.json')},
         development_only=True,full_episode_count=40)
     write(root/'SELECTION.json',selection)

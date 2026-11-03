@@ -41,12 +41,16 @@ class RuntimeStudy(ProbeStudy):
         return self.value(y),capture['initial'],calls==ACTUAL[steps-1]
 
     def baseline(self,templates,futures,block):
-        before=self.nfe;scores=[];raw=[]
+        before=self.nfe;scores=[]
         for c in range(8):
-            v=self.score(templates[c],futures[c],195+c+1000*block)
-            scores.append(self.aggregate(v));raw.append([float(x.item()) for x in v])
+            predicted=self.native.get_value_prediction(self.cfg,self.planner,
+                copy.deepcopy(templates[c]['data_batch']),[x.clone() for x in futures[c]],
+                seed=195+c+1000*block,randomize_seed=False,num_denoising_steps_value=5,
+                use_ensemble_value_predictions=True,num_value_predictions_in_ensemble=5)['value_prediction']
+            scores.append(float(predicted))
         assert self.nfe-before==336
-        return dict(scores=scores,raw_values=raw,selected=int(np.argmax(scores)),nfe=336)
+        assert np.isfinite(scores).all()
+        return dict(scores=scores,selected=int(np.argmax(scores)),nfe=336)
 
     def selected(self,templates,futures,block,plan):
         before=self.nfe;cheap=plan['cheap'];scores=[];cache={}
@@ -136,7 +140,14 @@ def main():
                 timings.append(pair)
             reference=np.array([[c['seed_blocks'][str(k)]['score'] for c in row['candidates']] for k in range(2,8)]).mean(0)
             if a.phase=='preflight':
-                assert native['raw_values']==[c['seed_blocks']['0']['raw_values'] for c in row['candidates']]
+                # Capture/reaggregation assertions are deliberately outside timers.
+                audited_raw=[]
+                for c in range(8):
+                    raw=study.score(templates[c],futures[c],195+c)
+                    assert study.aggregate(raw)==native['scores'][c]
+                    audited_raw.append([float(v.item()) for v in raw])
+                assert audited_raw==[c['seed_blocks']['0']['raw_values'] for c in row['candidates']]
+                native['raw_values']=audited_raw
                 probe=root/'probes'/f"{index:04d}_{plan['cheap']['seed_mode']}_b00.json"
                 captured=json.loads(probe.read_text());agg=native_cpu_aggregate(contract['vendor'])
                 cheap,calls,cached=cheap_scores(captured,plan['cheap'],agg)
