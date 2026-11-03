@@ -2,6 +2,8 @@
 
 후속 공식 ensemble 실행은 [공식 ensemble 기준선](ENSEMBLE.md) 참조. 아래 내용과 `aloha_v1` 코드는 완료된 첫 실험의 설정을 보존.
 
+후속 value 예산 분석·seed 반복 실행은 [고정 미래의 value seed 반복](VALUE_SEEDS.md) 참조.
+
 공식 ALOHA base policy로 후보 행동 8개를 생성하고, rollout-refined ALOHA planning checkpoint로 미래와 V(s′) 평가. 행동 생성 10회, 미래 예측 5회, value 5회가 기준. 미래 예측의 동일한 5회 경로에서 1–5회째 clean estimate 비교.
 
 공식 best-of-8 모델의 구성 요소를 사용하되, 첫 분석에서는 future/value ensemble을 고정한 단순 설정 사용. 논문의 3-future/5-value ensemble 전체 재현 결과가 아님. 서로 다른 future seed 2개와 value seed 2개는 안정성 진단용 반복이며, 독립적인 환경 표본으로 세지 않음.
