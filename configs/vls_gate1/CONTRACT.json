@@ -1,0 +1,180 @@
+{
+  "assets": "/home/hoon/vla/data/dynalite_aloha_v1/ASSETS.json",
+  "repositories": {
+    "base": {
+      "repo": "nvidia/Cosmos-Policy-ALOHA-Predict2-2B",
+      "revision": "68e3f927e98e464a954cc157fd0b37e65e185b45"
+    },
+    "planner": {
+      "repo": "nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B",
+      "revision": "160f84b260b9a2f2f8807c8d5c6842fa4ca98c65"
+    },
+    "data": {
+      "repo": "nvidia/ALOHA-Cosmos-Policy",
+      "revision": "948656f0c73cc817b90781076ab317dc8dbe41ef"
+    }
+  },
+  "vendor": "/home/hoon/vla/vendor/cosmos-policy",
+  "vendor_commit": "18a2accadf4e7a3531e56754102af5a24d2316da",
+  "observation_bank_sha256": "fe7a72b74ca5567c2fa408f6d1872d3d0862bcf0cfc57b3e4d10c738d59adc20",
+  "native_utils_sha256": "a95c74f33f519f4c0ce048c3ba2694989d3a7c431bf0f324a274413cde4c0b47",
+  "version": "vls_gate1",
+  "created": 1793683851.044072,
+  "source_run": "/home/hoon/vla/runs/dynalite_aloha_seed_v3_20261103",
+  "source_raw_sha256": {
+    "full_part0": "f9dff501a91f6cebecbeffd337110b1b48e4c086a05749e2e5be375f7983b1f8",
+    "full_part1": "14478528dacd0387e35eed840cc725479c05cb119363499f113d15c509c4bdcc",
+    "full_part2": "d6e6089a2b4a3420f75511418b73ffa30f5aa82136a335d2b499a84f42cf9ab3",
+    "full_part3": "883e102d54ce4d96d0c1c2f1c3b34f2794780e4a0cc3a22b3353200dba21ce53"
+  },
+  "indices": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    16,
+    22,
+    25,
+    28,
+    31,
+    34,
+    40,
+    43,
+    58,
+    70,
+    76,
+    85,
+    97,
+    103,
+    115,
+    124,
+    133,
+    142,
+    154,
+    160,
+    169,
+    181,
+    193,
+    208,
+    229,
+    241,
+    250,
+    262,
+    265,
+    277,
+    289,
+    292,
+    307,
+    319,
+    325,
+    337,
+    349,
+    367,
+    379,
+    385,
+    397,
+    409,
+    418,
+    424,
+    439,
+    451,
+    457,
+    466,
+    478,
+    484,
+    496,
+    505,
+    514,
+    523,
+    535
+  ],
+  "smoke_indices": [
+    1,
+    43,
+    160,
+    292,
+    424
+  ],
+  "observations": 60,
+  "cases": 360,
+  "candidates": [
+    0,
+    4
+  ],
+  "future_members": [
+    0,
+    1,
+    2
+  ],
+  "anchor_blocks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "primary_anchor_blocks": [
+    0,
+    1
+  ],
+  "donor_blocks": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "sigma_schedule": [
+    80.0,
+    42.29112243652344,
+    20.972448348999023,
+    9.618250846862793,
+    4.0
+  ],
+  "modes": [
+    "value_permutation",
+    "auxiliary_swap",
+    "joint"
+  ],
+  "conditioned_frames": [
+    0,
+    6,
+    7,
+    8,
+    9
+  ],
+  "auxiliary_frames": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "value_frame": 10,
+  "epsilon": 0.0001,
+  "epsilon_sweep": [
+    0.0001,
+    0.0005,
+    0.001
+  ],
+  "widespread_fraction": 0.2,
+  "primary_scope": "Initial Gaussian interventions with fixed condition and exact mathematical value-frame mean. Final native 5-step readout and instantaneous sigma=80 response. Intermediate swaps are stress diagnostics.",
+  "numerical_controls": "Same-input repeat and conditioned-frame-only change must be bit-exact; original 8 anchor values exact; initial override exact; mean drift64 < 1e-10.",
+  "nfe_per_case": 460,
+  "actual_native_value_calls": 42,
+  "actual_native_planner_calls": 61,
+  "interpretation": "Observed range R implies at least R/2 worst approximation error for any deterministic mean-only function on those tested inputs. Not a global sufficiency guarantee, success tolerance, or accelerator benchmark.",
+  "source_sha256": {
+    "experiments/vls_gate1_aloha.py": "311357973ac526c1bc879a9adc0489c321f7da1ea96701abbe28fff3d2f231e1",
+    "experiments/report_vls_gate1_aloha.py": "d2cf2e9605ad1168118d0d322121d4b8314d3a9fad902e4c78a2284c655ff547",
+    "experiments/campaign_vls_gate1_aloha.py": "706bf232da85846e67058a9e307482db63706718f862d857757df3f1916d0623",
+    "experiments/ensemble_aloha.py": "a0558578001434c44e1259f72421866e07f5bbdcd361a84e48027d55f9d2bed5",
+    "experiments/prepare_aloha.py": "314d5e8b44c8885188894a03a70d188a05fcb481b216a74d35b28598ce3d2e40",
+    "experiments/campaign_aloha.py": "7296f20211fcf2d407e28d87570ac240b8cab7eeed4ea81b5abef3f7c0280b8e"
+  }
+}

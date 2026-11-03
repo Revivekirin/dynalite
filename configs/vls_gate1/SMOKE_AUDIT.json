@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "time": 1793683928.8507493,
+  "cases": 5,
+  "source_sha256": "311357973ac526c1bc879a9adc0489c321f7da1ea96701abbe28fff3d2f231e1",
+  "original_value_parity_count": 40,
+  "verified_control_pairs": 120,
+  "native_dit_nfe": 2300
+}

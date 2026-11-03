@@ -1,0 +1,16 @@
+{
+  "time": 1793683998.1657462,
+  "sampler": "CosmosPolicySampler",
+  "cpu_control_flow_only": true,
+  "counts": {
+    "1": 1,
+    "2": 1,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "10": 10
+  },
+  "value_per_future": 14,
+  "value_per_candidate": 42,
+  "planner_per_candidate": 61
+}
