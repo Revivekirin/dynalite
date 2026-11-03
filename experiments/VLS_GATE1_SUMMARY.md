@@ -38,3 +38,12 @@ $PYTHON experiments/campaign_vls_gate1_summary.py --root "$RUN" --configs config
 ```
 
 Full requires passing CPU preflight and five-task smoke under identical frozen source hashes. Dummy GPU-number processes are reclaimable; dummy tmux sessions remain untouched. Failed workers are recorded and require inspection before explicit resume. Outputs use fsynced JSONL, feature tensors, progress/heartbeat/ETA, source/parent/raw hashes and final completion audit. Preserve the previous Gate 1 evidence. Delete disposable smoke payloads after retaining smoke audit/report, and delete finished full logs after the final audit succeeds.
+
+## CPU result figures
+
+```bash
+CUDA_VISIBLE_DEVICES='' "$PYTHON" experiments/plot_vls_gate1_summary.py \
+  --run "$RUN" --font /path/to/NotoSansKR-Regular.ttf
+```
+
+Verifies completed reports and raw hashes, matches all 360 contexts and native baseline values against the first Gate 1, and independently recomputes observation-level bounds. Outputs comparison/tolerance PNG and SVG plots plus `figures/FIGURE_DATA.json` with bounds for every expanded-summary mode. Different summary-preserving interventions are descriptive comparisons on the same cohort, not causal accuracy gains; no fitted accelerator, action error or robot success is measured. Final research conclusions are maintained in Notion.
