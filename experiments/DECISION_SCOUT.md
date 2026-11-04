@@ -41,3 +41,14 @@ Runtime root: `/home/hoon/vla/runs/vls_decision_scout_20261104`.
 - `full_gpu*/results.jsonl`, `FULL_REPORT.json`, `FULL_COMPLETE.json`: fsynced held-out evidence and final audit.
 
 The two probe workers stop taking new jobs at the deadline. The controller waits for their current jobs to finish and releases their GPU models before the actual preflight/full. It filters free devices through `[0,1]` and respects foreign real jobs. Dummy GPU-number tmux sessions remain untouched. Disposable unselected probe payloads and successful logs are deleted after retaining selection summaries, hashes and the payloads needed by the chosen preflight. Failure logs remain available for inspection.
+
+## Completed-result audit and figures
+
+```bash
+CUDA_VISIBLE_DEVICES='' /home/hoon/vla/vendor/cosmos-policy/.venv/bin/python \
+  experiments/plot_decision_full.py \
+  --root /home/hoon/vla/runs/vls_decision_scout_20261104 \
+  --font /path/to/NotoSansKR-Regular.ttf
+```
+
+Checks frozen sources, raw hashes, complete held-out case accounting and exact agreement between refined scores and their native baseline scores. Recomputes latency and choices, locates pruned native winners, and validates the independent model-score reference. Outputs PNG/SVG latency and episode-by-seed selection figures plus `figures/FIGURE_DATA.json`. Bootstrap resamples the 40 episodes, conditional on the four fixed seed blocks; it does not treat 160 cases as independent episodes. Research conclusions remain in Notion.
