@@ -7,6 +7,7 @@ Cosmos Policy의 미래 예측 계산량과 행동 선택의 안정성을 분석
 - [최종 연구 계획 · Markdown](docs/research-plan.md)
 - [최종 연구 계획 · HTML](docs/research-plan.html) — 파일을 브라우저에서 열어 보기
 - [VLS 연구·실험 설명 · HTML](docs/vls-research.html) — 연구 질문, 실제 후보 선별 사례, 실측 결과와 후보 수 비교를 담은 단일 파일
+- [VLS 관련 연구·다음 방향 · HTML](docs/vls-related-work-roadmap.html) — PSP 포함 핵심 문헌, Cosmos 구조 가설, 프로파일링 이후의 판단 순서
 - [ALOHA 첫 실험 결과](docs/results/aloha_v1/README.md) — 180 episodes, 관측 540개. 계산 절감과 평가 잡음 민감도 분석
 - [공식 ensemble 기준선 실행](experiments/ENSEMBLE.md) — 3-future/5-value 설정, 잡음 민감도와 계산 절감 비교
 - [Value 예산·seed 반복 실행](experiments/VALUE_SEEDS.md) — 저장된 예측의 예산 분석, 관측 60개·잡음 8묶음 반복
