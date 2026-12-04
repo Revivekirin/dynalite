@@ -1,0 +1,2132 @@
+{
+  "checkpoint": {
+    "repo": "nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+    "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8"
+  },
+  "benchmark": {
+    "code_revision": "4976dc30028e805ff8094b55501d532c48fec182",
+    "assets_revision": "dd2bd61b7d9a6fef1abc52d606e983b41886a149",
+    "suite": "libero_goal",
+    "category": "Robot Initial States",
+    "renderer": "OSMesa",
+    "continuation_seeds": [
+      195,
+      209
+    ]
+  },
+  "denoiser_calls_per_decision": 89,
+  "states": [
+    {
+      "index": 294,
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "variant": "open_the_middle_drawer_of_the_cabinet_view_0_0_100_0_0_initstate_191",
+      "initial_state_sha256": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "candidates": {
+        "direct": {
+          "action_sha256": "c9350cb89bd93453b8558b2aa68f710ba0dc4e1ce486aac9a854b7bf8f3c7370",
+          "shallow3_scores": [
+            [
+              0.29927754402160645,
+              0.2938101589679718,
+              0.29712316393852234
+            ],
+            [
+              0.2875142991542816,
+              0.2907366156578064,
+              0.29462987184524536
+            ]
+          ],
+          "deep1_scores": [
+            0.3016141355037689,
+            0.2896146774291992
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "-x": {
+          "action_sha256": "aac663807bdf419a70937806f7068ae24baf0f0f49eefc7b65234279db4ef64e",
+          "shallow3_scores": [
+            [
+              0.28462114930152893,
+              0.2877620458602905,
+              0.2845135033130646
+            ],
+            [
+              0.288783997297287,
+              0.28755611181259155,
+              0.2881069779396057
+            ]
+          ],
+          "deep1_scores": [
+            0.28263595700263977,
+            0.28715527057647705
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "+x": {
+          "action_sha256": "4351d99a2d35559b40652793181c54cd858db91244699cd3b37b73a4b439e428",
+          "shallow3_scores": [
+            [
+              0.27389100193977356,
+              0.26846787333488464,
+              0.26599156856536865
+            ],
+            [
+              0.2691572606563568,
+              0.2760328948497772,
+              0.2778637707233429
+            ]
+          ],
+          "deep1_scores": [
+            0.2772219777107239,
+            0.2717636525630951
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 32
+        },
+        "-y": {
+          "action_sha256": "ee56080473b2b61156a5fb596c207d05e264cb4e5b50104be812100bd3d44051",
+          "shallow3_scores": [
+            [
+              0.33432498574256897,
+              0.3363981246948242,
+              0.3349493741989136
+            ],
+            [
+              0.336603045463562,
+              0.33571597933769226,
+              0.3362075388431549
+            ]
+          ],
+          "deep1_scores": [
+            0.3345637023448944,
+            0.33694741129875183
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "+y": {
+          "action_sha256": "6fb2baf12450a6e4377c8283364c979f99bca447d84a58e7e1996eede5caf9ed",
+          "shallow3_scores": [
+            [
+              0.302730917930603,
+              0.297955721616745,
+              0.3061366081237793
+            ],
+            [
+              0.3029012382030487,
+              0.30220791697502136,
+              0.30540943145751953
+            ]
+          ],
+          "deep1_scores": [
+            0.28096386790275574,
+            0.28153035044670105
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "-z": {
+          "action_sha256": "bd878fe4a23495cee35ef0f035ade172607609787b0a5e9fc24e7b1341c52bfd",
+          "shallow3_scores": [
+            [
+              0.36880040168762207,
+              0.36829808354377747,
+              0.3677491843700409
+            ],
+            [
+              0.3687962591648102,
+              0.3676302134990692,
+              0.3686436116695404
+            ]
+          ],
+          "deep1_scores": [
+            0.36727163195610046,
+            0.36739015579223633
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "+z": {
+          "action_sha256": "878e20218082e7c848655511bfce9b4d42a1848aa154691dfd4e96968a81d78f",
+          "shallow3_scores": [
+            [
+              0.2369348555803299,
+              0.22370795905590057,
+              0.2300444394350052
+            ],
+            [
+              0.23062188923358917,
+              0.23745156824588776,
+              0.23444430530071259
+            ]
+          ],
+          "deep1_scores": [
+            0.23750178515911102,
+            0.231448695063591
+          ],
+          "success_by_continuation": [
+            true,
+            false
+          ],
+          "out_of_range_values": 16
+        }
+      }
+    },
+    {
+      "index": 299,
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "variant": "open_the_middle_drawer_of_the_cabinet_view_0_0_100_0_0_initstate_251",
+      "initial_state_sha256": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "candidates": {
+        "direct": {
+          "action_sha256": "eef29db3e802ffd7caeedd5381e25775f7ea046c53f857bbf43ad40230f5cc75",
+          "shallow3_scores": [
+            [
+              0.29898276925086975,
+              0.29835668206214905,
+              0.2983739674091339
+            ],
+            [
+              0.29702845215797424,
+              0.29769858717918396,
+              0.29827961325645447
+            ]
+          ],
+          "deep1_scores": [
+            0.2984606623649597,
+            0.29668959975242615
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 14
+        },
+        "-x": {
+          "action_sha256": "2fdf5c952aef301c58fde90ce05534bfda75f2da70c9253fcff71e46edd9e1e7",
+          "shallow3_scores": [
+            [
+              0.30901193618774414,
+              0.3102342486381531,
+              0.30941060185432434
+            ],
+            [
+              0.3101477026939392,
+              0.3112275302410126,
+              0.309857040643692
+            ]
+          ],
+          "deep1_scores": [
+            0.3077605068683624,
+            0.30898645520210266
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 14
+        },
+        "+x": {
+          "action_sha256": "e68fc39c891f5a66888f346480799e856d616062667c4a58aad559e4f44f0080",
+          "shallow3_scores": [
+            [
+              0.29185086488723755,
+              0.2889518439769745,
+              0.28793811798095703
+            ],
+            [
+              0.28978231549263,
+              0.2916617691516876,
+              0.2931869626045227
+            ]
+          ],
+          "deep1_scores": [
+            0.2925563156604767,
+            0.2905563414096832
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 25
+        },
+        "-y": {
+          "action_sha256": "34cf99c7bf51a2380156811aaa375855ea22a408972e839ea2265258b3ab413a",
+          "shallow3_scores": [
+            [
+              0.2803725302219391,
+              0.2836650311946869,
+              0.2811475992202759
+            ],
+            [
+              0.2842385470867157,
+              0.2829267084598541,
+              0.2842083275318146
+            ]
+          ],
+          "deep1_scores": [
+            0.28276801109313965,
+            0.2863052189350128
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 14
+        },
+        "+y": {
+          "action_sha256": "09c66669cba3ce2848f2eceb85704f1076b9e06bf17c8d7ff15ed5dc9b0749fa",
+          "shallow3_scores": [
+            [
+              0.2737257182598114,
+              0.27322861552238464,
+              0.2735591232776642
+            ],
+            [
+              0.2736661732196808,
+              0.27352574467658997,
+              0.27378496527671814
+            ]
+          ],
+          "deep1_scores": [
+            0.2739286720752716,
+            0.2739678919315338
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 14
+        },
+        "-z": {
+          "action_sha256": "79922fec86e396e8f86844e6aee8afa30940c9280fce8f1cc943b670f0ba9925",
+          "shallow3_scores": [
+            [
+              0.3616943061351776,
+              0.3613128662109375,
+              0.3609582185745239
+            ],
+            [
+              0.3619426190853119,
+              0.3603001534938812,
+              0.361728310585022
+            ]
+          ],
+          "deep1_scores": [
+            0.36038413643836975,
+            0.36045464873313904
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 14
+        },
+        "+z": {
+          "action_sha256": "2c52acfebdece3953c6559a912e9ebb3829c838e07ea2c2d594a1f91e50ec9ef",
+          "shallow3_scores": [
+            [
+              0.24325720965862274,
+              0.24124078452587128,
+              0.24243663251399994
+            ],
+            [
+              0.24293619394302368,
+              0.24349159002304077,
+              0.24341320991516113
+            ]
+          ],
+          "deep1_scores": [
+            0.24420934915542603,
+            0.24394364655017853
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 14
+        }
+      }
+    },
+    {
+      "index": 303,
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "variant": "open_the_middle_drawer_of_the_cabinet_view_0_0_100_0_0_initstate_291",
+      "initial_state_sha256": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "candidates": {
+        "direct": {
+          "action_sha256": "180015380fe963f084a74a31ca75101a55d52ba26d39ab386c548f74ae9410d9",
+          "shallow3_scores": [
+            [
+              0.3555442988872528,
+              0.35530054569244385,
+              0.355877548456192
+            ],
+            [
+              0.35328638553619385,
+              0.3556009829044342,
+              0.3547304570674896
+            ]
+          ],
+          "deep1_scores": [
+            0.35541486740112305,
+            0.3528919219970703
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 16
+        },
+        "-x": {
+          "action_sha256": "bb6e5f7ca0a85d233d5d23dca3e6ccf6eda05992cbe5ddfb896e49ec590f8a31",
+          "shallow3_scores": [
+            [
+              0.3624142110347748,
+              0.36441683769226074,
+              0.36186113953590393
+            ],
+            [
+              0.3650319576263428,
+              0.3647114038467407,
+              0.3644596040248871
+            ]
+          ],
+          "deep1_scores": [
+            0.36158791184425354,
+            0.36410951614379883
+          ],
+          "success_by_continuation": [
+            true,
+            false
+          ],
+          "out_of_range_values": 16
+        },
+        "+x": {
+          "action_sha256": "9727889cbaaab672e91c0854f9a3f48d55cad65f57c51d723d48fa16346622d8",
+          "shallow3_scores": [
+            [
+              0.3683356046676636,
+              0.36726483702659607,
+              0.3660554885864258
+            ],
+            [
+              0.3684190809726715,
+              0.3695388734340668,
+              0.3701460063457489
+            ]
+          ],
+          "deep1_scores": [
+            0.36724427342414856,
+            0.3673263490200043
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 29
+        },
+        "-y": {
+          "action_sha256": "ffefd98cfda83af37ad237f886005348ce1028d9f0468766acca1516a4e02aa2",
+          "shallow3_scores": [
+            [
+              0.34867915511131287,
+              0.35642769932746887,
+              0.35022521018981934
+            ],
+            [
+              0.3591308295726776,
+              0.3541947305202484,
+              0.357428640127182
+            ]
+          ],
+          "deep1_scores": [
+            0.3537939488887787,
+            0.3625417947769165
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "+y": {
+          "action_sha256": "243ed89520a6b399caf4707f608f5fc2a6665ed32da1c560ec0697ef537bc7d9",
+          "shallow3_scores": [
+            [
+              0.3753265142440796,
+              0.37308385968208313,
+              0.3781648874282837
+            ],
+            [
+              0.3752683103084564,
+              0.3752993643283844,
+              0.3772777020931244
+            ]
+          ],
+          "deep1_scores": [
+            0.3760431706905365,
+            0.37585917115211487
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 16
+        },
+        "-z": {
+          "action_sha256": "c08f5b7e8a588b7b428258e3e12185dac50898a325971982936313138ed33f77",
+          "shallow3_scores": [
+            [
+              0.3974420726299286,
+              0.3963436186313629,
+              0.3959895074367523
+            ],
+            [
+              0.39694175124168396,
+              0.3953596353530884,
+              0.39724481105804443
+            ]
+          ],
+          "deep1_scores": [
+            0.3956332206726074,
+            0.39516064524650574
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 16
+        },
+        "+z": {
+          "action_sha256": "2132821c181de6afdbab6ab8648c05658a561fdaa3b18b1c7f2e43f37bf7fb12",
+          "shallow3_scores": [
+            [
+              0.26161059737205505,
+              0.13510926067829132,
+              0.18544919788837433
+            ],
+            [
+              0.2237054854631424,
+              0.26985618472099304,
+              0.23156996071338654
+            ]
+          ],
+          "deep1_scores": [
+            0.2613849639892578,
+            0.22230534255504608
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 16
+        }
+      }
+    },
+    {
+      "index": 551,
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "variant": "put_the_cream_cheese_in_the_bowl_view_0_0_100_0_0_initstate_237",
+      "initial_state_sha256": "485e7e27990ed3190e7ef7d9cf4bf2a79fb673410033ced06a99f184b74e9c95",
+      "candidates": {
+        "direct": {
+          "action_sha256": "0557aab385a27ea4dc20e54d30499de88a29cbd8a66887dfb3a46262adcdc41e",
+          "shallow3_scores": [
+            [
+              0.4217994511127472,
+              0.4192775785923004,
+              0.4211374819278717
+            ],
+            [
+              0.4156314432621002,
+              0.4192483425140381,
+              0.42011237144470215
+            ]
+          ],
+          "deep1_scores": [
+            0.42141249775886536,
+            0.4150336682796478
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "-x": {
+          "action_sha256": "d7c53ededa1d71817ef41dd26ce5f9b0adb43fd7a740e514afbb795d447c1804",
+          "shallow3_scores": [
+            [
+              0.3236806392669678,
+              0.36032626032829285,
+              0.3301107883453369
+            ],
+            [
+              0.37697485089302063,
+              0.3651959002017975,
+              0.3629366457462311
+            ]
+          ],
+          "deep1_scores": [
+            0.3248729407787323,
+            0.3771783411502838
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "+x": {
+          "action_sha256": "887bbdcaf36cae7c388e1305e63a32b998412725594b9eb97488514ae7559c6a",
+          "shallow3_scores": [
+            [
+              0.427881121635437,
+              0.4246080815792084,
+              0.42279112339019775
+            ],
+            [
+              0.4265356957912445,
+              0.42951080203056335,
+              0.42994359135627747
+            ]
+          ],
+          "deep1_scores": [
+            0.4279455244541168,
+            0.4266602694988251
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 31
+        },
+        "-y": {
+          "action_sha256": "c6d51f52e9bf0d215a53223bc5561a3a3f9355ebce4106bcb391ba70c3ec5f14",
+          "shallow3_scores": [
+            [
+              0.4000137150287628,
+              0.40666985511779785,
+              0.40225815773010254
+            ],
+            [
+              0.4071885049343109,
+              0.4050600528717041,
+              0.4061261713504791
+            ]
+          ],
+          "deep1_scores": [
+            0.4006253778934479,
+            0.4077519476413727
+          ],
+          "success_by_continuation": [
+            true,
+            false
+          ],
+          "out_of_range_values": 15
+        },
+        "+y": {
+          "action_sha256": "0317493209aef508ba68ebf91ab697060a48204dbae7da4df574368d627ddba6",
+          "shallow3_scores": [
+            [
+              0.416111558675766,
+              0.3955039083957672,
+              0.42418012022972107
+            ],
+            [
+              0.4160400927066803,
+              0.4151051342487335,
+              0.4229795038700104
+            ]
+          ],
+          "deep1_scores": [
+            0.41639411449432373,
+            0.4162566661834717
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 29
+        },
+        "-z": {
+          "action_sha256": "64eebe8ce5f499fc1f919745a125b01581e41c5974ceb2d465363a32dbfd73e0",
+          "shallow3_scores": [
+            [
+              0.4579125940799713,
+              0.4557488262653351,
+              0.45251262187957764
+            ],
+            [
+              0.45810532569885254,
+              0.4468138515949249,
+              0.4591762125492096
+            ]
+          ],
+          "deep1_scores": [
+            0.45594432950019836,
+            0.45625320076942444
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "+z": {
+          "action_sha256": "a20f63c4248bd1de59bb569df14c055e4c530cf1c2fdd00d30d084ee32fc1ff0",
+          "shallow3_scores": [
+            [
+              0.3548945188522339,
+              0.2080581933259964,
+              0.26849624514579773
+            ],
+            [
+              0.3216730058193207,
+              0.3682265281677246,
+              0.32892724871635437
+            ]
+          ],
+          "deep1_scores": [
+            0.35521218180656433,
+            0.3219306766986847
+          ],
+          "success_by_continuation": [
+            true,
+            false
+          ],
+          "out_of_range_values": 15
+        }
+      }
+    },
+    {
+      "index": 557,
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "variant": "put_the_cream_cheese_in_the_bowl_view_0_0_100_0_0_initstate_297",
+      "initial_state_sha256": "485e7e27990ed3190e7ef7d9cf4bf2a79fb673410033ced06a99f184b74e9c95",
+      "candidates": {
+        "direct": {
+          "action_sha256": "584646f787890194df574485efaa14afacc90a63a49d9c8e24783cfd551c8997",
+          "shallow3_scores": [
+            [
+              0.39445555210113525,
+              0.3932032287120819,
+              0.3938342034816742
+            ],
+            [
+              0.39100995659828186,
+              0.3930615484714508,
+              0.3931788504123688
+            ]
+          ],
+          "deep1_scores": [
+            0.3940078318119049,
+            0.3905433416366577
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 11
+        },
+        "-x": {
+          "action_sha256": "45360e901f9e1df017c3ea79cd43fac66a56f475f95f4dff19a3bd4a7cc2bc72",
+          "shallow3_scores": [
+            [
+              0.3530997931957245,
+              0.35529884696006775,
+              0.3538893759250641
+            ],
+            [
+              0.35649338364601135,
+              0.3550311326980591,
+              0.3541269302368164
+            ]
+          ],
+          "deep1_scores": [
+            0.35209378600120544,
+            0.35561659932136536
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 11
+        },
+        "+x": {
+          "action_sha256": "894220581be83902e1b0f8ac9f9e2ff2a6e25540779e4d050918c1fe146573e5",
+          "shallow3_scores": [
+            [
+              0.42129674553871155,
+              0.41930076479911804,
+              0.41805437207221985
+            ],
+            [
+              0.42075347900390625,
+              0.42246291041374207,
+              0.42316094040870667
+            ]
+          ],
+          "deep1_scores": [
+            0.4207722842693329,
+            0.42026129364967346
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 26
+        },
+        "-y": {
+          "action_sha256": "a977371875beff1c3b3989bb94eea08542b452b7cf0eb3913a4d5eac4d3a4ac6",
+          "shallow3_scores": [
+            [
+              0.38332119584083557,
+              0.3864317834377289,
+              0.3840092718601227
+            ],
+            [
+              0.3869355618953705,
+              0.38530638813972473,
+              0.38593530654907227
+            ]
+          ],
+          "deep1_scores": [
+            0.38420796394348145,
+            0.3878509998321533
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 11
+        },
+        "+y": {
+          "action_sha256": "5eeacc937a10ad14b358c54df37872edb1c164e1c733b708b9d62c1fc1467c84",
+          "shallow3_scores": [
+            [
+              0.4135436713695526,
+              0.4119090139865875,
+              0.41523873805999756
+            ],
+            [
+              0.4133870601654053,
+              0.4131747782230377,
+              0.4148329198360443
+            ]
+          ],
+          "deep1_scores": [
+            0.41176143288612366,
+            0.41163507103919983
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "-z": {
+          "action_sha256": "528bb5ca2536f4e183717afa1c4e9e4f954cc8e34d943cb78c1887a4c514d4aa",
+          "shallow3_scores": [
+            [
+              0.4436873495578766,
+              0.4431377947330475,
+              0.4421285092830658
+            ],
+            [
+              0.4439760446548462,
+              0.4412505626678467,
+              0.44437122344970703
+            ]
+          ],
+          "deep1_scores": [
+            0.44208887219429016,
+            0.4423227608203888
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 14
+        },
+        "+z": {
+          "action_sha256": "3ea9166f4dd881e2be1037f2a48411d3cb189509bb9db6c24cf123027e36a9c8",
+          "shallow3_scores": [
+            [
+              0.37066981196403503,
+              0.3670055568218231,
+              0.367495059967041
+            ],
+            [
+              0.37067458033561707,
+              0.3717517852783203,
+              0.3693092167377472
+            ]
+          ],
+          "deep1_scores": [
+            0.3714011609554291,
+            0.37114205956459045
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 11
+        }
+      }
+    },
+    {
+      "index": 542,
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "variant": "put_the_cream_cheese_in_the_bowl_view_0_0_100_0_0_initstate_137",
+      "initial_state_sha256": "485e7e27990ed3190e7ef7d9cf4bf2a79fb673410033ced06a99f184b74e9c95",
+      "candidates": {
+        "direct": {
+          "action_sha256": "d419f655c939a6eaa7168f3dcfac3775d17bcbfe4295b75bf24baffcc468e3cb",
+          "shallow3_scores": [
+            [
+              0.4088618755340576,
+              0.40644359588623047,
+              0.40750715136528015
+            ],
+            [
+              0.40405571460723877,
+              0.4062674939632416,
+              0.40660175681114197
+            ]
+          ],
+          "deep1_scores": [
+            0.40896686911582947,
+            0.4042936861515045
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 14
+        },
+        "-x": {
+          "action_sha256": "113c52eab11adf2b27283fa8af4cf589428ffa81cfb5fb3995b1b340b0aed018",
+          "shallow3_scores": [
+            [
+              0.38436105847358704,
+              0.38598382472991943,
+              0.3840951919555664
+            ],
+            [
+              0.3868853747844696,
+              0.3861587941646576,
+              0.38610923290252686
+            ]
+          ],
+          "deep1_scores": [
+            0.3837334215641022,
+            0.3860990107059479
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 14
+        },
+        "+x": {
+          "action_sha256": "d93bae0202fed05aa8544140fe2fd9460e5e077693934588d52190c22e6a8485",
+          "shallow3_scores": [
+            [
+              0.4246528148651123,
+              0.420780748128891,
+              0.4194188416004181
+            ],
+            [
+              0.42252472043037415,
+              0.4256901741027832,
+              0.42642104625701904
+            ]
+          ],
+          "deep1_scores": [
+            0.4261280298233032,
+            0.42458343505859375
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 29
+        },
+        "-y": {
+          "action_sha256": "212dd02ea239917828e7df197641f03f9ec833f6dec1922781c1cde4dcd97b18",
+          "shallow3_scores": [
+            [
+              0.39182600378990173,
+              0.39462947845458984,
+              0.39248332381248474
+            ],
+            [
+              0.3950165808200836,
+              0.3936493396759033,
+              0.3942047357559204
+            ]
+          ],
+          "deep1_scores": [
+            0.3920905590057373,
+            0.3951592743396759
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 14
+        },
+        "+y": {
+          "action_sha256": "04b334edead9d3dd574063f2bc01f4d202388caa21085f0b6e2f9cc3888c861a",
+          "shallow3_scores": [
+            [
+              0.4228406250476837,
+              0.4206027090549469,
+              0.4233357608318329
+            ],
+            [
+              0.4228397607803345,
+              0.4222705364227295,
+              0.42323267459869385
+            ]
+          ],
+          "deep1_scores": [
+            0.4232754707336426,
+            0.423322468996048
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "-z": {
+          "action_sha256": "8a63be09d480441905b38f1bb7b646ccf858f4f5a9ab2335f53224df69e0feb4",
+          "shallow3_scores": [
+            [
+              0.46859896183013916,
+              0.4687180519104004,
+              0.4686342775821686
+            ],
+            [
+              0.4684617519378662,
+              0.4689323902130127,
+              0.4685654640197754
+            ]
+          ],
+          "deep1_scores": [
+            0.4677645266056061,
+            0.4676040709018707
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 16
+        },
+        "+z": {
+          "action_sha256": "634c3a28283bb7d644046aad84d8e9abddc951fa63352e8d698e76688bd47b71",
+          "shallow3_scores": [
+            [
+              0.39071762561798096,
+              0.38868895173072815,
+              0.38959965109825134
+            ],
+            [
+              0.39031198620796204,
+              0.3913734257221222,
+              0.3903144598007202
+            ]
+          ],
+          "deep1_scores": [
+            0.3911517858505249,
+            0.390737920999527
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 14
+        }
+      }
+    },
+    {
+      "index": 332,
+      "task": "put_the_bowl_on_the_stove",
+      "variant": "put_the_bowl_on_the_stove_view_0_0_100_0_0_initstate_172",
+      "initial_state_sha256": "5b071f3bb26bf0ce3b866621d8c9037d793aae5d25f9ae686a1d9048c4e56b88",
+      "candidates": {
+        "direct": {
+          "action_sha256": "da0120e817f88222527fc2a8ad138140ce91c147592d239a1460c251845ec858",
+          "shallow3_scores": [
+            [
+              0.45105814933776855,
+              0.45188871026039124,
+              0.45158207416534424
+            ],
+            [
+              0.4523177444934845,
+              0.45199671387672424,
+              0.4516482353210449
+            ]
+          ],
+          "deep1_scores": [
+            0.45105162262916565,
+            0.4523385763168335
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 13
+        },
+        "-x": {
+          "action_sha256": "1b30cd969c7a4509de8f72fc6e32b9c4ac661d34afce6acff094308e260ede4d",
+          "shallow3_scores": [
+            [
+              0.4313504993915558,
+              0.43105635046958923,
+              0.43156132102012634
+            ],
+            [
+              0.43086183071136475,
+              0.4313141405582428,
+              0.4312635660171509
+            ]
+          ],
+          "deep1_scores": [
+            0.431527704000473,
+            0.4308433532714844
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 13
+        },
+        "+x": {
+          "action_sha256": "b79a2ef27fb9df35712ad03bac62f1f5b62a18693a2d0f977a5667a53ccf606d",
+          "shallow3_scores": [
+            [
+              0.4560651481151581,
+              0.4570351839065552,
+              0.45737072825431824
+            ],
+            [
+              0.45666834712028503,
+              0.45617541670799255,
+              0.45611825585365295
+            ]
+          ],
+          "deep1_scores": [
+            0.45624589920043945,
+            0.45683369040489197
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 29
+        },
+        "-y": {
+          "action_sha256": "078af648709d546e958c4aae919b049f5960804594793386feb72d4602551b0a",
+          "shallow3_scores": [
+            [
+              0.4564279615879059,
+              0.4558399021625519,
+              0.45630523562431335
+            ],
+            [
+              0.4558018743991852,
+              0.45613929629325867,
+              0.45599082112312317
+            ]
+          ],
+          "deep1_scores": [
+            0.4564773738384247,
+            0.4560028314590454
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 13
+        },
+        "+y": {
+          "action_sha256": "f43ba529db967f54068c5c44dc1d6ab890b653ca9b4453c1cf61e496b4e8e169",
+          "shallow3_scores": [
+            [
+              0.45761024951934814,
+              0.4581850469112396,
+              0.45727911591529846
+            ],
+            [
+              0.4575267732143402,
+              0.45742106437683105,
+              0.4571134150028229
+            ]
+          ],
+          "deep1_scores": [
+            0.45791611075401306,
+            0.4578076899051666
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 13
+        },
+        "-z": {
+          "action_sha256": "a6c1841ebb576c7831e08b7deebac8d65a4f6bf5682d987a9e920c17b4884e20",
+          "shallow3_scores": [
+            [
+              0.48053082823753357,
+              0.4807920753955841,
+              0.48100706934928894
+            ],
+            [
+              0.480610728263855,
+              0.48149585723876953,
+              0.4804753065109253
+            ]
+          ],
+          "deep1_scores": [
+            0.48064330220222473,
+            0.48077449202537537
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 16
+        },
+        "+z": {
+          "action_sha256": "b5fb266aea82e6624ac7a5f57eca847c4ff2c22a397bb7b4962bdbad9e279269",
+          "shallow3_scores": [
+            [
+              0.4167719781398773,
+              0.4182222783565521,
+              0.41770410537719727
+            ],
+            [
+              0.41751551628112793,
+              0.4164888560771942,
+              0.4170497953891754
+            ]
+          ],
+          "deep1_scores": [
+            0.41671863198280334,
+            0.4174315631389618
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 13
+        }
+      }
+    },
+    {
+      "index": 336,
+      "task": "put_the_bowl_on_the_stove",
+      "variant": "put_the_bowl_on_the_stove_view_0_0_100_0_0_initstate_242",
+      "initial_state_sha256": "5b071f3bb26bf0ce3b866621d8c9037d793aae5d25f9ae686a1d9048c4e56b88",
+      "candidates": {
+        "direct": {
+          "action_sha256": "136e20aef9d3f4d9128a400ba5b4e29bf3dde2caf9eea346e1a7135ef1acf7ce",
+          "shallow3_scores": [
+            [
+              0.44324150681495667,
+              0.442860871553421,
+              0.4432127773761749
+            ],
+            [
+              0.44286003708839417,
+              0.44274064898490906,
+              0.4427490234375
+            ]
+          ],
+          "deep1_scores": [
+            0.4432668387889862,
+            0.44283199310302734
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 13
+        },
+        "-x": {
+          "action_sha256": "4be93df55d5e598f5515128c3c673a4e7ed0e2d70b69b57c5679627fcf6db49e",
+          "shallow3_scores": [
+            [
+              0.4292243719100952,
+              0.4295085668563843,
+              0.429105281829834
+            ],
+            [
+              0.42981064319610596,
+              0.430022269487381,
+              0.42993009090423584
+            ]
+          ],
+          "deep1_scores": [
+            0.4293624460697174,
+            0.4299076497554779
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 13
+        },
+        "+x": {
+          "action_sha256": "01cd7b5ffdb14f25df6ae2cc052e3eaa2c0f18ce50bab00ab5f04343fc710d23",
+          "shallow3_scores": [
+            [
+              0.4557556211948395,
+              0.4552582800388336,
+              0.4554155170917511
+            ],
+            [
+              0.45535996556282043,
+              0.4559880495071411,
+              0.4560244381427765
+            ]
+          ],
+          "deep1_scores": [
+            0.4558321535587311,
+            0.4553832709789276
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 26
+        },
+        "-y": {
+          "action_sha256": "932fedfce066a80df3ff1725da078d78e5533cbf765260395079dbf36a584bfd",
+          "shallow3_scores": [
+            [
+              0.44621190428733826,
+              0.4480018615722656,
+              0.4470095634460449
+            ],
+            [
+              0.44806596636772156,
+              0.44782260060310364,
+              0.4475874900817871
+            ]
+          ],
+          "deep1_scores": [
+            0.4465302526950836,
+            0.44826892018318176
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 13
+        },
+        "+y": {
+          "action_sha256": "f914e637d20e34b510a4269f2cf831b00fc46633f192c455d5cbd2c902f5e7be",
+          "shallow3_scores": [
+            [
+              0.4455134868621826,
+              0.44505009055137634,
+              0.445878267288208
+            ],
+            [
+              0.4454527199268341,
+              0.4455054700374603,
+              0.44592514634132385
+            ]
+          ],
+          "deep1_scores": [
+            0.4455605447292328,
+            0.4454510509967804
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 13
+        },
+        "-z": {
+          "action_sha256": "9d76186608596f3940702079610f359c36071f3506ec870fa3516952e79df14a",
+          "shallow3_scores": [
+            [
+              0.47036609053611755,
+              0.47044920921325684,
+              0.47021982073783875
+            ],
+            [
+              0.47041353583335876,
+              0.4699897766113281,
+              0.4706522226333618
+            ]
+          ],
+          "deep1_scores": [
+            0.4703342020511627,
+            0.4704352915287018
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 18
+        },
+        "+z": {
+          "action_sha256": "3602a61fa776651adc274b99094d4d8b9adc5a0674d3083e9b8a72f2be646cfe",
+          "shallow3_scores": [
+            [
+              0.41663339734077454,
+              0.4154775142669678,
+              0.4158642292022705
+            ],
+            [
+              0.41651126742362976,
+              0.41666921973228455,
+              0.41621914505958557
+            ]
+          ],
+          "deep1_scores": [
+            0.4166480004787445,
+            0.41651618480682373
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 13
+        }
+      }
+    },
+    {
+      "index": 355,
+      "task": "put_the_bowl_on_the_stove",
+      "variant": "put_the_bowl_on_the_stove_view_0_0_100_0_0_initstate_432",
+      "initial_state_sha256": "5b071f3bb26bf0ce3b866621d8c9037d793aae5d25f9ae686a1d9048c4e56b88",
+      "candidates": {
+        "direct": {
+          "action_sha256": "ad399ef9c41ab88bfa95b674b26b56872ac9831693392aa834deba9d758b2201",
+          "shallow3_scores": [
+            [
+              0.39710915088653564,
+              0.3958926498889923,
+              0.3968290090560913
+            ],
+            [
+              0.395658016204834,
+              0.39578840136528015,
+              0.39635539054870605
+            ]
+          ],
+          "deep1_scores": [
+            0.3971675634384155,
+            0.39584818482398987
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "-x": {
+          "action_sha256": "726961f418048e480a0868544b51da694f224f7d5470a5325beaacad738b6a7d",
+          "shallow3_scores": [
+            [
+              0.3720378875732422,
+              0.37472060322761536,
+              0.3726636469364166
+            ],
+            [
+              0.37718141078948975,
+              0.3756059408187866,
+              0.3763456642627716
+            ]
+          ],
+          "deep1_scores": [
+            0.3721003830432892,
+            0.3773569166660309
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "+x": {
+          "action_sha256": "1e6370d6ed5d4bb40bbf3d8c82daa9ebe2d7f4c3161971f6ec869a9bdbc962bb",
+          "shallow3_scores": [
+            [
+              0.40852728486061096,
+              0.40685009956359863,
+              0.4067705571651459
+            ],
+            [
+              0.40754780173301697,
+              0.4088081419467926,
+              0.4086543023586273
+            ]
+          ],
+          "deep1_scores": [
+            0.4086216390132904,
+            0.40752628445625305
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 29
+        },
+        "-y": {
+          "action_sha256": "a231ee72a690a57be2ffdf8efbf7ff502eb306d372610109cbd1294870a5e6c4",
+          "shallow3_scores": [
+            [
+              0.4097371995449066,
+              0.4122025966644287,
+              0.4108259677886963
+            ],
+            [
+              0.4121670722961426,
+              0.41188502311706543,
+              0.4114610254764557
+            ]
+          ],
+          "deep1_scores": [
+            0.4095374345779419,
+            0.41206416487693787
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "+y": {
+          "action_sha256": "ee273ff8cd76bf0a4f8d14439aac2810a4bac87adc7c62eb63574525e70ffd29",
+          "shallow3_scores": [
+            [
+              0.3895243704319,
+              0.38828885555267334,
+              0.3898261487483978
+            ],
+            [
+              0.38926124572753906,
+              0.38931402564048767,
+              0.3899129331111908
+            ]
+          ],
+          "deep1_scores": [
+            0.3896181881427765,
+            0.38926419615745544
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 15
+        },
+        "-z": {
+          "action_sha256": "1b397705f8570883afccb5db97c5f1c89f0875d096a2d322d8609eeae3f94104",
+          "shallow3_scores": [
+            [
+              0.4266296923160553,
+              0.42663562297821045,
+              0.42574524879455566
+            ],
+            [
+              0.42650893330574036,
+              0.4249567985534668,
+              0.426859050989151
+            ]
+          ],
+          "deep1_scores": [
+            0.42663121223449707,
+            0.42651697993278503
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 16
+        },
+        "+z": {
+          "action_sha256": "6b28388525ff44c2ccdc9ae8ab5697119a43b25fba4d5d54ee66f90397db2764",
+          "shallow3_scores": [
+            [
+              0.3932167589664459,
+              0.393136590719223,
+              0.39294517040252686
+            ],
+            [
+              0.39357662200927734,
+              0.39321914315223694,
+              0.3935321271419525
+            ]
+          ],
+          "deep1_scores": [
+            0.39318034052848816,
+            0.39351311326026917
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 15
+        }
+      }
+    },
+    {
+      "index": 655,
+      "task": "put_the_wine_bottle_on_the_rack",
+      "variant": "put_the_wine_bottle_on_the_rack_view_0_0_100_0_0_initstate_50",
+      "initial_state_sha256": "c12cdf642eb5c7b4fd04e4d3b55870f592770742ee5434ad8f80eda6168c9654",
+      "candidates": {
+        "direct": {
+          "action_sha256": "aa788bb1581a628ecf2e5275e35c7c39c8a3de3646c4cc5dd2cb655438335ca8",
+          "shallow3_scores": [
+            [
+              0.25577929615974426,
+              0.2562049329280853,
+              0.2563789486885071
+            ],
+            [
+              0.2530369758605957,
+              0.2559071183204651,
+              0.25480344891548157
+            ]
+          ],
+          "deep1_scores": [
+            0.25599205493927,
+            0.2533911168575287
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 11
+        },
+        "-x": {
+          "action_sha256": "1a0bb8bd5f6aba6c203bc66bc3519cd530dba58fbd918d17453c9f91a5874da8",
+          "shallow3_scores": [
+            [
+              0.24417926371097565,
+              0.24514596164226532,
+              0.24388642609119415
+            ],
+            [
+              0.24565011262893677,
+              0.24498625099658966,
+              0.2457360476255417
+            ]
+          ],
+          "deep1_scores": [
+            0.2433372288942337,
+            0.24489057064056396
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 11
+        },
+        "+x": {
+          "action_sha256": "7c4798c73f3fa69f6b545503fecb465f57000cc381d7f43608c01bbcbd4d1059",
+          "shallow3_scores": [
+            [
+              0.27681872248649597,
+              0.27922794222831726,
+              0.2776345908641815
+            ],
+            [
+              0.2788194417953491,
+              0.2789251506328583,
+              0.2803615927696228
+            ]
+          ],
+          "deep1_scores": [
+            0.2772881090641022,
+            0.27938112616539
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 11
+        },
+        "-y": {
+          "action_sha256": "4fc97443447787089d41ddebe0c4e25366789e69aaccc4117226de7aaccd0177",
+          "shallow3_scores": [
+            [
+              0.21282958984375,
+              0.21633373200893402,
+              0.21402950584888458
+            ],
+            [
+              0.2188826948404312,
+              0.21427057683467865,
+              0.2164750099182129
+            ]
+          ],
+          "deep1_scores": [
+            0.21607284247875214,
+            0.22215187549591064
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 11
+        },
+        "+y": {
+          "action_sha256": "9c713ca45ad3341370ae13d5ed071aa57195c51089c678304604c63e8a4750a1",
+          "shallow3_scores": [
+            [
+              0.2676895558834076,
+              0.2681404948234558,
+              0.26811274886131287
+            ],
+            [
+              0.2680540978908539,
+              0.26780977845191956,
+              0.26771262288093567
+            ]
+          ],
+          "deep1_scores": [
+            0.2676059305667877,
+            0.267904669046402
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 11
+        },
+        "-z": {
+          "action_sha256": "3bd2b095a7af78a8275fdf925ce8b45e51603169872d5a79f095f1d6357601f2",
+          "shallow3_scores": [
+            [
+              0.29233983159065247,
+              0.29008468985557556,
+              0.29102352261543274
+            ],
+            [
+              0.292540043592453,
+              0.2916223406791687,
+              0.29311826825141907
+            ]
+          ],
+          "deep1_scores": [
+            0.2894990146160126,
+            0.28964686393737793
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 11
+        },
+        "+z": {
+          "action_sha256": "f491763904e17a1fa0e852814416015f34c871067a5211b59a3e98b045c2c73a",
+          "shallow3_scores": [
+            [
+              0.22344644367694855,
+              0.2208213061094284,
+              0.22263948619365692
+            ],
+            [
+              0.2225472778081894,
+              0.2229543924331665,
+              0.22311578691005707
+            ]
+          ],
+          "deep1_scores": [
+            0.22515182197093964,
+            0.22434550523757935
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 11
+        }
+      }
+    },
+    {
+      "index": 682,
+      "task": "put_the_wine_bottle_on_the_rack",
+      "variant": "put_the_wine_bottle_on_the_rack_view_0_0_100_0_0_initstate_400",
+      "initial_state_sha256": "c12cdf642eb5c7b4fd04e4d3b55870f592770742ee5434ad8f80eda6168c9654",
+      "candidates": {
+        "direct": {
+          "action_sha256": "d3cb039092957f4c85ea5ae37e4b6944042661ef686a24bf738e89c298de233e",
+          "shallow3_scores": [
+            [
+              0.2535761594772339,
+              0.25287386775016785,
+              0.25192609429359436
+            ],
+            [
+              0.24896176159381866,
+              0.25329461693763733,
+              0.25325074791908264
+            ]
+          ],
+          "deep1_scores": [
+            0.25290125608444214,
+            0.2481730729341507
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 10
+        },
+        "-x": {
+          "action_sha256": "5fdf387f66cf6d3597be746a861708b31ed3d3b5831a4a171d67cbb3d2201368",
+          "shallow3_scores": [
+            [
+              0.25283756852149963,
+              0.254736065864563,
+              0.25131580233573914
+            ],
+            [
+              0.2551216185092926,
+              0.25389164686203003,
+              0.2540826201438904
+            ]
+          ],
+          "deep1_scores": [
+            0.2517121732234955,
+            0.2539862096309662
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 10
+        },
+        "+x": {
+          "action_sha256": "02ef83ff891b179f44988c118e1d2067097d12a57ebbf2d60decddbf4a45a4a0",
+          "shallow3_scores": [
+            [
+              0.18318648636341095,
+              0.1797243356704712,
+              0.17073220014572144
+            ],
+            [
+              0.18057645857334137,
+              0.18808074295520782,
+              0.1897726058959961
+            ]
+          ],
+          "deep1_scores": [
+            0.18937580287456512,
+            0.1869279146194458
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 11
+        },
+        "-y": {
+          "action_sha256": "2a68528edb5783905542a12708ecd320cd022933e3ce86e19e23a410bf161f37",
+          "shallow3_scores": [
+            [
+              0.25652965903282166,
+              0.25912389159202576,
+              0.2566653788089752
+            ],
+            [
+              0.2611917555332184,
+              0.2568936049938202,
+              0.25997018814086914
+            ]
+          ],
+          "deep1_scores": [
+            0.2560499608516693,
+            0.2608256936073303
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 10
+        },
+        "+y": {
+          "action_sha256": "c78d7128d07fb6e355b53b989fd29ea96d70cc6ed30d8db1b2836682e511f559",
+          "shallow3_scores": [
+            [
+              0.24411074817180634,
+              0.24295850098133087,
+              0.24906174838542938
+            ],
+            [
+              0.24504558742046356,
+              0.24528121948242188,
+              0.2455020695924759
+            ]
+          ],
+          "deep1_scores": [
+            0.24294114112854004,
+            0.24386437237262726
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 10
+        },
+        "-z": {
+          "action_sha256": "881872ff7c988d6200b557be7d01395b4eed2e679a0a226235fdbe104aecc0c7",
+          "shallow3_scores": [
+            [
+              0.27084091305732727,
+              0.26902586221694946,
+              0.26857471466064453
+            ],
+            [
+              0.2701184153556824,
+              0.2683638036251068,
+              0.27142584323883057
+            ]
+          ],
+          "deep1_scores": [
+            0.2694707214832306,
+            0.26869142055511475
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 10
+        },
+        "+z": {
+          "action_sha256": "8e1e25021b3466bac83982e09ffc0439a966608af7adf3780235e3592fdc843e",
+          "shallow3_scores": [
+            [
+              0.23110277950763702,
+              0.22714336216449738,
+              0.22838537395000458
+            ],
+            [
+              0.22984635829925537,
+              0.23162157833576202,
+              0.22969543933868408
+            ]
+          ],
+          "deep1_scores": [
+            0.2309430092573166,
+            0.22984690964221954
+          ],
+          "success_by_continuation": [
+            false,
+            true
+          ],
+          "out_of_range_values": 10
+        }
+      }
+    },
+    {
+      "index": 663,
+      "task": "put_the_wine_bottle_on_the_rack",
+      "variant": "put_the_wine_bottle_on_the_rack_view_0_0_100_0_0_initstate_160",
+      "initial_state_sha256": "c12cdf642eb5c7b4fd04e4d3b55870f592770742ee5434ad8f80eda6168c9654",
+      "candidates": {
+        "direct": {
+          "action_sha256": "c9a2f636a0b562117f83fd6025ed1d0a7f62458e406b94c3f03cc1e667a9b76b",
+          "shallow3_scores": [
+            [
+              0.24996189773082733,
+              0.2487458437681198,
+              0.2477397918701172
+            ],
+            [
+              0.24397385120391846,
+              0.24739813804626465,
+              0.24779874086380005
+            ]
+          ],
+          "deep1_scores": [
+            0.24987192451953888,
+            0.24398259818553925
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 8
+        },
+        "-x": {
+          "action_sha256": "f30b90a1a872554df0d18ed90b4f1674f248ce6361c0d166ae44bd108ce625da",
+          "shallow3_scores": [
+            [
+              0.23474271595478058,
+              0.23795492947101593,
+              0.2339487075805664
+            ],
+            [
+              0.23928678035736084,
+              0.23673482239246368,
+              0.23752999305725098
+            ]
+          ],
+          "deep1_scores": [
+            0.23499567806720734,
+            0.23969954252243042
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 8
+        },
+        "+x": {
+          "action_sha256": "7b0557737f1f3e3a642908662beb782e04f92d34fd248be7315d753d0841d858",
+          "shallow3_scores": [
+            [
+              0.23323118686676025,
+              0.2305179089307785,
+              0.22954817116260529
+            ],
+            [
+              0.23074690997600555,
+              0.2326173037290573,
+              0.23366177082061768
+            ]
+          ],
+          "deep1_scores": [
+            0.2341805100440979,
+            0.23184742033481598
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 13
+        },
+        "-y": {
+          "action_sha256": "1f11308ce6c85fb14a42b2fd7833fb01a9e2c0a4021c3aa1613851ad151b4b9f",
+          "shallow3_scores": [
+            [
+              0.16494350135326385,
+              0.17505721747875214,
+              0.16710452735424042
+            ],
+            [
+              0.17849938571453094,
+              0.17215736210346222,
+              0.17327018082141876
+            ]
+          ],
+          "deep1_scores": [
+            0.16926665604114532,
+            0.18341653048992157
+          ],
+          "success_by_continuation": [
+            false,
+            false
+          ],
+          "out_of_range_values": 8
+        },
+        "+y": {
+          "action_sha256": "0e7ae2174893b39653b97055ab831da2f8f4179968b9dad1c843c31eb3af6d85",
+          "shallow3_scores": [
+            [
+              0.22639693319797516,
+              0.2246517688035965,
+              0.22846071422100067
+            ],
+            [
+              0.22635042667388916,
+              0.22620134055614471,
+              0.22688579559326172
+            ]
+          ],
+          "deep1_scores": [
+            0.226606085896492,
+            0.22666962444782257
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 8
+        },
+        "-z": {
+          "action_sha256": "4837313ea52bf44f0c864ce831bb033b878279eebda552faac6370ecf1d538e8",
+          "shallow3_scores": [
+            [
+              0.30087071657180786,
+              0.29737767577171326,
+              0.29449382424354553
+            ],
+            [
+              0.2978772819042206,
+              0.2936001121997833,
+              0.30036088824272156
+            ]
+          ],
+          "deep1_scores": [
+            0.29851165413856506,
+            0.29566624760627747
+          ],
+          "success_by_continuation": [
+            true,
+            true
+          ],
+          "out_of_range_values": 8
+        },
+        "+z": {
+          "action_sha256": "6a736006ecbb4a6ef5a332e47c6da1fa8899858ed2288261e588b25b7b17c1e1",
+          "shallow3_scores": [
+            [
+              0.196560338139534,
+              0.1934456080198288,
+              0.1946607083082199
+            ],
+            [
+              0.1954355686903,
+              0.19635945558547974,
+              0.19713199138641357
+            ]
+          ],
+          "deep1_scores": [
+            0.1974332481622696,
+            0.19650018215179443
+          ],
+          "success_by_continuation": [
+            true,
+            false
+          ],
+          "out_of_range_values": 8
+        }
+      }
+    }
+  ]
+}

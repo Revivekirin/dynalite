@@ -1,60 +1,46 @@
 # DynaLite
 
-**좋은 행동을 고르기 위해, 미래를 얼마나 자세히 예측해야 할까?**
+**How much future prediction does a robot need to choose an action?**
 
-Cosmos Policy의 미래 예측 계산량과 행동 선택의 안정성을 분석하는 6주 프로젝트. ALOHA 공개 체크포인트를 이용한 오프라인 분석이 기본 범위이며, 실물 로봇 평가는 제외.
+DynaLite studies inference-time compute in video world models. Given a fixed set of candidate actions from [Cosmos Policy](https://arxiv.org/abs/2601.16163), we ask when its intermediate denoising estimates contain enough information to rank those actions. The goal is to reduce planning latency while preserving useful decisions. [Project proposal](paper/proposal.pdf)
 
-- [최종 연구 계획 · Markdown](docs/research-plan.md)
-- [최종 연구 계획 · HTML](docs/research-plan.html) — 파일을 브라우저에서 열어 보기
-- [ALOHA 첫 실험 결과](docs/results/aloha_v1/README.md) — 180 episodes, 관측 540개. 계산 절감과 평가 잡음 민감도 분석
-- [공식 ensemble 기준선 실행](experiments/ENSEMBLE.md) — 3-future/5-value 설정, 잡음 민감도와 계산 절감 비교
-- [Value 예산·seed 반복 실행](experiments/VALUE_SEEDS.md) — 저장된 예측의 예산 분석, 관측 60개·잡음 8묶음 반복
-- [정훈 제출본](paper/pdf/jeonghoon.pdf) · [지혜님 수정 추천본](paper/pdf/jihye.pdf) · [지혜님 변경 표시본](paper/pdf/jihye_review.pdf)
-- [정훈 LaTeX](paper/proposal/jeonghoon.tex) · [지혜님 LaTeX](paper/proposal/main.tex) · [변경 표시 LaTeX](paper/proposal/jihye_review.tex)
-- [지혜님 원본 PDF](paper/original/jihye.pdf) — 마지막으로 전달받은 파일을 그대로 보존
-- [원본 양식](paper/template/) — 제공된 ZIP을 그대로 압축 해제한 폴더
+## Pilot results
 
-## 편집과 PDF 미리보기
+**ALOHA · A shallower forecast with repeated value scoring improved selection stability.** We used one recorded observation from each of 38 episodes reserved from earlier selector studies, with eight shared candidate actions per observation. All three methods used 176 denoiser calls per decision. Candidate and future prediction seeds were fixed while value evaluation seeds varied.
 
-`paper/proposal/`의 파일을 수정하고 저장하면 세 버전을 자동 컴파일하고 PDF 미리보기를 갱신.
+| Method | Same action across two value seed schedules | Agreement with three full-budget winners |
+| --- | ---: | ---: |
+| Shallow futures, three value evaluations | 33/38 (86.8%) | 55.7% |
+| Deeper futures, one value evaluation | 18/38 (47.4%) | 55.7% |
+| Screen shallow, refine top four | 26/38 (68.4%) | 64.9% |
 
-```bash
-python scripts/preview.py
+Repeated scoring improved reselection by **39.5 percentage points** over deeper prediction (paired 95% bootstrap CI **+18.4 to +57.9**). The three full-budget references agreed on the winner in 19 of 38 episodes. Reference agreement here measures consistency with the model's own scores. The recorded episodes have no execution outcomes for the alternate candidates.
+
+**LIBERO-Plus · Both compute allocations picked the same lower-performing candidate.** We reused 168 simulator continuations from 12 starting states across four tasks in the Robot Initial States split. The seven candidates were the original 16-action chunk and six fixed offsets of ±0.5 in one normalized translation axis, clipped to the control range. Each candidate had two continuation outcomes. At 89 calls per decision, both compute allocations selected −Z at all 12 states with both scoring seeds. That candidate succeeded in **12/24** continuations, compared with **17/24** for the unchanged action chunk (paired difference **−20.8 points**, 95% CI **−37.5 to −4.2**). All tested chunks contained at least one action value outside the checkpoint's training normalization range. The comparison reuses outcomes from one intervention at the start of each episode.
+
+## Reproduce the analysis
+
+With Python 3.10 or newer:
+
+```sh
+python -m pip install -r requirements.txt
+python analysis/reproduce.py
 ```
 
-브라우저에서 <http://127.0.0.1:8765> 접속. 기본 화면은 정훈 제출본이며, 버튼으로 지혜님 수정 추천본·변경 표시본 전환. 같은 화면의 ‘연구 계획’ 링크로 HTML 열기. 종료는 `Ctrl+C`. 다른 포트는 `--port 8766`으로 지정.
+The script runs on CPU and prints JSON with the choice rates, paired contrasts, and 95% intervals. Resampling uses an episode or starting state as the unit and preserves the task strata. The [ALOHA scores](results/aloha.json) and [LIBERO-Plus scores and outcomes](results/liberoplus.json) include cohort identifiers and pinned checkpoint or data revisions. Reproduction starts from saved scores and rollout labels. Generating them from the model and simulator is a separate step.
 
-Python 3와 [Tectonic](https://tectonic-typesetting.github.io/en-US/install.html) 필요. 컴파일러 탐색 순서: `TECTONIC` 환경변수가 있으면 해당 실행 파일, 없으면 `PATH`의 `tectonic` 또는 `.tools/tectonic`. TeX 패키지는 첫 빌드 시 Tectonic이 받아 캐시하며, 모델·데이터 다운로드 기능은 없음.
+For ALOHA, each candidate shares three future draws with full schedules of 1, 3, and 5 denoising steps. Shallow scoring reads the first clean estimate from each schedule. The screening method values all candidates once with shallow futures, then refines and scores the four highest-ranked candidates twice. The reported budgets include candidate generation and use denoiser calls as the unit.
 
-```bash
-# 컴파일러 경로를 직접 지정하는 경우
-TECTONIC=/path/to/tectonic python scripts/preview.py
+## Roadmap
 
-# PDF만 한 번 생성
-python scripts/preview.py --once
-```
+- [x] Measure selection stability under matched denoiser budgets.
+- [x] Check the selected actions against paired simulator outcomes on a fixed cohort.
+- [ ] Package the inference and simulator evaluation as portable commands with pinned inputs.
+- [ ] Validate low-cost scoring against execution outcomes on independent tasks with distinct candidate success rates.
+- [ ] Compare adaptive stopping with fixed budgets at matched task success. Include scoring and stopping overhead in end-to-end latency.
 
-결과: `paper/pdf/jeonghoon.pdf`, `paper/pdf/jihye.pdf`, `paper/pdf/jihye_review.pdf`. 컴파일 성공 시 공유용 PDF도 갱신되므로 TeX 변경과 함께 커밋. 컴파일 오류가 발생하면 화면에 오류를 표시하고 마지막 정상 PDF 유지. 진단 로그가 있는 `build/`는 Git 추적 제외.
+## References
 
-Codex LaTeX 편집기에서는 `paper/proposal/` 폴더를 열어 편집. 위 로컬 미리보기는 편집기의 내장 컴파일 지원 여부와 무관하게 사용 가능. Overleaf에서는 `paper/proposal/` 파일들을 업로드한 뒤 주 문서를 선택.
-
-| 수정 대상 | 파일 |
-| --- | --- |
-| 공통 초록 | `paper/proposal/sections/abstract.tex` |
-| 지혜님 역할 | `paper/proposal/sections/role_jihye.tex` |
-| 정훈 역할 | `paper/proposal/sections/role_jeonghun.tex` |
-| 변경 표시 방식 | `paper/proposal/revisions.tex` — 빨간 취소선: 삭제, 파란색: 추가 |
-| 참고문헌 | `paper/proposal/references.bib` |
-| 참고문헌 변경 표시 | `paper/proposal/references_review.tex` — 서지 정보 변경 시 함께 갱신 |
-
-지혜님 원본 PDF의 제목과 네 문단 초록을 기준으로 복원. 제목은 *Towards Efficient Planning with Video World Models*, 부제는 원본 양식의 프로젝트 유형 선택에 맞춰 `UNIST AI50201 Custom Project`로 표기. 지혜님 원본에 없던 `Custom`은 변경 표시본에서 파란색으로 표시. 참고문헌은 Cosmos Policy, Adaptive-WAM, Fast-WAM, DINO-WM 4편으로 구성하며, 공식 서지 정보의 전체 저자와 본문 인용을 포함. DINO-WM은 이미지 복원 없이 시각적 특징을 예측해 planning을 수행하는 선행 사례로 초록에 한 문장 추가.
-
-최소 수정의 이유는 평가 범위 명확화. 기록된 ALOHA 관측을 활용하며, 실제 로봇 성공률 대신 전체 계산을 수행한 planner 대비 행동 선택의 일관성을 비교한다는 표현으로 조정. 정훈 개인 역할은 원문의 구조를 유지하며 baseline 구현·runtime 평가 중심으로 작성. 지혜님 역할은 평가 표현만 최소 수정.
-
-변경 표시본은 삭제를 빨간 취소선, 추가를 파란색으로 표시. 정훈 이름의 `Jeonghun` → `Jeonghoon` 정정도 변경 표시본에 표시하며, 학과(`Department of Computer Science and Engineering`) 정정은 일반 검정색으로 반영. 지혜님 작성자 정보는 원문 유지. 원본 양식의 글꼴·여백·목록·참고문헌 스타일을 유지하고, 취소선용 `ulem`은 변경 표시본에만 사용. 세 버전 모두 초록 뒤에 단 나눔을 넣어 `1 Team Organization`을 오른쪽 단 맨 위에서 시작.
-
-## 저장소 범위
-
-현재 포함 항목: 연구 계획, 원본 양식, 수정 제출본, 문서 미리보기 도구, [ALOHA 계산량 실험 코드](experiments/README.md). 공개 ALOHA base policy와 planning checkpoint로 중간 clean estimate·행동 순위·동일 GPU 추론 시간 비교.
-
-향후 실험 코드·설정·작은 결과 요약도 이 저장소에서 관리. 체크포인트·데이터셋·대규모 실행 로그는 Git 외부 보관. 기존 실험 폴더 전체를 복사하지 않음.
+- [Cosmos Policy](https://research.nvidia.com/labs/dir/cosmos-policy/)
+- [ALOHA-Cosmos-Policy dataset](https://huggingface.co/datasets/nvidia/ALOHA-Cosmos-Policy)
+- [LIBERO-Plus benchmark](https://github.com/sylvestf/LIBERO-plus)
