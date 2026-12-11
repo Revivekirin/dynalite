@@ -1,0 +1,94 @@
+\section{Results and Analysis}
+\subsection{Where does a shorter schedule change motion?}
+At 160 calls on ALOHA, future-only and value-only deliver almost the same planning speedup (Figure~\ref{fig:aloha-speedup}). The difference lies in which actions they select (Table~\ref{tab:aloha}). Of the 44 scenes in which future-only changes the winner, 17 still produce a wrist path within the reference planner's own variation. The other 27 fall outside tolerance. Value-only crosses that threshold in just two scenes. Counting changes in candidate identity alone would obscure this difference in motion.
+
+\paragraph{The selected joint schedule missed its calibration target.}
+At 144 calls, two of 20 calibration scenes exceeded tolerance, just meeting the 10\% target. On the 165 evaluation scenes the rate rose to 14.5\% (95\% bootstrap interval 9.7--20.0\%). Adding four calls gave no improvement there either. Both curves are flat at this budget, but 20 calibration scenes gave the search only five percentage points of resolution at the boundary (Figure~\ref{fig:aloha-budget}). The 156-call schedule retains more future computation and exceeds tolerance in just one evaluation scene. We identified it after inspecting that curve, so its apparent advantage requires an independent test.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig04a-aloha-speedup}
+\caption{Speedup vs. fidelity}\label{fig:aloha-speedup}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig04b-aloha-budget}
+\caption{Budget sweep}\label{fig:aloha-budget}
+\end{subfigure}
+\caption{ALOHA wrist-path exceedance. F and V denote future-only and value-only. The dotted line marks the 10\% cutoff. The square and diamond mark 144 and 156 calls on the evaluation curve.}
+\label{fig:aloha}
+\end{figure}
+
+\paragraph{Where the speedup comes from.}
+Across ten profiled scenes, value scoring on the slowest GPU ran $1.69\times$ faster after shortening. Action generation and future prediction took essentially the same time. These shared costs explain why the end-to-end gain is $1.13\times$ even though the scoring stage itself speeds up considerably.
+
+\begin{table*}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Schedule & Calls & Replay above tol. & Success & Rate (\%) & Gain / loss & Speedup \\
+\midrule
+Naive & 144 & 0/142 & 303/500 & 60.6 & 0 / 0 & $1.00\times$ \\
+Immediate selection & 56 & 37/142 & 305/500 & 61.0 & 18 / 16 & $2.18\times$ \\
+Future-only & 128 & 12/142 & 306/500 & 61.2 & 13 / 10 & $1.11\times$ \\
+Value-only & 120 & 4/142 & 311/500 & 62.2 & 10 / 2 & $1.17\times$ \\
+Joint & 108 & 9/142 & 306/500 & 61.2 & 15 / 12 & $1.27\times$ \\
+\bottomrule
+\end{tabular}
+\caption{RoboCasa replay and closed-loop results. Each schedule runs from the same 500 starts across ten tasks. Gains and losses count starts on which the outcome changes relative to Naive. Replay uses 142 separate decisions from the original five tasks.}
+\label{tab:robot}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig05a-robocasa-speedup}
+\caption{Speedup vs. success}\label{fig:robot-speedup}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig05b-robocasa-tasks}
+\caption{Value-only vs. Naive}\label{fig:robot-tasks}
+\end{subfigure}
+\caption{RoboCasa on ten tasks. Labels in (a) give calls per decision. In (b), bars count starts gained (right) or lost (left) by value-only relative to Naive.}
+\label{fig:robot}
+\end{figure}
+
+\subsection{Do the replay results carry over to task success?}
+Across ten tasks, value-only solved 311 of the 500 starts, compared with 303 for Naive, at $1.17\times$ planning speedup (Table~\ref{tab:robot}). It gained ten starts and lost two. Both losses occurred when moving an object from the counter to the microwave, where the same schedule also gained three starts. The other gains came from setting up a mug for coffee and turning on the stove. On seven tasks, the two planners agreed on every outcome (Figure~\ref{fig:robot-tasks}). The paired success difference was $+1.6$ percentage points (95\% bootstrap interval $+0.4$ to $+3.0$ for these ten tasks).
+
+All four cheaper schedules solved more starts than Naive, although all five agreed on the outcome of 447 of the 500 starts. Immediate selection, which executes the winner of the first scoring pass, was the fastest at $2.18\times$. It solved two more starts than Naive, with opposite outcomes on 34 starts. It gained 18 and lost 16. Value-only changed just 12 outcomes. Future-only and joint search each solved 306 starts despite different replay exceedance and planning speeds (Figure~\ref{fig:robot-speedup}). Preserving the reference motion transferred most clearly to preserving previously successful starts. Replay fidelity alone did not determine the ordering by total task success. Table~\ref{tab:task-success} in the appendix gives the per-task counts.
+
+\subsection{Equal-budget ablation}
+The RoboCasa searches selected different budgets for future-only and value-only. Giving both stages the same opportunity to save time isolates the effect of the allocation (Figure~\ref{fig:budget}). On the original five tasks (250 matched starts), both 120-call schedules ran $1.17\times$ faster than Naive. Future-only exceeded wrist tolerance on 24 of 142 recorded decisions and value-only on four. Together with the 160-call ALOHA comparison, this supports the first hypothesis on both platforms.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.59\linewidth]{fig06-legend}\par
+\vspace{2pt}\nointerlineskip
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig06a-budget-motion}
+\caption{Motion in replay}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig06b-budget-success}
+\caption{RoboCasa rollouts}
+\end{subfigure}
+\caption{Future-only and value-only at matched budgets. The success gap on the original 250 RoboCasa starts is value-only minus future-only, with a paired 95\% interval.}
+\label{fig:budget}
+\end{figure}
+
+The corresponding success difference is less certain. Nine starts succeeded only with value-only, six only with future-only. The resulting $+1.2$ percentage-point difference has a paired 95\% interval from $-1.6$ to $+4.4$. The data support spending the budget on future prediction to preserve the reference motion. They leave the relative success rates of the two allocations unresolved. As a more aggressive control on the same 250 starts, fixed joint at 96 calls gave a $1.40\times$ speedup. It solved 164 starts, gaining eleven and losing seven relative to Naive.
+
+\subsection{Hypothesized causes}
+\paragraph{Why might shortening value scoring change fewer choices?}
+Changing a future changes the input to all three value draws conditioned on it. Shortening the third value draw leaves the future and two of its scores intact. Aggregation could dampen a perturbation to one score while several scores move together when their shared future changes. The equal-budget results are consistent with this explanation. Testing it directly would require measuring how the individual scores respond to the same change in a future.
+
+\paragraph{Why can path fidelity and success disagree?}
+A brief displacement at grasp or release could matter more than a larger one in free space. To probe what average displacement captures, we examined all 15 starts from the original five tasks on which the 96-call fixed joint control and value-only had opposite outcomes. At the first differing decision, the median wrist gap was about 1.27\,mm in both outcome groups (Appendix~\ref{app:diagnostic}). This leaves contact timing and gripper state as possible explanations to test. The replay alone cannot attribute a failure to either.

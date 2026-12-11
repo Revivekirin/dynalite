@@ -1,0 +1,190 @@
+{
+  "title": "DynaLite structural study",
+  "canvas": {
+    "width": 1020,
+    "height": 396
+  },
+  "nodes": [
+    {
+      "id": "frame",
+      "label": "Record observation\nand noise draws",
+      "x": 125,
+      "y": 135,
+      "width": 182,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#FCFDFE",
+      "stroke": "#71818B"
+    },
+    {
+      "id": "pool",
+      "label": "8 proposals\n4 fixed finalists",
+      "x": 125,
+      "y": 300,
+      "width": 182,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#FCFDFE",
+      "stroke": "#71818B"
+    },
+    {
+      "id": "future",
+      "label": "3 predicted futures\nper finalist",
+      "x": 375,
+      "y": 135,
+      "width": 178,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#E7F1F8",
+      "stroke": "#71818B"
+    },
+    {
+      "id": "value",
+      "label": "3 value draws\nper future",
+      "x": 610,
+      "y": 135,
+      "width": 176,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#FAEEE7",
+      "stroke": "#71818B"
+    },
+    {
+      "id": "winner",
+      "label": "Highest aggregate score\nwins the recorded action",
+      "x": 610,
+      "y": 300,
+      "width": 205,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#F8F8F7",
+      "stroke": "#71818B"
+    },
+    {
+      "id": "ref",
+      "label": "Reference redraws\nand finer grid",
+      "x": 375,
+      "y": 300,
+      "width": 170,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#F8F8F7",
+      "stroke": "#71818B"
+    },
+    {
+      "id": "judge",
+      "label": "Compare winning\nwrist paths",
+      "x": 875,
+      "y": 300,
+      "width": 171,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#F1F7F2",
+      "stroke": "#71818B"
+    },
+    {
+      "id": "fixed",
+      "label": "First qualifying budget\nFreeze schedule online",
+      "x": 875,
+      "y": 135,
+      "width": 202,
+      "height": 64,
+      "font_size": 17,
+      "shape": "rounded",
+      "fill": "#F1F7F2",
+      "stroke": "#71818B"
+    }
+  ],
+  "groups": [
+    {
+      "id": "record",
+      "label": "Record once",
+      "node_ids": [
+        "frame",
+        "pool"
+      ],
+      "padding": 21,
+      "fill": "#F4F6F7",
+      "stroke": "#C5D1D6"
+    },
+    {
+      "id": "replay",
+      "label": "Offline replay",
+      "node_ids": [
+        "future",
+        "value",
+        "winner",
+        "ref"
+      ],
+      "padding": 21,
+      "fill": "#F3F6F8",
+      "stroke": "#BBCDD7"
+    },
+    {
+      "id": "sel",
+      "label": "Calibrate and deploy",
+      "node_ids": [
+        "judge",
+        "fixed"
+      ],
+      "padding": 21,
+      "fill": "#F3F7F3",
+      "stroke": "#C3D2C3"
+    }
+  ],
+  "edges": [
+    {
+      "from": "frame",
+      "to": "pool",
+      "label": "screen",
+      "color": "#495C68",
+      "thickness": 2
+    },
+    {
+      "from": "pool",
+      "to": "future",
+      "label": "finalists",
+      "color": "#495C68",
+      "thickness": 2
+    },
+    {
+      "from": "future",
+      "to": "value",
+      "label": "condition",
+      "color": "#495C68",
+      "thickness": 2
+    },
+    {
+      "from": "value",
+      "to": "winner",
+      "label": "nine values",
+      "color": "#495C68",
+      "thickness": 2
+    },
+    {
+      "from": "winner",
+      "to": "judge",
+      "label": "winner",
+      "color": "#495C68",
+      "thickness": 2
+    },
+    {
+      "from": "judge",
+      "to": "fixed",
+      "label": "over scenes",
+      "color": "#495C68",
+      "thickness": 2
+    }
+  ],
+  "style": {
+    "font_family": "sans-serif",
+    "bg_color": "#FFFFFF"
+  }
+}

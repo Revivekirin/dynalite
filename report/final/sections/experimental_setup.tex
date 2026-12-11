@@ -1,0 +1,30 @@
+\section{Experimental Setup}
+\paragraph{Motion under ALOHA replay.}
+Using the released Cosmos Policy models for ALOHA \citep{zhao2023aloha,kim2026cosmos}, we calibrate schedules on 20 recorded scenes and evaluate them on 165 separate scenes across five bimanual tasks. Each schedule reranks the same action candidates. We reconstruct both wrists' paths from the selected commands and measure their deviation from Naive. We can assess the selected motion offline, but measuring its task success would require executing it on hardware. We had already seen aggregate results for this evaluation panel.
+
+\begin{table*}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Schedule & Calls & Speedup & Changed choice & Mean gap (mm) & Above tolerance \\
+\midrule
+Naive & 184 & $1.00\times$ & 0 & 0.00 & 0 \\
+Immediate selection & 96 & $1.80\times$ & 58 & 0.76 & 39 \\
+Future-only & 160 & $1.14\times$ & 44 & 0.58 & 27 \\
+Value-only & 160 & $1.13\times$ & 6 & 0.07 & 2 \\
+Joint (selected) & 144 & $1.26\times$ & 40 & 0.53 & 24 \\
+\midrule
+Fixed joint & 136 & $1.30\times$ & 43 & 0.56 & 26 \\
+Joint (exploratory) & 156 & $1.15\times$ & 5 & 0.06 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{ALOHA replay on 165 scenes. Counts and mean bimanual wrist gaps compare each schedule with Naive. Speedup uses the Naive median from the corresponding timing pass, with 165 scenes for immediate selection and 20 for the other schedules (Appendix~\ref{app:latency}).}
+\label{tab:aloha}
+\end{table*}
+
+\paragraph{Closed-loop success in RoboCasa.}
+With the released 2B RoboCasa checkpoint \citep{nasiriany2024robocasa,kim2026cosmos}, we calibrate on 70 recorded decisions and evaluate wrist-path fidelity on 142 others. To measure task success, we run each schedule from the same 500 simulator starts (50 per task across ten tasks). Each policy replans from its own observations after acting, so the comparison captures the accumulated effect of its choices.
+
+\paragraph{Comparisons and speedup.}
+On ALOHA we compare fixed future-only and value-only cuts with a search over 4,900 joint schedules. On RoboCasa we search each of the three schedule families separately on the original five tasks, then evaluate their chosen schedules on those tasks and five additional tasks without recalibration. Immediate selection takes the highest first-pass score among all eight proposals. A fixed joint control sets both stages to their minimum depth. Matching the future-only budget to value-only isolates where the calls are spent. On four H200 GPUs, we time each decision from the prepared observation through final action selection. Speedup is Naive's median latency divided by the schedule's median on the same timing pass. Appendix~\ref{app:latency} reports absolute latencies, and Appendix~\ref{app:protocol} details how we construct the evaluation sets and estimate uncertainty.

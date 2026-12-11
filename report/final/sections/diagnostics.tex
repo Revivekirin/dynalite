@@ -1,0 +1,10 @@
+\section{First disagreement on discordant rollouts}
+\label{app:diagnostic}
+On the 15 starts with opposite outcomes in the original five-task comparison, we replay the shared action prefix until fixed joint and value-only first disagree. Nine pairs diverge immediately. Figure~\ref{fig:disagree} compares the screening score gap with wrist separation over the next 16 steps. Both outcome groups overlap. Selecting starts by outcome precludes estimating how often these disagreements occur in deployment.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs01-first-disagreement}
+\caption{First action disagreement in 15 matched RoboCasa starts with discordant outcomes. Markers identify the schedule that succeeded.}
+\label{fig:disagree}
+\end{figure}

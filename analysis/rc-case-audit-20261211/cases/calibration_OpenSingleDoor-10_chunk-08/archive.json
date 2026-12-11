@@ -1,0 +1,31 @@
+{
+  "case": "calibration/OpenSingleDoor-10/chunk-08",
+  "task": "OpenSingleDoor",
+  "instruction": "open the microwave door",
+  "finalists": [
+    3,
+    2,
+    0,
+    5
+  ],
+  "ref_seed": 2001244,
+  "methods": {
+    "naive": "naive",
+    "value": "value_only",
+    "future": "F122-native_or_full_V333-native_or_full",
+    "joint": "F132-native_or_full_V111-native_or_full"
+  },
+  "winners": {
+    "naive": 2,
+    "value": 3,
+    "future": 2,
+    "joint": 2
+  },
+  "gaps": {
+    "naive": 0.0,
+    "value": 0.25274937016665666,
+    "future": 0.0,
+    "joint": 0.0
+  },
+  "tolerance": 0.1895620276249925
+}

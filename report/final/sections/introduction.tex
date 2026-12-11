@@ -1,0 +1,45 @@
+\section{Introduction}
+A kitchen robot choosing how to place a mug can spend another denoiser call in two places. It can refine its prediction of where the mug will end up, or it can refine its estimate of how good that predicted outcome is. Both calls consume time before the arm moves. Only the action that wins the comparison will be executed. The relevant question is how much each call changes that decision.
+
+Cosmos Policy makes this question experimentally accessible. It represents actions, future observations, and values within a video diffusion model and supports planning by sampling and evaluating action proposals \citep{kim2026cosmos}. Our starting question was whether a planner needs a fully denoised future to choose a useful action. Profiling suggested a second intervention. With four finalists on recorded ALOHA inputs, value scoring took 1.8 times as long as future prediction on the slowest GPU (ratio of medians). Shortening only the forecast would leave the larger of these two costs intact.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig01a-reranking-speedup}
+\caption{Planning speedup}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig01b-reference-gap}
+\caption{Reference score gap}
+\end{subfigure}
+\caption{Reranking on 165 ALOHA scenes. Speedup is relative to Naive. Bars show 95\% bootstrap intervals for the mean gap to the reference-best score.}
+\label{fig:cost}
+\end{figure}
+
+Does more reranking buy a better decision? Figure~\ref{fig:cost} compares immediate selection, reranking four finalists, and fully scoring all eight proposals (Full). We average two independent Full scores for each proposal and measure how far the selected proposal falls below the best of the eight on that scale. Immediate selection is the fastest and Full the slowest, yet their mean gaps are similar. The reference here is the model's own assessment of the eight proposals.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig02a-rank-change}
+\caption{Across scenes}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig02b-rank-redraw}
+\caption{One recorded scene}
+\end{subfigure}
+\caption{Rank changes under two Full score draws for the same eight proposals. The dashed line marks the median. Colored traces identify the two winners in a scene with median rank change.}
+\label{fig:ranks}
+\end{figure}
+
+Even the model's preference is a moving target. Holding the eight actions fixed, two independent Full draws selected the same winner on only 76 of 165 scenes (Figure~\ref{fig:ranks}). Counting every change of candidate identity as a failure would penalize a planner for choosing an almost identical motion. Treating every small score gap as harmless would overlook motions with different physical consequences. We therefore compare wrist paths decision by decision and separately measure task completion in closed loop.
+
+\paragraph{Goal and hypotheses.}
+Our goal is to reduce the time from observation to a selected action in a fixed, pretrained planner. We test two hypotheses. First, at the same denoiser budget, retaining future prediction depth and shortening value scoring will preserve the reference wrist path more often than the reverse allocation. Second, schedules that preserve wrist paths in replay will also preserve task success when the policy replans after acting.
+
+We adapt the schedule search of \citet{fan2026cliffstop} to the action that wins reranking. ALOHA recordings let us compare the motions chosen under different allocations of the same budget. Paired RoboCasa rollouts let us ask whether those differences change which starting states a policy solves. Both platforms favor spending the calls on future prediction when the objective is to preserve motion. On RoboCasa, that ordering alone does not predict task success.

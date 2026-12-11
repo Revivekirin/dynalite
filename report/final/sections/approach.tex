@@ -1,0 +1,32 @@
+\section{Approach}
+\subsection{Reranking a fixed set of proposals}
+At each observation, four GPUs each sample two action chunks and screen each with one predicted future and its value. The higher-scoring action on each GPU advances, giving four finalists. We hold this local screen fixed across schedules. Figure~\ref{fig:method} follows one decision from screening through schedule selection.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig03-replay-schedule-search}
+\caption{CliffStop replay for Cosmos reranking on RoboCasa. With finalists and noise fixed, we vary the number and placement of future and value calls. Naive's gripper-path variation sets the tolerance on 70 calibration decisions. We measure success separately on 500 matched starts across ten tasks.}
+\label{fig:method}
+\end{figure*}
+
+For each finalist, the unshortened planner (\emph{Naive}) samples three futures and draws three values per future, reusing the first future and its value from screening. It combines the nine values with the planner's majority-mean rule and executes the action with the highest aggregate score. Replay fixes the proposals, finalists and sample counts. We share value noise across candidates and pair the noise draws across schedules. A shorter schedule can change which finalist wins only through its effect on reranking.
+
+\paragraph{Where can the planner save calls?}
+Naive generates its three futures with one, three and five denoiser calls, respectively. For each future it scores two draws with one call apiece and a third draw with three calls. \emph{Future-only} changes the number and placement of calls for the second and third futures. \emph{Value-only} changes the calls for the third value draw of each future, keeping every predicted future intact. \emph{Joint} searches over both choices.
+
+This design gives a direct comparison at equal cost. Reducing the two longer futures to one call each saves six calls per finalist. Keeping the futures intact and reducing each three-call value draw to one saves the same six calls. The former changes what the planner scores. The latter changes how closely it estimates a score for the same predicted outcome.
+
+\subsection{Selecting a schedule by its winning action}
+We adapt CliffStop's reference-variation criterion to the winner of reranking. For observation $o$, let $P_o(s)$ be the end-effector path of the proposal selected under schedule $s$. Its deviation from Naive, $d_o(s)$, is the mean Euclidean distance in millimeters between corresponding 3D positions along $P_o(s)$ and $P_o(\mathrm{Naive})$. We average over time for the RoboCasa gripper and over time and both wrists for ALOHA. Two schedules that choose different proposals can still produce nearly identical paths.
+
+\paragraph{What counts as a different motion?}
+We estimate a tolerance $\tau_o$ for each observation. We rerank the finalists four times with fresh noise at reference depth and average the four wrist-path distances from Naive. We also rerank with a finer solver grid using the original noise. The larger of the redraw average and the finer-grid distance is $\tau_o$. This gives more latitude in scenes where the reference choice itself varies.
+
+\paragraph{Which schedule is deployed?}
+For each call budget, we search over denoising depths and noise-level placements. On a calibration set $\mathcal C$, we retain the schedule with the smallest fraction of decisions outside tolerance,
+\begin{equation}
+ E_{\mathcal C}(s) =
+ \frac{1}{|\mathcal C|}\sum_{o\in\mathcal C}
+ \mathbf{1}\!\left[d_o(s)>\tau_o\right].
+\end{equation}
+We select the cheapest budget at which this fraction is at most 10\% and four further calls (one per finalist) reduce it by at most five percentage points. If no shorter schedule qualifies, we use Naive. Selection happens once offline. At deployment the planner runs the chosen schedule directly, with fresh proposals and no reference reruns. Appendix~\ref{app:schedules} specifies the search grid and call counts.

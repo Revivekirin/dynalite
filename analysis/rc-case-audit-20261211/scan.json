@@ -1,0 +1,183 @@
+{
+  "counts": {
+    "calibration": {
+      "naive_changed": 0,
+      "naive_outside": 0,
+      "value_changed": 3,
+      "value_outside": 1,
+      "future_changed": 5,
+      "future_outside": 4,
+      "joint_changed": 6,
+      "joint_outside": 4,
+      "all": 70
+    },
+    "evaluation": {
+      "naive_changed": 0,
+      "naive_outside": 0,
+      "value_changed": 5,
+      "value_outside": 4,
+      "future_changed": 19,
+      "future_outside": 12,
+      "joint_changed": 20,
+      "joint_outside": 9,
+      "all": 142
+    }
+  },
+  "records": [
+    {
+      "case": "calibration/OpenSingleDoor-10/chunk-08",
+      "task": "OpenSingleDoor",
+      "instruction": "open the microwave door",
+      "finalists": [
+        3,
+        2,
+        0,
+        5
+      ],
+      "ref_seed": 2001244,
+      "methods": {
+        "naive": "naive",
+        "value": "value_only",
+        "future": "F122-native_or_full_V333-native_or_full",
+        "joint": "F132-native_or_full_V111-native_or_full"
+      },
+      "winners": {
+        "naive": 2,
+        "value": 3,
+        "future": 2,
+        "joint": 2
+      },
+      "gaps": {
+        "naive": 0.0,
+        "value": 0.25274937016665666,
+        "future": 0.0,
+        "joint": 0.0
+      },
+      "tolerance": 0.1895620276249925
+    },
+    {
+      "case": "calibration/TurnOnMicrowave-00/chunk-04",
+      "task": "TurnOnMicrowave",
+      "instruction": "press the start button on the microwave",
+      "finalists": [
+        6,
+        0,
+        3,
+        1
+      ],
+      "ref_seed": 1000706,
+      "methods": {
+        "naive": "naive",
+        "value": "value_only",
+        "future": "F122-native_or_full_V333-native_or_full",
+        "joint": "F132-native_or_full_V111-native_or_full"
+      },
+      "winners": {
+        "naive": 1,
+        "value": 1,
+        "future": 1,
+        "joint": 6
+      },
+      "gaps": {
+        "naive": 0.0,
+        "value": 0.0,
+        "future": 0.0,
+        "joint": 1.2563875962860793
+      },
+      "tolerance": 0.6281937981430397
+    },
+    {
+      "case": "calibration/TurnSinkSpout-30/chunk-04",
+      "task": "TurnSinkSpout",
+      "instruction": "turn the sink spout to the left",
+      "finalists": [
+        4,
+        5,
+        3,
+        2
+      ],
+      "ref_seed": 4000796,
+      "methods": {
+        "naive": "naive",
+        "value": "value_only",
+        "future": "F122-native_or_full_V333-native_or_full",
+        "joint": "F132-native_or_full_V111-native_or_full"
+      },
+      "winners": {
+        "naive": 3,
+        "value": 4,
+        "future": 3,
+        "joint": 4
+      },
+      "gaps": {
+        "naive": 0.0,
+        "value": 0.33537392930762644,
+        "future": 0.0,
+        "joint": 0.33537392930762644
+      },
+      "tolerance": 0.5120546075050153
+    },
+    {
+      "case": "evaluation/OpenSingleDoor-31/chunk-08",
+      "task": "OpenSingleDoor",
+      "instruction": "open the cabinet door",
+      "finalists": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "ref_seed": 4101307,
+      "methods": {
+        "naive": "naive",
+        "value": "value_only",
+        "future": "F122-native_or_full_V333-native_or_full",
+        "joint": "F132-native_or_full_V111-native_or_full"
+      },
+      "winners": {
+        "naive": 2,
+        "value": 2,
+        "future": 0,
+        "joint": 0
+      },
+      "gaps": {
+        "naive": 0.0,
+        "value": 0.0,
+        "future": 0.20140539045029252,
+        "joint": 0.20140539045029252
+      },
+      "tolerance": 0.6167389142907347
+    },
+    {
+      "case": "evaluation/PnPCounterToCab-12/chunk-04",
+      "task": "PnPCounterToCab",
+      "instruction": "pick the avocado from the counter and place it in the cabinet",
+      "finalists": [
+        4,
+        3,
+        5,
+        2
+      ],
+      "ref_seed": 2200742,
+      "methods": {
+        "naive": "naive",
+        "value": "value_only",
+        "future": "F122-native_or_full_V333-native_or_full",
+        "joint": "F132-native_or_full_V111-native_or_full"
+      },
+      "winners": {
+        "naive": 5,
+        "value": 5,
+        "future": 3,
+        "joint": 3
+      },
+      "gaps": {
+        "naive": 0.0,
+        "value": 0.0,
+        "future": 0.3486628504916379,
+        "joint": 0.3486628504916379
+      },
+      "tolerance": 0.5056380403001706
+    }
+  ]
+}

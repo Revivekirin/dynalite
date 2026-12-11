@@ -1,0 +1,6 @@
+\section{Related Work}
+\paragraph{Diffusion policies and planning with predicted futures.}
+Diffusion Policy denoises action sequences and executes them in a receding-horizon controller \citep{chi2025diffusion}. DINO-WM plans by comparing predicted visual features with a goal \citep{zhou2025dinowm}. Cosmos Policy generates actions, future observations and values with a single pretrained model \citep{kim2026cosmos}. This separation within the planner lets us keep the action proposals fixed and vary how much computation goes into evaluating their consequences.
+
+\paragraph{Choosing a denoising schedule.}
+Diffusion samplers can use a reduced set of noise levels at inference time \citep{song2021ddim}. CliffStop chooses how many calls to make and where to place them by replaying a policy on recorded observations. It judges action deviations against variation in the reference policy's own outputs \citep{fan2026cliffstop}. We use that tolerance to evaluate a discrete choice among proposals. A shortened evaluator may substantially change the score of a losing proposal while leaving the executed motion identical. Conversely, a small score change can swap two finalists whose paths are far apart.

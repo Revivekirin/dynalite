@@ -1,0 +1,31 @@
+{
+  "case": "calibration/TurnSinkSpout-30/chunk-04",
+  "task": "TurnSinkSpout",
+  "instruction": "turn the sink spout to the left",
+  "finalists": [
+    4,
+    5,
+    3,
+    2
+  ],
+  "ref_seed": 4000796,
+  "methods": {
+    "naive": "naive",
+    "value": "value_only",
+    "future": "F122-native_or_full_V333-native_or_full",
+    "joint": "F132-native_or_full_V111-native_or_full"
+  },
+  "winners": {
+    "naive": 3,
+    "value": 4,
+    "future": 3,
+    "joint": 4
+  },
+  "gaps": {
+    "naive": 0.0,
+    "value": 0.33537392930762644,
+    "future": 0.0,
+    "joint": 0.33537392930762644
+  },
+  "tolerance": 0.5120546075050153
+}

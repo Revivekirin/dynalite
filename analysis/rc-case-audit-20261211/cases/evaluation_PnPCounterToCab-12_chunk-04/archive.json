@@ -1,0 +1,31 @@
+{
+  "case": "evaluation/PnPCounterToCab-12/chunk-04",
+  "task": "PnPCounterToCab",
+  "instruction": "pick the avocado from the counter and place it in the cabinet",
+  "finalists": [
+    4,
+    3,
+    5,
+    2
+  ],
+  "ref_seed": 2200742,
+  "methods": {
+    "naive": "naive",
+    "value": "value_only",
+    "future": "F122-native_or_full_V333-native_or_full",
+    "joint": "F132-native_or_full_V111-native_or_full"
+  },
+  "winners": {
+    "naive": 5,
+    "value": 5,
+    "future": 3,
+    "joint": 3
+  },
+  "gaps": {
+    "naive": 0.0,
+    "value": 0.0,
+    "future": 0.3486628504916379,
+    "joint": 0.3486628504916379
+  },
+  "tolerance": 0.5056380403001706
+}

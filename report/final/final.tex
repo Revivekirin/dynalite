@@ -1,0 +1,38 @@
+% Professor's final-report notice (verbatim):
+% Final report (ACL format, 6–8 pages excluding references and appendix). Required sections: Title, Abstract, Introduction (goal and hypotheses), Related Work, Approach, Experimental Setup, Results and Analysis, Limitations, Conclusion, References. Observations and hypothesised causes must be distinguished and supported by evidence.
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\captionsetup[subfigure]{font=small,skip=1pt}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\graphicspath{{figure/plots/}}
+\DeclareRobustCommand{\researchtodo}[1]{\textcolor{blue}{[TODO: #1]}}
+\title{Where Can Cosmos Policy Spend Fewer Denoising Calls?\\
+Future Prediction and Value Scoring in Robot Planning}
+\author{Jihye Kim \and Jeonghoon Park \\
+  Ulsan National Institute of Science and Technology (UNIST) \\
+  \texttt{rvqilin26@unist.ac.kr}\qquad\texttt{hoonably@unist.ac.kr}}
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/approach}
+\input{sections/experimental_setup}
+\input{sections/results_and_analysis}
+\input{sections/limitations}
+\input{sections/conclusion}
+\bibliography{references}
+\appendix
+\input{sections/evaluation_protocol}
+\input{sections/latency}
+\input{sections/diagnostics}
+\end{document}

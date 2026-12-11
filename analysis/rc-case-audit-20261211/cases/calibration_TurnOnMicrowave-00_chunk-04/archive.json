@@ -1,0 +1,31 @@
+{
+  "case": "calibration/TurnOnMicrowave-00/chunk-04",
+  "task": "TurnOnMicrowave",
+  "instruction": "press the start button on the microwave",
+  "finalists": [
+    6,
+    0,
+    3,
+    1
+  ],
+  "ref_seed": 1000706,
+  "methods": {
+    "naive": "naive",
+    "value": "value_only",
+    "future": "F122-native_or_full_V333-native_or_full",
+    "joint": "F132-native_or_full_V111-native_or_full"
+  },
+  "winners": {
+    "naive": 1,
+    "value": 1,
+    "future": 1,
+    "joint": 6
+  },
+  "gaps": {
+    "naive": 0.0,
+    "value": 0.0,
+    "future": 0.0,
+    "joint": 1.2563875962860793
+  },
+  "tolerance": 0.6281937981430397
+}

@@ -2,7 +2,7 @@
 
 **How much future prediction does a robot need to choose an action?**
 
-DynaLite studies inference-time compute in video world models. Given a fixed set of candidate actions from [Cosmos Policy](https://arxiv.org/abs/2601.16163), we ask when its intermediate denoising estimates contain enough information to rank those actions. The goal is to reduce planning latency while preserving useful decisions. [Project proposal](paper/proposal.pdf)
+DynaLite studies inference-time compute in video world models. Given a fixed set of candidate actions from [Cosmos Policy](https://arxiv.org/abs/2601.16163), we ask when its intermediate denoising estimates contain enough information to rank those actions. The goal is to reduce planning latency while preserving useful decisions. [Project proposal](report/proposal/proposal.pdf)
 
 ## Pilot results
 

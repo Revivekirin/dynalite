@@ -1,0 +1,45 @@
+\subsection{Measured planning latency}
+\label{app:latency}
+Each timing run generates fresh proposals and includes screening. We counterbalance schedule order on the 20-scene ALOHA panel and use a separate pass for the exploratory schedule. RoboCasa percentiles pool decisions within each schedule's rollouts (Table~\ref{tab:latency}).
+
+\begin{table}[!t]
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Schedule & Calls & p50 (s) & p95 (s) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{ALOHA, introductory comparison (165 scenes)}} \\
+Immediate & 96 & 1.114 & 1.166 \\
+Naive & 184 & 2.001 & 2.119 \\
+Full & 488 & 4.970 & 5.225 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{ALOHA, main timing pass (20 scenes)}} \\
+Naive & 184 & 2.104 & 2.154 \\
+Future-only & 160 & 1.846 & 1.920 \\
+Value-only & 160 & 1.859 & 1.914 \\
+Joint (selected) & 144 & 1.668 & 1.726 \\
+Fixed joint & 136 & 1.619 & 1.655 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{ALOHA, follow-up timing pass (20 scenes)}} \\
+Naive & 184 & 2.097 & 2.162 \\
+Value-only & 160 & 1.872 & 1.954 \\
+Joint (exploratory) & 156 & 1.824 & 1.854 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{RoboCasa, main comparison (500 starts)}} \\
+Naive & 144 & 1.650 & 1.726 \\
+Immediate selection & 56 & 0.756 & 0.792 \\
+Future-only & 128 & 1.493 & 1.563 \\
+Value-only & 120 & 1.415 & 1.484 \\
+Joint & 108 & 1.296 & 1.360 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{RoboCasa, original controls (250 starts)}} \\
+Naive & 144 & 1.647 & 1.728 \\
+Value-only & 120 & 1.413 & 1.487 \\
+Future-only (matched) & 120 & 1.411 & 1.489 \\
+Fixed joint & 96 & 1.176 & 1.241 \\
+\bottomrule
+\end{tabular}
+\caption{Measured end-to-end decision latency. Speedups use unrounded median latencies within each timing pass.}
+\label{tab:latency}
+\end{table}

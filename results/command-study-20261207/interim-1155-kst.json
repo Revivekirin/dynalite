@@ -1,0 +1,892 @@
+{
+  "snapshot": "2026-12-07T11:55:30.321855+09:00",
+  "manifest": "a2a8bef08835b2b13c157bc9a501c5a6a51b01be732d4160b312fdf10c47a435",
+  "rows": 439,
+  "families": {
+    "logged": 73,
+    "matrix": 72,
+    "controls": 74,
+    "tolerance": 73,
+    "norm": 74,
+    "factual": 73
+  },
+  "summary": {
+    "other": {
+      "pool_mm": {
+        "n": 72,
+        "mean": 2.1551828884641946,
+        "median": 2.1807261183143933,
+        "ci95": [
+          2.1120019128114906,
+          2.197192458340969
+        ],
+        "macro": 2.157240821062129,
+        "by_instruction": {
+          "fold_shirt": 2.2045065005314144,
+          "put_brown_chicken_wing_on_plate": 2.0560467160855533,
+          "put_candies_in_bowl": 2.1760230150383317,
+          "put_candy_in_bag": 2.2266158773810396,
+          "put_purple_eggplant_on_plate": 2.123011996274308
+        }
+      },
+      "seed_flip": {
+        "n": 72,
+        "mean": 0.2777777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.18055555555555555,
+          0.375
+        ],
+        "macro": 0.2841666666666667,
+        "by_instruction": {
+          "fold_shirt": 0.4,
+          "put_brown_chicken_wing_on_plate": 0.2,
+          "put_candies_in_bowl": 0.375,
+          "put_candy_in_bag": 0.3125,
+          "put_purple_eggplant_on_plate": 0.13333333333333333
+        }
+      }
+    },
+    "tol": {
+      "delta": {
+        "n": 72,
+        "mean": 0.3888888888888889,
+        "median": 0.0,
+        "ci95": [
+          0.2638888888888889,
+          0.5138888888888888
+        ],
+        "macro": 0.3833333333333333,
+        "by_instruction": {
+          "fold_shirt": 0.3,
+          "put_brown_chicken_wing_on_plate": 0.4666666666666667,
+          "put_candies_in_bowl": 0.3125,
+          "put_candy_in_bag": 0.4375,
+          "put_purple_eggplant_on_plate": 0.4
+        }
+      },
+      "perm": {
+        "n": 72,
+        "mean": 0.5138888888888888,
+        "median": 1.0,
+        "ci95": [
+          0.4027777777777778,
+          0.625
+        ],
+        "macro": 0.5050000000000001,
+        "by_instruction": {
+          "fold_shirt": 0.4,
+          "put_brown_chicken_wing_on_plate": 0.5333333333333333,
+          "put_candies_in_bowl": 0.5625,
+          "put_candy_in_bag": 0.5625,
+          "put_purple_eggplant_on_plate": 0.4666666666666667
+        }
+      },
+      "stop": {
+        "n": 72,
+        "mean": 0.125,
+        "median": 0.0,
+        "ci95": [
+          0.05555555555555555,
+          0.20833333333333334
+        ],
+        "macro": 0.12166666666666667,
+        "by_instruction": {
+          "fold_shirt": 0.1,
+          "put_brown_chicken_wing_on_plate": 0.06666666666666667,
+          "put_candies_in_bowl": 0.25,
+          "put_candy_in_bag": 0.125,
+          "put_purple_eggplant_on_plate": 0.06666666666666667
+        }
+      },
+      "zero": {
+        "n": 72,
+        "mean": 0.5277777777777778,
+        "median": 1.0,
+        "ci95": [
+          0.4166666666666667,
+          0.6388888888888888
+        ],
+        "macro": 0.5225,
+        "by_instruction": {
+          "fold_shirt": 0.4,
+          "put_brown_chicken_wing_on_plate": 0.7333333333333333,
+          "put_candies_in_bowl": 0.375,
+          "put_candy_in_bag": 0.4375,
+          "put_purple_eggplant_on_plate": 0.6666666666666666
+        }
+      }
+    },
+    "shared": {
+      "both": {
+        "n": 72,
+        "mean": 0.1527777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.09027777777777778,
+          0.21545138888888954
+        ],
+        "macro": 0.15458333333333335,
+        "by_instruction": {
+          "fold_shirt": 0.2,
+          "put_brown_chicken_wing_on_plate": 0.1,
+          "put_candies_in_bowl": 0.28125,
+          "put_candy_in_bag": 0.125,
+          "put_purple_eggplant_on_plate": 0.06666666666666667
+        }
+      },
+      "delta": {
+        "n": 72,
+        "mean": 0.4166666666666667,
+        "median": 0.5,
+        "ci95": [
+          0.3055555555555556,
+          0.5277777777777778
+        ],
+        "macro": 0.4125,
+        "by_instruction": {
+          "fold_shirt": 0.35,
+          "put_brown_chicken_wing_on_plate": 0.5,
+          "put_candies_in_bowl": 0.3125,
+          "put_candy_in_bag": 0.5,
+          "put_purple_eggplant_on_plate": 0.4
+        }
+      },
+      "dm": {
+        "n": 72,
+        "mean": 0.8645967003445973,
+        "median": 0.7488226466252694,
+        "ci95": [
+          0.6259368242128581,
+          1.1028314916632285
+        ],
+        "macro": 0.8584074526651946,
+        "by_instruction": {
+          "fold_shirt": 0.7724000566812278,
+          "put_brown_chicken_wing_on_plate": 0.9928224484359938,
+          "put_candies_in_bowl": 0.5899443536331892,
+          "put_candy_in_bag": 1.1424594046943717,
+          "put_purple_eggplant_on_plate": 0.7944109998811903
+        }
+      },
+      "ep_higher": {
+        "n": 72,
+        "mean": 0.5138888888888888,
+        "median": 1.0,
+        "ci95": [
+          0.3888888888888889,
+          0.625
+        ],
+        "macro": 0.5058333333333334,
+        "by_instruction": {
+          "fold_shirt": 0.4,
+          "put_brown_chicken_wing_on_plate": 0.6,
+          "put_candies_in_bowl": 0.5,
+          "put_candy_in_bag": 0.5625,
+          "put_purple_eggplant_on_plate": 0.4666666666666667
+        }
+      },
+      "ep_lower": {
+        "n": 72,
+        "mean": 0.041666666666666664,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.09722222222222222
+        ],
+        "macro": 0.03833333333333333,
+        "by_instruction": {
+          "fold_shirt": 0.0,
+          "put_brown_chicken_wing_on_plate": 0.0,
+          "put_candies_in_bowl": 0.125,
+          "put_candy_in_bag": 0.0,
+          "put_purple_eggplant_on_plate": 0.06666666666666667
+        }
+      },
+      "neither": {
+        "n": 72,
+        "mean": 0.3472222222222222,
+        "median": 0.0,
+        "ci95": [
+          0.24305555555555555,
+          0.4583333333333333
+        ],
+        "macro": 0.34208333333333335,
+        "by_instruction": {
+          "fold_shirt": 0.25,
+          "put_brown_chicken_wing_on_plate": 0.4,
+          "put_candies_in_bowl": 0.28125,
+          "put_candy_in_bag": 0.3125,
+          "put_purple_eggplant_on_plate": 0.4666666666666667
+        }
+      },
+      "perm": {
+        "n": 72,
+        "mean": 0.6111111111111112,
+        "median": 1.0,
+        "ci95": [
+          0.5,
+          0.7083333333333334
+        ],
+        "macro": 0.6125,
+        "by_instruction": {
+          "fold_shirt": 0.65,
+          "put_brown_chicken_wing_on_plate": 0.6,
+          "put_candies_in_bowl": 0.65625,
+          "put_candy_in_bag": 0.65625,
+          "put_purple_eggplant_on_plate": 0.5
+        }
+      },
+      "perm_loss": {
+        "n": 72,
+        "mean": 0.0003611319698393345,
+        "median": 0.00012756884098052979,
+        "ci95": [
+          0.00022676259072290528,
+          0.0005307225717438591
+        ],
+        "macro": 0.0003508537945648034,
+        "by_instruction": {
+          "fold_shirt": 0.00018546395003795623,
+          "put_brown_chicken_wing_on_plate": 0.0006300489107767741,
+          "put_candies_in_bowl": 0.00022325152531266212,
+          "put_candy_in_bag": 0.0003915354609489441,
+          "put_purple_eggplant_on_plate": 0.0003239691257476807
+        }
+      },
+      "perm_mm": {
+        "n": 72,
+        "mean": 1.2905428101055538,
+        "median": 1.7244256534221973,
+        "ci95": [
+          1.0634629023829765,
+          1.5103973875282888
+        ],
+        "macro": 1.293673769418303,
+        "by_instruction": {
+          "fold_shirt": 1.3954075969531092,
+          "put_brown_chicken_wing_on_plate": 1.1766662466187177,
+          "put_candies_in_bowl": 1.424340163896911,
+          "put_candy_in_bag": 1.4462474420958031,
+          "put_purple_eggplant_on_plate": 1.025707397526974
+        }
+      },
+      "perm_only": {
+        "n": 72,
+        "mean": 0.4583333333333333,
+        "median": 0.5,
+        "ci95": [
+          0.3541666666666667,
+          0.5625
+        ],
+        "macro": 0.45791666666666664,
+        "by_instruction": {
+          "fold_shirt": 0.45,
+          "put_brown_chicken_wing_on_plate": 0.5,
+          "put_candies_in_bowl": 0.375,
+          "put_candy_in_bag": 0.53125,
+          "put_purple_eggplant_on_plate": 0.43333333333333335
+        }
+      },
+      "stop": {
+        "n": 72,
+        "mean": 0.19444444444444445,
+        "median": 0.0,
+        "ci95": [
+          0.125,
+          0.2638888888888889
+        ],
+        "macro": 0.2,
+        "by_instruction": {
+          "fold_shirt": 0.3,
+          "put_brown_chicken_wing_on_plate": 0.1,
+          "put_candies_in_bowl": 0.34375,
+          "put_candy_in_bag": 0.15625,
+          "put_purple_eggplant_on_plate": 0.1
+        }
+      },
+      "stop_loss": {
+        "n": 72,
+        "mean": 2.374189595381419e-05,
+        "median": 0.0,
+        "ci95": [
+          1.0249924121631516e-05,
+          4.0803642736540906e-05
+        ],
+        "macro": 2.2668062398831047e-05,
+        "by_instruction": {
+          "fold_shirt": 1.4514476060867309e-05,
+          "put_brown_chicken_wing_on_plate": 8.352597554524739e-06,
+          "put_candies_in_bowl": 5.023973062634468e-05,
+          "put_candy_in_bag": 3.164447844028473e-05,
+          "put_purple_eggplant_on_plate": 8.589029312133789e-06
+        }
+      },
+      "stop_mm": {
+        "n": 72,
+        "mean": 0.4259461097609566,
+        "median": 0.0,
+        "ci95": [
+          0.27312806028164044,
+          0.5941773887989769
+        ],
+        "macro": 0.4352663167531084,
+        "by_instruction": {
+          "fold_shirt": 0.6230075402718812,
+          "put_brown_chicken_wing_on_plate": 0.18384379818272387,
+          "put_candies_in_bowl": 0.8343958102637219,
+          "put_candy_in_bag": 0.30378803740143145,
+          "put_purple_eggplant_on_plate": 0.23129639764578336
+        }
+      },
+      "stop_only": {
+        "n": 72,
+        "mean": 0.041666666666666664,
+        "median": 0.0,
+        "ci95": [
+          0.013888888888888888,
+          0.0763888888888889
+        ],
+        "macro": 0.04541666666666667,
+        "by_instruction": {
+          "fold_shirt": 0.1,
+          "put_brown_chicken_wing_on_plate": 0.0,
+          "put_candies_in_bowl": 0.0625,
+          "put_candy_in_bag": 0.03125,
+          "put_purple_eggplant_on_plate": 0.03333333333333333
+        }
+      },
+      "zero_tie": {
+        "n": 72,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "macro": 0.0,
+        "by_instruction": {
+          "fold_shirt": 0.0,
+          "put_brown_chicken_wing_on_plate": 0.0,
+          "put_candies_in_bowl": 0.0,
+          "put_candy_in_bag": 0.0,
+          "put_purple_eggplant_on_plate": 0.0
+        }
+      }
+    },
+    "released": {
+      "both": {
+        "n": 72,
+        "mean": 0.16666666666666666,
+        "median": 0.0,
+        "ci95": [
+          0.08333333333333333,
+          0.25
+        ],
+        "macro": 0.17,
+        "by_instruction": {
+          "fold_shirt": 0.2,
+          "put_brown_chicken_wing_on_plate": 0.13333333333333333,
+          "put_candies_in_bowl": 0.1875,
+          "put_candy_in_bag": 0.0625,
+          "put_purple_eggplant_on_plate": 0.26666666666666666
+        }
+      },
+      "delta": {
+        "n": 72,
+        "mean": 0.013888888888888888,
+        "median": 0.0,
+        "ci95": [
+          -0.125,
+          0.16666666666666666
+        ],
+        "macro": -0.016666666666666677,
+        "by_instruction": {
+          "fold_shirt": -0.4,
+          "put_brown_chicken_wing_on_plate": 0.13333333333333333,
+          "put_candies_in_bowl": 0.1875,
+          "put_candy_in_bag": 0.0625,
+          "put_purple_eggplant_on_plate": -0.06666666666666667
+        }
+      },
+      "dm": {
+        "n": 72,
+        "mean": -0.018206656511522732,
+        "median": 0.0,
+        "ci95": [
+          -0.3286039868557114,
+          0.29738733223855723
+        ],
+        "macro": -0.08735490297529395,
+        "by_instruction": {
+          "fold_shirt": -0.9347095163338238,
+          "put_brown_chicken_wing_on_plate": 0.10142423517251824,
+          "put_candies_in_bowl": 0.40503919766155083,
+          "put_candy_in_bag": 0.16215167498673835,
+          "put_purple_eggplant_on_plate": -0.17068010636345335
+        }
+      },
+      "ep_higher": {
+        "n": 72,
+        "mean": 0.2361111111111111,
+        "median": 0.0,
+        "ci95": [
+          0.1527777777777778,
+          0.3333333333333333
+        ],
+        "macro": 0.22666666666666666,
+        "by_instruction": {
+          "fold_shirt": 0.1,
+          "put_brown_chicken_wing_on_plate": 0.4,
+          "put_candies_in_bowl": 0.1875,
+          "put_candy_in_bag": 0.3125,
+          "put_purple_eggplant_on_plate": 0.13333333333333333
+        }
+      },
+      "ep_lower": {
+        "n": 72,
+        "mean": 0.2222222222222222,
+        "median": 0.0,
+        "ci95": [
+          0.1388888888888889,
+          0.3194444444444444
+        ],
+        "macro": 0.24333333333333332,
+        "by_instruction": {
+          "fold_shirt": 0.5,
+          "put_brown_chicken_wing_on_plate": 0.26666666666666666,
+          "put_candies_in_bowl": 0.0,
+          "put_candy_in_bag": 0.25,
+          "put_purple_eggplant_on_plate": 0.2
+        }
+      },
+      "neither": {
+        "n": 72,
+        "mean": 0.375,
+        "median": 0.0,
+        "ci95": [
+          0.2774305555555557,
+          0.4861111111111111
+        ],
+        "macro": 0.36,
+        "by_instruction": {
+          "fold_shirt": 0.2,
+          "put_brown_chicken_wing_on_plate": 0.2,
+          "put_candies_in_bowl": 0.625,
+          "put_candy_in_bag": 0.375,
+          "put_purple_eggplant_on_plate": 0.4
+        }
+      },
+      "perm": {
+        "n": 72,
+        "mean": 0.4027777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.2916666666666667,
+          0.5277777777777778
+        ],
+        "macro": 0.39666666666666667,
+        "by_instruction": {
+          "fold_shirt": 0.3,
+          "put_brown_chicken_wing_on_plate": 0.5333333333333333,
+          "put_candies_in_bowl": 0.375,
+          "put_candy_in_bag": 0.375,
+          "put_purple_eggplant_on_plate": 0.4
+        }
+      },
+      "perm_loss": {
+        "n": 72,
+        "mean": 0.00030340481963422563,
+        "median": 0.0,
+        "ci95": [
+          0.00016898386594321993,
+          0.0004839310163838996
+        ],
+        "macro": 0.00029933776706457136,
+        "by_instruction": {
+          "fold_shirt": 0.00019103288650512695,
+          "put_brown_chicken_wing_on_plate": 0.00077592134475708,
+          "put_candies_in_bowl": 0.00015338044613599777,
+          "put_candy_in_bag": 0.00019659847021102905,
+          "put_purple_eggplant_on_plate": 0.00017975568771362306
+        }
+      },
+      "perm_mm": {
+        "n": 72,
+        "mean": 0.8424586714183734,
+        "median": 0.0,
+        "ci95": [
+          0.6118759190815313,
+          1.090578835400878
+        ],
+        "macro": 0.8327774267895162,
+        "by_instruction": {
+          "fold_shirt": 0.6820705813190161,
+          "put_brown_chicken_wing_on_plate": 1.004186510394044,
+          "put_candies_in_bowl": 0.7927261237159748,
+          "put_candy_in_bag": 0.8163441157882677,
+          "put_purple_eggplant_on_plate": 0.8685598027302781
+        }
+      },
+      "perm_only": {
+        "n": 72,
+        "mean": 0.2361111111111111,
+        "median": 0.0,
+        "ci95": [
+          0.1527777777777778,
+          0.3333333333333333
+        ],
+        "macro": 0.22666666666666666,
+        "by_instruction": {
+          "fold_shirt": 0.1,
+          "put_brown_chicken_wing_on_plate": 0.4,
+          "put_candies_in_bowl": 0.1875,
+          "put_candy_in_bag": 0.3125,
+          "put_purple_eggplant_on_plate": 0.13333333333333333
+        }
+      },
+      "stop": {
+        "n": 72,
+        "mean": 0.3888888888888889,
+        "median": 0.0,
+        "ci95": [
+          0.2777777777777778,
+          0.4861111111111111
+        ],
+        "macro": 0.4133333333333334,
+        "by_instruction": {
+          "fold_shirt": 0.7,
+          "put_brown_chicken_wing_on_plate": 0.4,
+          "put_candies_in_bowl": 0.1875,
+          "put_candy_in_bag": 0.3125,
+          "put_purple_eggplant_on_plate": 0.4666666666666667
+        }
+      },
+      "stop_loss": {
+        "n": 72,
+        "mean": 0.00010819257133536869,
+        "median": 0.0,
+        "ci95": [
+          6.495049844185511e-05,
+          0.00015374768732322587
+        ],
+        "macro": 0.00011218884338935215,
+        "by_instruction": {
+          "fold_shirt": 0.00015837550163269042,
+          "put_brown_chicken_wing_on_plate": 5.642573038736979e-05,
+          "put_candies_in_bowl": 8.952338248491287e-05,
+          "put_candy_in_bag": 7.805600762367249e-05,
+          "put_purple_eggplant_on_plate": 0.00017856359481811525
+        }
+      },
+      "stop_mm": {
+        "n": 72,
+        "mean": 0.8606653279298961,
+        "median": 0.0,
+        "ci95": [
+          0.6256551782879621,
+          1.0904397780477422
+        ],
+        "macro": 0.9201323297648101,
+        "by_instruction": {
+          "fold_shirt": 1.6167800976528397,
+          "put_brown_chicken_wing_on_plate": 0.9027622752215259,
+          "put_candies_in_bowl": 0.387686926054424,
+          "put_candy_in_bag": 0.6541924408015295,
+          "put_purple_eggplant_on_plate": 1.0392399090937314
+        }
+      },
+      "stop_only": {
+        "n": 72,
+        "mean": 0.2222222222222222,
+        "median": 0.0,
+        "ci95": [
+          0.1388888888888889,
+          0.3194444444444444
+        ],
+        "macro": 0.24333333333333332,
+        "by_instruction": {
+          "fold_shirt": 0.5,
+          "put_brown_chicken_wing_on_plate": 0.26666666666666666,
+          "put_candies_in_bowl": 0.0,
+          "put_candy_in_bag": 0.25,
+          "put_purple_eggplant_on_plate": 0.2
+        }
+      },
+      "zero_tie": {
+        "n": 72,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "macro": 0.0,
+        "by_instruction": {
+          "fold_shirt": 0.0,
+          "put_brown_chicken_wing_on_plate": 0.0,
+          "put_candies_in_bowl": 0.0,
+          "put_candy_in_bag": 0.0,
+          "put_purple_eggplant_on_plate": 0.0
+        }
+      }
+    },
+    "independent": {
+      "both": {
+        "n": 72,
+        "mean": 0.16666666666666666,
+        "median": 0.0,
+        "ci95": [
+          0.08333333333333333,
+          0.2503472222222235
+        ],
+        "macro": 0.16749999999999998,
+        "by_instruction": {
+          "fold_shirt": 0.2,
+          "put_brown_chicken_wing_on_plate": 0.06666666666666667,
+          "put_candies_in_bowl": 0.3125,
+          "put_candy_in_bag": 0.125,
+          "put_purple_eggplant_on_plate": 0.13333333333333333
+        }
+      },
+      "delta": {
+        "n": 72,
+        "mean": 0.125,
+        "median": 0.0,
+        "ci95": [
+          -0.013888888888888888,
+          0.2638888888888889
+        ],
+        "macro": 0.095,
+        "by_instruction": {
+          "fold_shirt": -0.3,
+          "put_brown_chicken_wing_on_plate": 0.4,
+          "put_candies_in_bowl": 0.125,
+          "put_candy_in_bag": 0.25,
+          "put_purple_eggplant_on_plate": 0.0
+        }
+      },
+      "dm": {
+        "n": 72,
+        "mean": 0.2571983458835422,
+        "median": 0.0,
+        "ci95": [
+          -0.041965722209473796,
+          0.5564579985840213
+        ],
+        "macro": 0.19566993334682722,
+        "by_instruction": {
+          "fold_shirt": -0.6099408402861115,
+          "put_brown_chicken_wing_on_plate": 0.797873846650049,
+          "put_candies_in_bowl": 0.20694483102460057,
+          "put_candy_in_bag": 0.586386870147831,
+          "put_purple_eggplant_on_plate": -0.002915040802232971
+        }
+      },
+      "ep_higher": {
+        "n": 72,
+        "mean": 0.2777777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.18055555555555555,
+          0.375
+        ],
+        "macro": 0.2733333333333333,
+        "by_instruction": {
+          "fold_shirt": 0.2,
+          "put_brown_chicken_wing_on_plate": 0.4,
+          "put_candies_in_bowl": 0.1875,
+          "put_candy_in_bag": 0.3125,
+          "put_purple_eggplant_on_plate": 0.26666666666666666
+        }
+      },
+      "ep_lower": {
+        "n": 72,
+        "mean": 0.1527777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.08333333333333333,
+          0.2222222222222222
+        ],
+        "macro": 0.17833333333333332,
+        "by_instruction": {
+          "fold_shirt": 0.5,
+          "put_brown_chicken_wing_on_plate": 0.0,
+          "put_candies_in_bowl": 0.0625,
+          "put_candy_in_bag": 0.0625,
+          "put_purple_eggplant_on_plate": 0.26666666666666666
+        }
+      },
+      "neither": {
+        "n": 72,
+        "mean": 0.4027777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.2916666666666667,
+          0.5138888888888888
+        ],
+        "macro": 0.3808333333333333,
+        "by_instruction": {
+          "fold_shirt": 0.1,
+          "put_brown_chicken_wing_on_plate": 0.5333333333333333,
+          "put_candies_in_bowl": 0.4375,
+          "put_candy_in_bag": 0.5,
+          "put_purple_eggplant_on_plate": 0.3333333333333333
+        }
+      },
+      "perm": {
+        "n": 72,
+        "mean": 0.4444444444444444,
+        "median": 0.0,
+        "ci95": [
+          0.3333333333333333,
+          0.5555555555555556
+        ],
+        "macro": 0.4408333333333333,
+        "by_instruction": {
+          "fold_shirt": 0.4,
+          "put_brown_chicken_wing_on_plate": 0.4666666666666667,
+          "put_candies_in_bowl": 0.5,
+          "put_candy_in_bag": 0.4375,
+          "put_purple_eggplant_on_plate": 0.4
+        }
+      },
+      "perm_loss": {
+        "n": 72,
+        "mean": 0.00029294896456930373,
+        "median": 0.0,
+        "ci95": [
+          0.00017207104505764114,
+          0.0004560169556902515
+        ],
+        "macro": 0.0002780016263326009,
+        "by_instruction": {
+          "fold_shirt": 5.663931369781494e-05,
+          "put_brown_chicken_wing_on_plate": 0.0006369193394978841,
+          "put_candies_in_bowl": 0.000209098681807518,
+          "put_candy_in_bag": 0.0003163013607263565,
+          "put_purple_eggplant_on_plate": 0.00017104943593343098
+        }
+      },
+      "perm_mm": {
+        "n": 72,
+        "mean": 0.9475073531024536,
+        "median": 0.0,
+        "ci95": [
+          0.7081962689995394,
+          1.1878686601973685
+        ],
+        "macro": 0.9382709681959195,
+        "by_instruction": {
+          "fold_shirt": 0.8526958614304835,
+          "put_brown_chicken_wing_on_plate": 0.9314591224433056,
+          "put_candies_in_bowl": 1.1007193015958752,
+          "put_candy_in_bag": 1.0129668142392425,
+          "put_purple_eggplant_on_plate": 0.7935137412706909
+        }
+      },
+      "perm_only": {
+        "n": 72,
+        "mean": 0.2777777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.18055555555555555,
+          0.375
+        ],
+        "macro": 0.2733333333333333,
+        "by_instruction": {
+          "fold_shirt": 0.2,
+          "put_brown_chicken_wing_on_plate": 0.4,
+          "put_candies_in_bowl": 0.1875,
+          "put_candy_in_bag": 0.3125,
+          "put_purple_eggplant_on_plate": 0.26666666666666666
+        }
+      },
+      "stop": {
+        "n": 72,
+        "mean": 0.3194444444444444,
+        "median": 0.0,
+        "ci95": [
+          0.2222222222222222,
+          0.4166666666666667
+        ],
+        "macro": 0.3458333333333333,
+        "by_instruction": {
+          "fold_shirt": 0.7,
+          "put_brown_chicken_wing_on_plate": 0.06666666666666667,
+          "put_candies_in_bowl": 0.375,
+          "put_candy_in_bag": 0.1875,
+          "put_purple_eggplant_on_plate": 0.4
+        }
+      },
+      "stop_loss": {
+        "n": 72,
+        "mean": 8.703105979495578e-05,
+        "median": 0.0,
+        "ci95": [
+          4.280252485639519e-05,
+          0.00014258887515299852
+        ],
+        "macro": 8.796403805414835e-05,
+        "by_instruction": {
+          "fold_shirt": 9.475946426391601e-05,
+          "put_brown_chicken_wing_on_plate": 5.4283936818440756e-05,
+          "put_candies_in_bowl": 0.00012419000267982483,
+          "put_candy_in_bag": 1.8540769815444946e-05,
+          "put_purple_eggplant_on_plate": 0.00014804601669311525
+        }
+      },
+      "stop_mm": {
+        "n": 72,
+        "mean": 0.6903090072189116,
+        "median": 0.0,
+        "ci95": [
+          0.4714134981908109,
+          0.9178660385646352
+        ],
+        "macro": 0.7426010348490923,
+        "by_instruction": {
+          "fold_shirt": 1.4626367017165953,
+          "put_brown_chicken_wing_on_plate": 0.13358527579325655,
+          "put_candies_in_bowl": 0.8937744705712747,
+          "put_candy_in_bag": 0.4265799440914114,
+          "put_purple_eggplant_on_plate": 0.7964287820729238
+        }
+      },
+      "stop_only": {
+        "n": 72,
+        "mean": 0.1527777777777778,
+        "median": 0.0,
+        "ci95": [
+          0.08333333333333333,
+          0.2222222222222222
+        ],
+        "macro": 0.17833333333333332,
+        "by_instruction": {
+          "fold_shirt": 0.5,
+          "put_brown_chicken_wing_on_plate": 0.0,
+          "put_candies_in_bowl": 0.0625,
+          "put_candy_in_bag": 0.0625,
+          "put_purple_eggplant_on_plate": 0.26666666666666666
+        }
+      },
+      "zero_tie": {
+        "n": 72,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "macro": 0.0,
+        "by_instruction": {
+          "fold_shirt": 0.0,
+          "put_brown_chicken_wing_on_plate": 0.0,
+          "put_candies_in_bowl": 0.0,
+          "put_candy_in_bag": 0.0,
+          "put_purple_eggplant_on_plate": 0.0
+        }
+      }
+    }
+  }
+}

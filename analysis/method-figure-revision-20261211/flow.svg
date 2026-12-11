@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 396" width="1020" height="396" font-family="sans-serif">
+  <rect width="1020" height="396" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrow-default" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#555555"/>
+    </marker>
+    <marker id="arrow-c0" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-c1" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-c2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-c3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#EA580C"/>
+    </marker>
+    <marker id="arrow-c4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#C62828"/>
+    </marker>
+    <marker id="arrow-c5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#0D47A1"/>
+    </marker>
+    <marker id="arrow-c6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#1B5E20"/>
+    </marker>
+    <marker id="arrow-c7" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#4A148C"/>
+    </marker>
+    <marker id="arrow-c8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#BF360C"/>
+    </marker>
+    <marker id="arrow-c9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#37474F"/>
+    </marker>
+  </defs>
+  <rect x="13.0" y="82.0" width="224.0" height="271.0" fill="#F4F6F7" stroke="#C5D1D6" stroke-width="1" rx="8"/>
+  <text x="21.0" y="98.0" font-size="12" fill="#999999" font-weight="bold">Record once</text>
+  <rect x="265.0" y="82.0" width="468.5" height="271.0" fill="#F3F6F8" stroke="#BBCDD7" stroke-width="1" rx="8"/>
+  <text x="273.0" y="98.0" font-size="12" fill="#999999" font-weight="bold">Offline replay</text>
+  <rect x="753.0" y="82.0" width="244.0" height="271.0" fill="#F3F7F3" stroke="#C3D2C3" stroke-width="1" rx="8"/>
+  <text x="761.0" y="98.0" font-size="12" fill="#999999" font-weight="bold">Calibrate and deploy</text>
+  <path d="M 125.0,167.0 L 125.0,268.0" stroke="#495C68" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
+  <rect x="101.2" y="199.5" width="47.6" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="125.0" y="211.5" font-size="11" fill="#777777" text-anchor="middle">screen</text>
+  <path d="M 173.5,268.0 L 326.5,167.0" stroke="#495C68" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
+  <rect x="216.3" y="199.5" width="67.4" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="250.0" y="211.5" font-size="11" fill="#777777" text-anchor="middle">finalists</text>
+  <path d="M 464.0,135.0 L 522.0,135.0" stroke="#495C68" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
+  <rect x="459.3" y="117.0" width="67.4" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="493.0" y="129.0" font-size="11" fill="#777777" text-anchor="middle">condition</text>
+  <path d="M 610.0,167.0 L 610.0,268.0" stroke="#495C68" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
+  <rect x="569.7" y="199.5" width="80.6" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="610.0" y="211.5" font-size="11" fill="#777777" text-anchor="middle">nine values</text>
+  <path d="M 712.5,300.0 L 789.5,300.0" stroke="#495C68" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
+  <rect x="727.2" y="282.0" width="47.6" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="751.0" y="294.0" font-size="11" fill="#777777" text-anchor="middle">winner</text>
+  <path d="M 875.0,268.0 L 875.0,167.0" stroke="#495C68" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
+  <rect x="834.7" y="199.5" width="80.6" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="875.0" y="211.5" font-size="11" fill="#777777" text-anchor="middle">over scenes</text>
+  <rect x="34.0" y="103.0" width="182.0" height="64.0" fill="#FCFDFE" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="125.0" y="131.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">Record observation</text>
+  <text x="125.0" y="150.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">and noise draws</text>
+  <rect x="34.0" y="268.0" width="182.0" height="64.0" fill="#FCFDFE" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="125.0" y="296.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">8 proposals</text>
+  <text x="125.0" y="315.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">4 fixed finalists</text>
+  <rect x="286.0" y="103.0" width="178.0" height="64.0" fill="#E7F1F8" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="375.0" y="131.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">3 predicted futures</text>
+  <text x="375.0" y="150.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">per finalist</text>
+  <rect x="522.0" y="103.0" width="176.0" height="64.0" fill="#FAEEE7" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="610.0" y="131.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">3 value draws</text>
+  <text x="610.0" y="150.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">per future</text>
+  <rect x="507.5" y="268.0" width="205.0" height="64.0" fill="#F8F8F7" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="610.0" y="296.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">Highest aggregate score</text>
+  <text x="610.0" y="315.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">wins the recorded action</text>
+  <rect x="290.0" y="268.0" width="170.0" height="64.0" fill="#F8F8F7" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="375.0" y="296.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">Reference redraws</text>
+  <text x="375.0" y="315.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">and finer grid</text>
+  <rect x="789.5" y="268.0" width="171.0" height="64.0" fill="#F1F7F2" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="875.0" y="296.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">Compare winning</text>
+  <text x="875.0" y="315.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">wrist paths</text>
+  <rect x="774.0" y="103.0" width="202.0" height="64.0" fill="#F1F7F2" stroke="#71818B" stroke-width="2" rx="8"/>
+  <text x="875.0" y="131.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">First qualifying budget</text>
+  <text x="875.0" y="150.4" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">Freeze schedule online</text>
+</svg>
