@@ -1,55 +1,106 @@
-\section{Schedule and evaluation details}
-\label{app:protocol}
-\subsection{Search grid and selected schedules}
+\input{sections/rc_pairs}
+\section{Schedule Search and Selection}
+\subsection{Search grids}
 \label{app:schedules}
-A one-call estimate uses the starting noise level. For multiple calls we test the native placement when available, or equally spaced positions (rounded to grid indices) from 0 to 5, 8 or 10 on a ten-interval grid. We resolve ties in exceedance by mean wrist distance, then by enumeration order. Table~\ref{tab:depths} gives the selected depths.
-
-\begin{table}[htbp]
+\paragraph{Single-stage search.}
+For RoboCasa, the action grid contains five noise levels. Keeping the initial level gives 16 possible placements. Among 80 proposal pairs, 37 exceed tolerance with one call and only one does with the best two-call placement (Figure~\ref{fig:rc-calibration}). The best future grid uses one call per draw. For values, 15 and 16 calls per proposal both give four exceedances among 20 decisions. At 17 calls this count drops to two, then to one at 18 calls. We select 17 calls.
+\begin{figure*}[tp]
 \centering
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Selected schedule & Future & Value \\
-\midrule
-ALOHA joint & $(1,1,2)$ & $(1,1,2)$ \\
-RoboCasa future-only & $(1,2,2)$ & $(3,3,3)$ \\
-RoboCasa value-only & $(1,3,5)$ & $(1,1,1)$ \\
-RoboCasa joint & $(1,3,2)$ & $(1,1,1)$ \\
-\bottomrule
-\end{tabular}
-\caption{Calls per future and per adjustable value draw. The ALOHA two-call draws use positions 0 and 5. On RoboCasa, shortened two-call draws use 0 and 10, and full-depth draws retain their native placement.}
-\label{tab:depths}
-\end{table}
+\begin{subfigure}[t]{.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{rc-calibration-action}
+\caption{Action}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{rc-calibration-future}
+\caption{Future}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{rc-calibration-value}
+\caption{Value}
+\end{subfigure}
 
-Screening costs 96 calls on ALOHA and 56 on RoboCasa. For each of four finalists we add the six depths in its schedule and six one-call value draws, subtracting the first future and value already counted in screening.
+\caption{RoboCasa calibration. Exceedance is measured over 80 proposal pairs for Action and 20 winning paths for Future and Value. Circles mark the selected budgets. Dashed lines indicate the 10\% tolerance-exceedance limit.}
+\label{fig:rc-calibration}
+\end{figure*}
 
-\subsection{Replay and paired rollouts}
-ALOHA replay uses the recorded proposal randomness and forward kinematics at all 50 commanded steps for both wrists. On the original five RoboCasa tasks we record up to three decisions per episode from 25 calibration and 50 separate evaluation starts. To recover each candidate path, we restore the simulator state and execute its first 16 commands.
+For ALOHA, Action-only compares 1, 9, and 36 placements at the first three budgets. It selects the two endpoints. On both platforms, proposal tolerances use eight action redraws and a 50-call action grid. Winner tolerances use four redraws of prediction and scoring plus a refined grid with $(3,5,9)$ calls for futures and $(3,3,5,7,9)$ for values per future.
 
-Closed-loop starts use five kitchen layouts per task, shared across schedules and separate from replay. We match initial-state fingerprints and redraw initially solved starts for all schedules together. Each policy executes up to 16 of its 32 proposed commands before replanning. For success-rate intervals, we bootstrap matched starts within tasks, keeping the task set fixed.
+\paragraph{Joint search in RoboCasa.}
+Each draw must retain its initial call, leaving 4 optional positions for Action, 6 for Future and 27 for Value. Their Cartesian product contains $2^{37}$ schedules. A pairwise search fixes the third stage at its full grid. For each proposal and action grid, we cache $1+4+16=21$ future variants. Each variant requires $1+1+4+8+16=30$ scalar value predictions. Combining the five draws yields $512$ possible scoring grids per future. We store the sum and count above threshold for each grid. Adding these statistics over three futures recovers the score for any of the $512^3$ combinations.
 
-\begin{table}[t]
+\paragraph{Numerical ties during calibration.}
+For cached draws we treat positive scores within $2\times10^{-6}$ of the maximum as plausible winners and always include the selected index. An observation contributes to the lower exceedance bound if every plausible winner exceeds tolerance, and to the upper bound if any does. At each budget, we minimize the upper bound, breaking ties by the mean of the largest plausible gaps. For the one-call improvement test we compare the current upper bound with the smallest lower bound at the next budget. Direct evaluation uses the native scorer and its deterministic tie rule.
+
+\begin{table*}[t]
 \centering
 \small
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
 \toprule
-Task & Naive & Imm. & Fut. & Val. & Joint \\
+& \multicolumn{4}{c}{Independent selection} & \multicolumn{4}{c}{Joint search} & \multicolumn{2}{c}{Fixed depths} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}
+Stages & A / F / V & Total & Gap & Above & A / F / V & Total & Gap & Above & Even & Pass \\
 \midrule
-Counter to cabinet & 28 & 26 & 28 & 28 & 26 \\
-Open single door & 45 & 45 & 44 & 45 & 44 \\
-Turn sink spout & 36 & 35 & 35 & 36 & 35 \\
-Turn on microwave & 38 & 38 & 38 & 38 & 38 \\
-Set up coffee mug & 13 & 18 & 13 & 18 & 15 \\
-\midrule
-Counter to microwave & 20 & 21 & 22 & 21 & 22 \\
-Open drawer & 45 & 46 & 45 & 45 & 45 \\
-Turn on stove & 21 & 22 & 24 & 23 & 22 \\
-Turn on sink faucet & 33 & 32 & 32 & 33 & 33 \\
-Serve coffee mug & 24 & 22 & 25 & 24 & 26 \\
-\midrule
-Total & 303 & 305 & 306 & 311 & 306 \\
+A + F     & 8 / 12 / 168 & 188 & 0.495 & 3 & 12 / 12 / 168 & 192 & 0.481 & 2 & 4 & 1/6 \\
+A + V     & 8 / 36 / 68  & 112 & 0.729 & 6 & 12 / 36 / 72  & 120 & 0.433 & 2 & 5 & 1/108 \\
+F + V     & 20 / 12 / 68 & 100 & 0.633 & 2 & 20 / 12 / 64  & 96  & 0.444 & 2 & 2 & 2/3 \\
+A + F + V & 8 / 12 / 68  & 88  & 0.911 & 5 & 12 / 16 / 68  & 96  & 0.413 & 2 & 4 & 1/72 \\
 \bottomrule
-\end{tabular}
-\caption{Successful rollouts per task (50 matched starts each). The lower block contains the five tasks added after schedule selection. Imm., Fut., and Val. denote immediate selection, future-only, and value-only.}
-\label{tab:task-success}
-\end{table}
+\end{tabular*}
+\caption{Offline selection on 20 RoboCasa observations. A/F/V gives calls per decision by stage. Gap is the mean worst-case gripper deviation in mm over plausible winners. Above counts observations exceeding tolerance. At fixed per-draw depths, Even reports that count for evenly spaced grid indices. Pass gives the fraction of placements with at most two exceedances.}
+\label{tab:offline-selection}
+\end{table*}
+
+\paragraph{Independent versus joint selection.}
+We compose the three single-stage schedules and rescore each combination on the joint search cache (Table~\ref{tab:offline-selection}). Three of the four combinations exceed tolerance on more than two observations. Joint search retains an extra action call per proposal in all three. For Future + Value, it removes one value call per proposal while keeping the count at two.
+
+\paragraph{Placement control.}
+We fix the call count of each draw to its jointly selected depth and enumerate every placement that retains the initial call. The evenly spaced control uses both endpoints for two calls and adds the middle index for three. Full draws keep every index. A one-call draw always keeps the first index. For the three-stage schedule, the three action calls admit six placements, the two-call future admits two, and the two value draws with a second call admit two and three. This gives $6\cdot2\cdot2\cdot3=72$ placements. We apply only the 10\% exceedance test at fixed budget.
+
+\subsection{Retained call positions}
+\label{app:retained}
+Call positions are one-indexed on each draw's released grid. The three future draws use $(1,3,5)$ calls, and the five value draws per future use $(1,1,3,4,5)$. The released sampler maps the nominal two-step draw to one network evaluation. We count actual evaluations throughout.
+
+\paragraph{RoboCasa.}
+Action-only keeps positions 1 and 5. Future-only keeps position 1 in each future draw. Value-only keeps position 1 in every draw and retains a second call in two draws for the third future. The third value draw keeps positions 1 and 3, and the fourth keeps positions 1 and 4.
+
+Joint search retains action positions $(1,4,5)$ for A+F and A+V, but $(1,2,5)$ for A+F+V. Relative to the independent grids, A+V adds position 4 to the fourth value draw of the first future. F+V retains just one extra value call beyond the initial calls, at position 3 of the fourth draw of the third future. A+F+V adds position 2 to the second future and keeps the Value-only grid.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Schedule & Place mug & Microwave & Stove & Serve mug & Cabinet & Faucet & Total & Gain & Loss \\
+\midrule
+\rcpairsrows
+\bottomrule
+\end{tabular*}
+\caption{RoboCasa successes on 50 starts per task. Gains and losses count paired changes relative to the full schedule across all 300 starts.}
+\label{tab:rc-paired-outcomes}
+\end{table*}
+\input{sections/latency_tables}
+
+\paragraph{ALOHA.}
+Action-only keeps positions 1 and 10. Future-only keeps position 1 in each future draw. Value-only keeps position 1 in each value draw.
+
+\section{Evaluation Protocol}
+\label{app:protocol}
+\subsection{Replay and paired rollouts}
+We target decisions 1, 5, or 9 across four layouts per calibration task. If the full planner succeeds earlier, we use the observation before its final chunk. This occurs once, at decision 8. Calibration covers cabinet-to-counter transfer, drawer closing, stove shutoff, coffee button pressing, and single-door opening. Each held-out task covers five kitchen layouts with ten starts each. We resample initially solved states and verify the initial simulator state across schedules by matching fingerprints. We replay the first chunks from the same MuJoCo snapshot and record the end-effector site after each command. The horizon is 600 commands for both mug tasks and microwave transfer, and 500 for cabinet transfer, stove activation, and faucet activation.
+
+The RoboCasa planner uses proposal seeds 195--198. Future draws add offsets 0--2 to the proposal seed. Value draws use offsets 0--4, repeated for each future. We preserve this seed assignment across schedules.
+
+For ALOHA, we take one observation per demonstration at 25\%, 50\%, or 75\% of the available chunk starts. We reserve four demonstrations per instruction for calibration. Evaluation covers 11 shirt folds, 41 candy-to-bowl and 41 candy-to-bag examples, and 36 examples for each of two objects placed on a plate.
+
+
+
+
+For paired intervals, we resample the 50 starts within each task with replacement and retain all schedules for each sampled start. We report the 2.5th and 97.5th percentiles over 20,000 resamples. The success differences for Future-only and Value-only relative to the full schedule have intervals of $[-3.0,3.0]$ and $[-4.7,0.7]$ percentage points. ALOHA uses paired scene resampling.
+
+\paragraph{Per-draw measurements.}
+On a 100-call trace we measure cosine similarity and norm ratio relative to the initial velocity. We divide the RMS change between adjacent velocities by the noise-level spacing. Output error is the relative $\ell_2$ distance to the 50-call latent at the native floor. The diagnostic two-call grid uses both endpoints.

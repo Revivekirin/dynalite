@@ -1,45 +1,33 @@
 \section{Introduction}
-A kitchen robot choosing how to place a mug can spend another denoiser call in two places. It can refine its prediction of where the mug will end up, or it can refine its estimate of how good that predicted outcome is. Both calls consume time before the arm moves. Only the action that wins the comparison will be executed. The relevant question is how much each call changes that decision.
+A robot can spend longer choosing a motion than executing it. A planner that predicts several futures for each candidate action pays for those predictions, and for scoring them, at every decision.
 
-Cosmos Policy makes this question experimentally accessible. It represents actions, future observations, and values within a video diffusion model and supports planning by sampling and evaluating action proposals \citep{kim2026cosmos}. Our starting question was whether a planner needs a fully denoised future to choose a useful action. Profiling suggested a second intervention. With four finalists on recorded ALOHA inputs, value scoring took 1.8 times as long as future prediction on the slowest GPU (ratio of medians). Shortening only the forecast would leave the larger of these two costs intact.
+Vision-language-action models (VLAs) such as OpenVLA and $\pi_0$ map observations and language instructions to robot actions \citep{kim2025openvla,black2025pi}. Recent world-action models (WAMs) also learn to predict how the scene will change as the robot acts. GR00T~2, for example, jointly predicts robot actions and future video \citep{nvidia2026gr00t2}.
 
-\begin{figure}[t]
-\centering
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig01a-reranking-speedup}
-\caption{Planning speedup}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig01b-reference-gap}
-\caption{Reference score gap}
-\end{subfigure}
-\caption{Reranking on 165 ALOHA scenes. Speedup is relative to Naive. Bars show 95\% bootstrap intervals for the mean gap to the reference-best score.}
-\label{fig:cost}
-\end{figure}
-
-Does more reranking buy a better decision? Figure~\ref{fig:cost} compares immediate selection, reranking four finalists, and fully scoring all eight proposals (Full). We average two independent Full scores for each proposal and measure how far the selected proposal falls below the best of the eight on that scale. Immediate selection is the fastest and Full the slowest, yet their mean gaps are similar. The reference here is the model's own assessment of the eight proposals.
+Cosmos Policy uses predicted futures to rank candidate action sequences, or chunks \citep{kim2026cosmos}. On two challenging ALOHA tasks, \citet{kim2026cosmos} report a mean score of 59.5 for direct execution and 72.0 for planning with a world model and value function refined on rollout data. Generating two seconds of actions directly takes 0.95\,s on one H100. Choosing among eight proposals takes 4.90\,s with one H100 per proposal (Figure~\ref{fig:motivation}a).
 
 \begin{figure}[t]
 \centering
-\begin{subfigure}[t]{.49\linewidth}
+\begin{subfigure}[t]{.435\linewidth}
 \centering
-\includegraphics[width=\linewidth]{fig02a-rank-change}
-\caption{Across scenes}
+\includegraphics[width=\linewidth]{intro-aloha-tradeoff}
+\caption{ALOHA, published}\label{fig:motivation-tradeoff}
 \end{subfigure}\hfill
-\begin{subfigure}[t]{.49\linewidth}
+\begin{subfigure}[t]{.555\linewidth}
 \centering
-\includegraphics[width=\linewidth]{fig02b-rank-redraw}
-\caption{One recorded scene}
+\includegraphics[width=\linewidth]{intro-planner-time}
+\caption{Our four-proposal planner}\label{fig:motivation-stages}
 \end{subfigure}
-\caption{Rank changes under two Full score draws for the same eight proposals. The dashed line marks the median. Colored traces identify the two winners in a scene with median rank change.}
-\label{fig:ranks}
+\caption{Planning takes longer than the motion it selects. (a) Scores and latency from \citet[Fig.~7 and Appendix~A.4.2]{kim2026cosmos}. (b) Median stage times and total latency on four H200s. Dashed lines mark the duration of one action chunk.}
+\label{fig:motivation}
 \end{figure}
 
-Even the model's preference is a moving target. Holding the eight actions fixed, two independent Full draws selected the same winner on only 76 of 165 scenes (Figure~\ref{fig:ranks}). Counting every change of candidate identity as a failure would penalize a planner for choosing an almost identical motion. Treating every small score gap as harmless would overlook motions with different physical consequences. We therefore compare wrist paths decision by decision and separately measure task completion in closed loop.
+The same timing constraint arises with fewer proposals. Our four-proposal planner takes 2.96\,s to select 2\,s of motion on ALOHA and 2.80\,s to select 0.8\,s of motion in RoboCasa (Figure~\ref{fig:motivation}b). With synchronous execution, the robot waits for each new decision before moving again. Reducing planning latency therefore shortens every control cycle.
+
+Where does the planner spend this time? Four proposals give rise to twelve predicted futures and sixty value estimates. In RoboCasa, value scoring alone accounts for 168 of 224 denoiser calls and takes 1.68\,s, more than twice the duration of the selected motion. Each stage offers a different opportunity to save computation. Shortening action generation changes the motions available to the planner. Shortening prediction or scoring can leave every candidate intact yet change which one the robot executes.
 
 \paragraph{Goal and hypotheses.}
-Our goal is to reduce the time from observation to a selected action in a fixed, pretrained planner. We test two hypotheses. First, at the same denoiser budget, retaining future prediction depth and shortening value scoring will preserve the reference wrist path more often than the reverse allocation. Second, schedules that preserve wrist paths in replay will also preserve task success when the policy replans after acting.
+With the number of proposals, futures, and scores fixed, how much can we reduce latency and how does this affect task success? We expect the largest latency savings from shortening value scoring. We also expect this change to perturb the selected motion less than shortening future prediction. Each value draw contributes one of fifteen scores per action, whereas a single future conditions five scores.
 
-We adapt the schedule search of \citet{fan2026cliffstop} to the action that wins reranking. ALOHA recordings let us compare the motions chosen under different allocations of the same budget. Paired RoboCasa rollouts let us ask whether those differences change which starting states a policy solves. Both platforms favor spending the calls on future prediction when the objective is to preserve motion. On RoboCasa, that ordering alone does not predict task success.
+We search offline for both the number and placement of denoising calls. We measure how far a replayed motion deviates from its reference, using the full planner's own variability as a tolerance. This lets us compare schedules across stages without equating an error in a predicted image with an error in a scalar score. We evaluate task success on 300 matched RoboCasa starts and bimanual motion on 165 recorded ALOHA scenes.
+
+Two schedules reach the same $1.81\times$ speedup in RoboCasa. Even among the 248 starts on which both initial paths stay within 1\,mm of the reference on average, the two schedules differ in success on 25. We isolate the role of ranking by comparing the full planner with Value-only, which shortens just the scoring stage. We intervene at the first disagreement to test whether a single choice changes the outcome.

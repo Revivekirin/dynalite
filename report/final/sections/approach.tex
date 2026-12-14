@@ -1,32 +1,45 @@
 \section{Approach}
-\subsection{Reranking a fixed set of proposals}
-At each observation, four GPUs each sample two action chunks and screen each with one predicted future and its value. The higher-scoring action on each GPU advances, giving four finalists. We hold this local screen fixed across schedules. Figure~\ref{fig:method} follows one decision from screening through schedule selection.
+\subsection{Best-of-$N$ planning}
+The planner generates $N$ action chunks and executes the one with the highest estimated value. Fewer action calls can change the trajectory attached to each proposal index. Fewer future or value calls can change which index wins while leaving all proposals intact.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig03-replay-schedule-search}
-\caption{CliffStop replay for Cosmos reranking on RoboCasa. With finalists and noise fixed, we vary the number and placement of future and value calls. Naive's gripper-path variation sets the tolerance on 70 calibration decisions. We measure success separately on 500 matched starts across ten tasks.}
+\includegraphics[width=\textwidth]{fig01-stagewise-schedule}
+\caption{Motion-guided schedule search in RoboCasa. (a) One checkpoint generates action proposals, predicts their outcomes, and scores them. (b) Paired replay measures path deviations relative to the full planner's variability. (c) The selected schedules remain fixed during deployment. Call placements are schematic.}
 \label{fig:method}
 \end{figure*}
 
-For each finalist, the unshortened planner (\emph{Naive}) samples three futures and draws three values per future, reusing the first future and its value from screening. It combines the nine values with the planner's majority-mean rule and executes the action with the highest aggregate score. Replay fixes the proposals, finalists and sample counts. We share value noise across candidates and pair the noise draws across schedules. A shorter schedule can change which finalist wins only through its effect on reranking.
+We use the released Cosmos Policy checkpoints \citep{kim2026cosmos} based on Cosmos-Predict2-2B \citep{nvidia2025predict2}, with Wan2.1 visual tokens and T5-XXL instruction embeddings \citep{wan2025video,raffel2020t5}. In RoboCasa, one checkpoint performs all three stages (Figure~\ref{fig:method}a). Each call denoises the full latent sequence. We read the slots for the current target and pass the generated action to future prediction. The value stage conditions on the observation, action, and predicted future.
 
-\paragraph{Where can the planner save calls?}
-Naive generates its three futures with one, three and five denoiser calls, respectively. For each future it scores two draws with one call apiece and a third draw with three calls. \emph{Future-only} changes the number and placement of calls for the second and third futures. \emph{Value-only} changes the calls for the third value draw of each future, keeping every predicted future intact. \emph{Joint} searches over both choices.
+For each proposal, we draw three futures at the same horizon and five scalar values per future. The planner averages the values above 0.05 if at least eight of the fifteen exceed this threshold. Otherwise, the score is zero. It selects the highest score, breaking ties by proposal order. We hold this aggregation rule, all sample counts, and model weights fixed.
 
-This design gives a direct comparison at equal cost. Reducing the two longer futures to one call each saves six calls per finalist. Keeping the futures intact and reducing each three-call value draw to one saves the same six calls. The former changes what the planner scores. The latter changes how closely it estimates a score for the same predicted outcome.
+\subsection{Which calls can be removed?}
+We count one forward evaluation of the denoiser as one call. A draw starts at the highest noise level of its reference grid. We keep that level and select a subset of the remaining levels. The deterministic 2AB sampler integrates between retained levels and returns the clean estimate at the last one \citep{karras2022edm,zhang2023res}. A single retained call therefore returns the first clean estimate. Two schedules with the same number of calls can evaluate the denoiser at different noise levels.
 
-\subsection{Selecting a schedule by its winning action}
-We adapt CliffStop's reference-variation criterion to the winner of reranking. For observation $o$, let $P_o(s)$ be the end-effector path of the proposal selected under schedule $s$. Its deviation from Naive, $d_o(s)$, is the mean Euclidean distance in millimeters between corresponding 3D positions along $P_o(s)$ and $P_o(\mathrm{Naive})$. We average over time for the RoboCasa gripper and over time and both wrists for ALOHA. Two schedules that choose different proposals can still produce nearly identical paths.
-
-\paragraph{What counts as a different motion?}
-We estimate a tolerance $\tau_o$ for each observation. We rerank the finalists four times with fresh noise at reference depth and average the four wrist-path distances from Naive. We also rerank with a finer solver grid using the original noise. The larger of the redraw average and the finer-grid distance is $\tau_o$. This gives more latitude in scenes where the reference choice itself varies.
-
-\paragraph{Which schedule is deployed?}
-For each call budget, we search over denoising depths and noise-level placements. On a calibration set $\mathcal C$, we retain the schedule with the smallest fraction of decisions outside tolerance,
+A schedule $s$ specifies a grid $s_A$ for action generation, $s_{F,j}$ for future $j$, and $s_{V,jk}$ for value draw $k$ under that future. The same schedule applies to all proposals. The call budget per proposal is
 \begin{equation}
- E_{\mathcal C}(s) =
+ b(s) = |s_A| + \sum_{j=1}^{3}|s_{F,j}|
+               + \sum_{j=1}^{3}\sum_{k=1}^{5}|s_{V,jk}|.
+\end{equation}
+Under the full schedule, the three future draws use $(1,3,5)$ calls. The five value draws for each future use $(1,1,3,4,5)$ calls. With five action calls in RoboCasa, each proposal costs $5+9+3\cdot14=56$ calls. At $N=4$, this gives 224 calls across four parallel workers. ALOHA uses ten action calls per proposal for a total of 244.
+
+\subsection{Motion-guided offline calibration}
+\paragraph{Paired replay.}
+We pair each replay with a full-schedule run at the same observation, matching noise by proposal and draw index \citep{glasserman1992crn}. Action-only compares each proposal with its counterpart before ranking. Any search involving Future or Value compares the two winning motions, even when different proposals win. Thus, changing a predicted future or a score incurs no motion penalty if the executed chunk stays the same. For each pair $o$, we measure $d_o(s)$ as the mean Euclidean distance between corresponding gripper positions over the chunk. On ALOHA we average over both wrists.
+
+\paragraph{Reference variability.}
+We adapt CliffStop's replay tolerance and stopping rule \citep{fan2026cliffstop} to these two comparisons. For each example $o$, we measure the mean deviation across noise redraws and the deviation after refining the grid at the original noise. The larger distance sets the tolerance $\tau_o$. For proposals, we vary action generation. For winners, we keep the full proposals fixed and vary prediction and scoring. We compute these tolerances once, before search.
+
+\paragraph{Search over stages.}
+In RoboCasa we search each stage, each pair, and all three stages together. Unsearched stages retain their full grids. Each draw's grid can vary independently. The joint space contains $2^{37}$ schedules, but most share intermediate predictions. Given a generated action, we compute each future variant once and cache the value estimates conditioned on it. We then recombine these scores to evaluate candidate schedules without further model calls (Appendix~\ref{app:schedules}).
+
+\input{sections/robocasa_table}
+
+\paragraph{Budget selection.}
+Each observation contributes $N$ proposal pairs to the calibration set $\mathcal C$ for Action-only and one winner pair otherwise. At budget $B$ per proposal, the minimum fraction above tolerance is
+\begin{equation}
+ p_B = \min_{s:\,b(s)=B}
  \frac{1}{|\mathcal C|}\sum_{o\in\mathcal C}
  \mathbf{1}\!\left[d_o(s)>\tau_o\right].
 \end{equation}
-We select the cheapest budget at which this fraction is at most 10\% and four further calls (one per finalist) reduce it by at most five percentage points. If no shorter schedule qualifies, we use Naive. Selection happens once offline. At deployment the planner runs the chosen schedule directly, with fresh proposals and no reference reruns. Appendix~\ref{app:schedules} specifies the search grid and call counts.
+We break ties by mean deviation. We select the smallest $B$ satisfying $p_B\leq\alpha$ and $p_B-p_{B+1}\leq\delta$, with $\alpha=0.10$ and $\delta=0.05$ (Figure~\ref{fig:method}b). For 20 winning motions, at most two may exceed tolerance, and adding one call per proposal may remove at most one exceedance. For near ties in cached scores we use the worst plausible deviation at $B$ and the best at $B+1$ (Appendix~\ref{app:schedules}). If no budget qualifies, we retain the full grid. We verify the chosen schedules with the native scorer and keep them fixed throughout evaluation.

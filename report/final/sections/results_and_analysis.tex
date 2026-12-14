@@ -1,94 +1,165 @@
-\section{Results and Analysis}
-\subsection{Where does a shorter schedule change motion?}
-At 160 calls on ALOHA, future-only and value-only deliver almost the same planning speedup (Figure~\ref{fig:aloha-speedup}). The difference lies in which actions they select (Table~\ref{tab:aloha}). Of the 44 scenes in which future-only changes the winner, 17 still produce a wrist path within the reference planner's own variation. The other 27 fall outside tolerance. Value-only crosses that threshold in just two scenes. Counting changes in candidate identity alone would obscure this difference in motion.
-
-\paragraph{The selected joint schedule missed its calibration target.}
-At 144 calls, two of 20 calibration scenes exceeded tolerance, just meeting the 10\% target. On the 165 evaluation scenes the rate rose to 14.5\% (95\% bootstrap interval 9.7--20.0\%). Adding four calls gave no improvement there either. Both curves are flat at this budget, but 20 calibration scenes gave the search only five percentage points of resolution at the boundary (Figure~\ref{fig:aloha-budget}). The 156-call schedule retains more future computation and exceeds tolerance in just one evaluation scene. We identified it after inspecting that curve, so its apparent advantage requires an independent test.
-
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
+\includegraphics[width=\linewidth]{fig03-robocasa-legend}\par
 \begin{subfigure}[t]{.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{fig04a-aloha-speedup}
-\caption{Speedup vs. fidelity}\label{fig:aloha-speedup}
+\includegraphics[width=\linewidth]{fig03a-robocasa-allocation}
+\caption{Calls by stage}\label{fig:rc-allocation}
 \end{subfigure}\hfill
 \begin{subfigure}[t]{.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{fig04b-aloha-budget}
-\caption{Budget sweep}\label{fig:aloha-budget}
+\includegraphics[width=\linewidth]{fig03b-robocasa-success}
+\caption{Speed and success}\label{fig:rc-speedup}
 \end{subfigure}
-\caption{ALOHA wrist-path exceedance. F and V denote future-only and value-only. The dotted line marks the 10\% cutoff. The square and diamond mark 144 and 156 calls on the evaluation curve.}
-\label{fig:aloha}
+\caption{RoboCasa schedules. Bars split calls into Action, Future, and Value. The dashed line marks the full planner's success rate.}
+\label{fig:rc-schedules}
 \end{figure}
 
-\paragraph{Where the speedup comes from.}
-Across ten profiled scenes, value scoring on the slowest GPU ran $1.69\times$ faster after shortening. Action generation and future prediction took essentially the same time. These shared costs explain why the end-to-end gain is $1.13\times$ even though the scoring stage itself speeds up considerably.
+\section{Results and Analysis}
+\subsection{Closed-loop planning in RoboCasa}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.56\linewidth]{robocasa-edm-legend}\par
+\begin{subfigure}[t]{.24\linewidth}
+\centering
+\includegraphics[width=\linewidth]{robocasa-edm-direction}
+\caption{Velocity direction}\label{fig:edm-direction}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.24\linewidth}
+\centering
+\includegraphics[width=\linewidth]{robocasa-edm-magnitude}
+\caption{Velocity magnitude}\label{fig:edm-magnitude}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.24\linewidth}
+\centering
+\includegraphics[width=\linewidth]{robocasa-edm-variation}
+\caption{Local variation}\label{fig:edm-variation}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.24\linewidth}
+\centering
+\includegraphics[width=\linewidth]{robocasa-edm-error}
+\caption{Latent error}\label{fig:edm-error}
+\end{subfigure}
+\caption{RoboCasa denoising dynamics. Curves show medians and interquartile ranges over 20 paired draws per stage. Vertical lines mark the planner's noise floor ($\sigma=4$). Panel (d) uses the native noise range and a 50-call reference.}
+\label{fig:edm-dynamics}
+\end{figure*}
+
+\paragraph{Savings at fixed sample counts.}
+Value-only allocates 17 calls to the 15 value draws per proposal. It gives every draw one call and adds a second call to two draws. This removes 100 of 168 scoring calls across four proposals while retaining all sixty scores (Table~\ref{tab:robot}). Median scoring time falls from 1.68 to 0.71\,s. The 0.97\,s saving is three times the cost of generating all four proposals (0.32\,s).
+
+At $1.53\times$, Value-only gives the largest single-stage speedup, followed by Future-only ($1.09\times$) and Action-only ($1.04\times$).
+
+\paragraph{Motion fidelity and task success.}
+Value-only retains the full planner's initial winner on 243 of 300 starts, compared with 226 for Future-only. The mean gripper-path gap is 0.20\,mm for Value-only and 0.29\,mm for Future-only. The paired difference is $-0.09$\,mm (95\% interval $[-0.16,-0.01]$).
+
+Both schedules execute identical commands to the full planner whenever they retain its winner. Value-only switches less often and has a slightly smaller mean gap when it does switch (1.04 versus 1.16\,mm).
+
+The smaller initial gap does not translate into higher task success (Figure~\ref{fig:rc-schedules}). Future-only and the full planner each succeed on 143 starts, but ten gains offset ten losses. Value-only succeeds on 137 starts, a difference of $-2.0$ percentage points from the full planner (95\% interval $[-4.7,0.7]$). The largest deficit is in mug placement, where successes fall from 18 to 10. Microwave transfers rise from 18 to 21 (Table~\ref{tab:rc-paired-outcomes}).
+
+\paragraph{Allocating a fixed budget.}
+The two fastest schedules use 96 calls each (Figure~\ref{fig:rc-schedules}). Both reduce median latency from 2.80 to 1.55\,s, still longer than the 0.8\,s chunk. The three-stage planner succeeds on 140 of 300 starts versus 143 for the full planner. It gains 14 successes and loses 17, a difference of $-1.0$ percentage point (95\% interval $[-4.7,2.7]$).
+
+Future + Value retains all 20 action calls. The three-stage schedule reallocates eight of them to prediction and scoring, four to each. The mean initial gap rises from 0.40 to 0.46\,mm (Figure~\ref{fig:gap-cdf-robocasa}). Among the 248 starts where both schedules stay within 1\,mm of the reference on average, their outcomes differ on 25. Across all 300 starts, the three-stage planner succeeds alone on 15 and Future + Value alone on 14 ($+0.3$ percentage points, 95\% interval $[-3.3,4.0]$).
+
+\paragraph{Does placement matter at fixed call counts?}
+We hold the number of calls in every draw of the three-stage schedule fixed and vary only their positions. Of 72 placements, just one keeps the number of calibration exceedances at or below two. Even spacing on the original grids gives four exceedances (Table~\ref{tab:offline-selection}). For Future + Value, both the selected and evenly spaced grids meet the limit.
+
+\subsection{Numerical sensitivity of individual draws}
+
+\paragraph{Denoising dynamics.}
+On each of 20 calibration observations, we trace one draw per stage with fixed inputs and initial noise. We compute the EDM velocity $v=(x_\sigma-\hat{x}_0)/\sigma$ on the latent slots for that stage. At the last sampled level above the planner's noise floor of $\sigma=4$, the median cosine similarity to the initial velocity exceeds 0.9999 in all three stages, and each median norm ratio lies within 0.001 of one (Figure~\ref{fig:edm-dynamics}a--b). The curves separate most clearly below the deployed range. Panel~(c) shows the root-mean-square velocity change per unit of noise level.
+
+\paragraph{Error within a draw.}
+We compare the final latent on each coarse grid with a 50-call reference over the same noise range (Figure~\ref{fig:edm-error}). At one call, the median relative error is 1.37\% for Value, 3.69\% for Future, and 3.67\% for Action. A second call lowers these errors to 0.57\%, 1.10\%, and 1.06\%, respectively. Additional calls give smaller changes in the medians.
+
+Each error is relative to a different latent representation. A change in action generation can move the gripper even when the same proposal wins. A change in scoring reaches the gripper only through the ranking. We next examine how often this happens along a rollout.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{.322\linewidth}
+\centering
+\includegraphics[width=\linewidth]{rc-first-divergence}
+\caption{First disagreement}\label{fig:first-divergence}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.322\linewidth}
+\centering
+\includegraphics[width=\linewidth]{rc-margin-flips}
+\caption{Score margin and choice}\label{fig:margin-flips}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.322\linewidth}
+\centering
+\includegraphics[width=\linewidth]{rc-mug-swap}
+\caption{One action replacement}\label{fig:mug-swap}
+\end{subfigure}
+\caption{RoboCasa rollouts. (a) Cumulative disagreement with the full planner. (b) Disagreement by Value-only margin quartile, lowest first. (c) Final horizontal offset for eight mug placements lost under Value-only, before and after one replacement. The dashed line marks the 40\,mm tolerance.}
+\label{fig:fork}
+\end{figure*}
+
+\subsection{When does a different choice matter?}
+\label{sec:fork}
+Future-only, Value-only and Future + Value preserve the action generator. Each ranks the same four proposals as the full planner until their choices first differ. We stop comparing rankings at that decision, since subsequent observations can differ.
+
+\paragraph{Agreement over time.}
+Value-only first disagrees with the full planner at the initial decision on 57 starts, compared with 74 for Future-only. By decision ten, both have diverged on exactly 235 starts. Future + Value diverges on 113 starts at the first decision and 268 by the tenth. By termination, the counts reach 287, 284, and 292, respectively (Figure~\ref{fig:first-divergence}).
+
+The microwave task illustrates why initial agreement can be misleading. On all 50 starts, Value-only and the full planner initially assign zero to every proposal. The tie rule selects the first proposal in both runs, giving perfect agreement even though neither ranking distinguishes the actions. The two planners later diverge on 49 of those starts.
+
+\paragraph{Close rankings.}
+We measure the margin between the two highest Value-only scores. Among 1,545 paired decisions with a positive winning score, the winner differs from the full planner on 151 of 387 decisions in the lowest margin quartile (39\%) and 4 of 386 in the highest (1\%, Figure~\ref{fig:margin-flips}). This contrast persists when we compute quartiles separately within each task (Appendix~\ref{app:fork}).
+
+\paragraph{Replacing a single action chunk.}
+Of the 18 starts where Value-only and the full planner differ in success, 13 begin with identical commands. These include eight of the twelve losses and five of the six gains. Can changing one choice alter the outcome?
+
+We intervene on all 13 discordant starts from the first three tasks (mug placement, microwave transfer, and stove activation). We replay the shared commands, execute the full planner's choice at the first disagreement, then return to Value-only. At each intervention, every value draw exceeds 0.05 under both schedules. The means alone reverse the ranking, with no change in the majority vote.
+
+This single replacement restores all eight lost mug placements (Figure~\ref{fig:mug-swap}). The stove activation still fails. Of the four gains under Value-only, two microwave transfers become failures and the other two gains persist. In six of the eight recovered mug runs, the robot later deviates from the full planner again.
+
+\paragraph{Where mug placement fails.}
+In seven of the eight losses, the first differing chunk ends before the full planner first grasps the mug. The mean path gaps over these chunks range from 0.61 to 2.73\,mm. Value-only still lifts the mug in all seven runs. In two, the mug never reaches the target region. In five, it enters the region but moves out before the gripper withdraws far enough. In the eighth loss, the two planners issue gripper commands of opposite sign during grasping. Under Value-only the fingers never grasp the mug, which rises by at most 5.7\,mm. A rule that spends extra calls only during contact could miss decisions that matter earlier in the approach.
+
+\subsection{Bimanual replay on ALOHA}
+Value-only again gives the largest single-stage speedup, $1.54\times$ (Table~\ref{tab:aloha}). Median scoring time falls from 1.68 to 0.63\,s. Action-only accelerates proposal generation by $2.57\times$, but the full decision by only $1.12\times$.
+
+With Value-only, median decision latency drops from 2.96 to 1.91\,s. Even the 95th percentile (1.985\,s) falls just below the two seconds of motion in one chunk (Appendix~\ref{app:latency}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{gap-cdf-legend}\par
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{gap-cdf-robocasa}
+\caption{RoboCasa}\label{fig:gap-cdf-robocasa}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{gap-cdf-aloha}
+\caption{ALOHA}\label{fig:gap-cdf-aloha}
+\end{subfigure}
+\caption{Cumulative distribution of mean path gaps for 300 initial RoboCasa decisions and 165 recorded ALOHA scenes.}
+\label{fig:gap-distributions}
+\end{figure}
 
 \begin{table*}[t]
 \centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccrrrr@{}}
 \toprule
-Schedule & Calls & Replay above tol. & Success & Rate (\%) & Gain / loss & Speedup \\
+ & \multicolumn{4}{c}{Denoiser calls per decision} & & & \\
+\cmidrule(lr){2-5}
+Schedule & Action & Future & Value & Total & Speedup & Same winner & Mean gap (mm) \\
 \midrule
-Naive & 144 & 0/142 & 303/500 & 60.6 & 0 / 0 & $1.00\times$ \\
-Immediate selection & 56 & 37/142 & 305/500 & 61.0 & 18 / 16 & $2.18\times$ \\
-Future-only & 128 & 12/142 & 306/500 & 61.2 & 13 / 10 & $1.11\times$ \\
-Value-only & 120 & 4/142 & 311/500 & 62.2 & 10 / 2 & $1.17\times$ \\
-Joint & 108 & 9/142 & 306/500 & 61.2 & 15 / 12 & $1.27\times$ \\
+Full schedule & 40 & 36 & 168 & 244 & $1.00\times$ & 165/165 & 0.00 \\
+Action-only & \reducedcalls{action}{8} & 36 & 168 & 212 & $1.12\times$ & 129/165 & 1.06 \\
+Future-only & 40 & \reducedcalls{future}{12} & 168 & 220 & $1.09\times$ & 135/165 & 0.41 \\
+Value-only & 40 & 36 & \reducedcalls{value}{60} & 136 & $1.54\times$ & 137/165 & 0.39 \\
 \bottomrule
-\end{tabular}
-\caption{RoboCasa replay and closed-loop results. Each schedule runs from the same 500 starts across ten tasks. Gains and losses count starts on which the outcome changes relative to Naive. Replay uses 142 separate decisions from the original five tasks.}
-\label{tab:robot}
+\end{tabular*}
+\caption{Single-stage reductions on 165 held-out ALOHA scenes ($N=4$). Gap averages the distance between the selected and reference paths over both wrists and 50 commands. Same winner refers to the proposal index.}
+\label{tab:aloha}
 \end{table*}
 
-\begin{figure}[t]
-\centering
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig05a-robocasa-speedup}
-\caption{Speedup vs. success}\label{fig:robot-speedup}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig05b-robocasa-tasks}
-\caption{Value-only vs. Naive}\label{fig:robot-tasks}
-\end{subfigure}
-\caption{RoboCasa on ten tasks. Labels in (a) give calls per decision. In (b), bars count starts gained (right) or lost (left) by value-only relative to Naive.}
-\label{fig:robot}
-\end{figure}
+\paragraph{Motion across platforms.}
+On ALOHA, the mean wrist gaps are 0.39\,mm for Value-only and 0.41\,mm for Future-only. Their paired difference is $-0.02$\,mm (95\% interval $[-0.21,0.17]$). Both have zero median gap on each platform (Figure~\ref{fig:gap-distributions}). The curves separate more clearly in RoboCasa, where the 90th-percentile gap is 0.85\,mm for Value-only and 1.15\,mm for Future-only. We compare schedules within each platform because they track different end effectors over different horizons.
 
-\subsection{Do the replay results carry over to task success?}
-Across ten tasks, value-only solved 311 of the 500 starts, compared with 303 for Naive, at $1.17\times$ planning speedup (Table~\ref{tab:robot}). It gained ten starts and lost two. Both losses occurred when moving an object from the counter to the microwave, where the same schedule also gained three starts. The other gains came from setting up a mug for coffee and turning on the stove. On seven tasks, the two planners agreed on every outcome (Figure~\ref{fig:robot-tasks}). The paired success difference was $+1.6$ percentage points (95\% bootstrap interval $+0.4$ to $+3.0$ for these ten tasks).
-
-All four cheaper schedules solved more starts than Naive, although all five agreed on the outcome of 447 of the 500 starts. Immediate selection, which executes the winner of the first scoring pass, was the fastest at $2.18\times$. It solved two more starts than Naive, with opposite outcomes on 34 starts. It gained 18 and lost 16. Value-only changed just 12 outcomes. Future-only and joint search each solved 306 starts despite different replay exceedance and planning speeds (Figure~\ref{fig:robot-speedup}). Preserving the reference motion transferred most clearly to preserving previously successful starts. Replay fidelity alone did not determine the ordering by total task success. Table~\ref{tab:task-success} in the appendix gives the per-task counts.
-
-\subsection{Equal-budget ablation}
-The RoboCasa searches selected different budgets for future-only and value-only. Giving both stages the same opportunity to save time isolates the effect of the allocation (Figure~\ref{fig:budget}). On the original five tasks (250 matched starts), both 120-call schedules ran $1.17\times$ faster than Naive. Future-only exceeded wrist tolerance on 24 of 142 recorded decisions and value-only on four. Together with the 160-call ALOHA comparison, this supports the first hypothesis on both platforms.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=.59\linewidth]{fig06-legend}\par
-\vspace{2pt}\nointerlineskip
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig06a-budget-motion}
-\caption{Motion in replay}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig06b-budget-success}
-\caption{RoboCasa rollouts}
-\end{subfigure}
-\caption{Future-only and value-only at matched budgets. The success gap on the original 250 RoboCasa starts is value-only minus future-only, with a paired 95\% interval.}
-\label{fig:budget}
-\end{figure}
-
-The corresponding success difference is less certain. Nine starts succeeded only with value-only, six only with future-only. The resulting $+1.2$ percentage-point difference has a paired 95\% interval from $-1.6$ to $+4.4$. The data support spending the budget on future prediction to preserve the reference motion. They leave the relative success rates of the two allocations unresolved. As a more aggressive control on the same 250 starts, fixed joint at 96 calls gave a $1.40\times$ speedup. It solved 164 starts, gaining eleven and losing seven relative to Naive.
-
-\subsection{Hypothesized causes}
-\paragraph{Why might shortening value scoring change fewer choices?}
-Changing a future changes the input to all three value draws conditioned on it. Shortening the third value draw leaves the future and two of its scores intact. Aggregation could dampen a perturbation to one score while several scores move together when their shared future changes. The equal-budget results are consistent with this explanation. Testing it directly would require measuring how the individual scores respond to the same change in a future.
-
-\paragraph{Why can path fidelity and success disagree?}
-A brief displacement at grasp or release could matter more than a larger one in free space. To probe what average displacement captures, we examined all 15 starts from the original five tasks on which the 96-call fixed joint control and value-only had opposite outcomes. At the first differing decision, the median wrist gap was about 1.27\,mm in both outcome groups (Appendix~\ref{app:diagnostic}). This leaves contact timing and gripper state as possible explanations to test. The replay alone cannot attribute a failure to either.
+Action-only retains the winning index on 129 of 165 scenes, yet its mean wrist gap is 1.06\,mm. The same index can refer to a different generated trajectory. On ALOHA, all three selected schedules coincide with uniform grids at their respective budgets. These runs cannot isolate a benefit from nonuniform placement.

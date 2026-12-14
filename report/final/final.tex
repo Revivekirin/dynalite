@@ -15,8 +15,16 @@
 \usepackage{xcolor}
 \graphicspath{{figure/plots/}}
 \DeclareRobustCommand{\researchtodo}[1]{\textcolor{blue}{[TODO: #1]}}
-\title{Where Can Cosmos Policy Spend Fewer Denoising Calls?\\
-Future Prediction and Value Scoring in Robot Planning}
+% Stage colors match the method and allocation figures.
+\definecolor{actionshade}{HTML}{DCE8F2}
+\definecolor{futureshade}{HTML}{D9EEE9}
+\definecolor{valueshade}{HTML}{F6E5DA}
+\newcommand{\reducedcalls}[2]{%
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{#1shade}{\makebox[2.25em]{\rule[-.16em]{0pt}{.98em}#2}}%
+  \endgroup}
+\title{Where Can Cosmos Policy Use Fewer Denoising Calls?\\
+Motion-Guided Schedule Search for Robot Planning}
 \author{Jihye Kim \and Jeonghoon Park \\
   Ulsan National Institute of Science and Technology (UNIST) \\
   \texttt{rvqilin26@unist.ac.kr}\qquad\texttt{hoonably@unist.ac.kr}}
@@ -30,9 +38,10 @@ Future Prediction and Value Scoring in Robot Planning}
 \input{sections/results_and_analysis}
 \input{sections/limitations}
 \input{sections/conclusion}
+\clearpage
 \bibliography{references}
 \appendix
 \input{sections/evaluation_protocol}
 \input{sections/latency}
-\input{sections/diagnostics}
+\input{sections/first_disagreement}
 \end{document}

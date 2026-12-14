@@ -1,18 +1,44 @@
-# Report figures
+# Rebuilding the DynaLite report figures
 
-From `report/final/figure`, run `uv run --frozen python plot_figures.py`. For one plot, run `uv run --frozen python plot_figures.py --only robocasa`. Other keys are `method`, `cost`, `ranks`, `aloha`, `budget`, and `disagreement`. Then run `../build.sh` to rebuild the paper.
+Run these commands in `report/final/figure`. The included measurement summaries are sufficient to rebuild the plots and the RoboCasa tables on a CPU. The ACL build uses Tectonic or latexmk.
 
-Each plot has a named drawing function. Style settings are in `configure()`. The script uses Times New Roman if available and Matplotlib’s bundled STIXGeneral on headless Linux. The PDF used by LaTeX and a 350-dpi PNG are written together in `plots/`. Captions live in the corresponding section files.
+```sh
+uv run --locked python render_tables.py
+uv run --locked python plot_figures.py
+../build.sh
+```
 
-Figures 1, 2, 4, 5 and 6 export one file per panel. The introduction and results sections assemble the panels with LaTeX `subfigure` environments and supply their letters and captions. Figure 6 also exports a separate legend above the two panels.
+Use `--only` with a name in the table for one plot. LaTeX supplies the subfigure letters and captions. The main diagram has a separate vector source.
 
-## Main method figure
-Run `uv run --frozen python method_figure.py` to rebuild Fig. 3. The record, replay and selection functions draw the captured scene, the three-future evaluator and the gripper-path calibration example. The script exports `plots/fig03-replay-schedule-search.{svg,pdf,png}`. The SVG embeds the camera image and retains editable text and vector marks. LaTeX includes the PDF in `sections/approach.tex`. After editing the SVG in a vector editor, export it to the same PDF filename and run `../build.sh`. Rerunning the Python script replaces manual edits to those exports.
+| Figure | Plot name | Data in `data/` |
+|---|---|---|
+| 1. Planning cost and task score | `motivation` | `cosmos_policy_aloha.json`, `aloha_best_of_four.json`, `robocasa_evaluation.json` |
+| 2. Shared checkpoint and paired replay | [Figma frame](https://www.figma.com/design/wXWWn1Rfk51PagAsoftYVY?node-id=74-2) | `stagewise-method-spec.json`, `stagewise-method-scene.json` |
+| 3. Call counts, speedup and success | `schedules` | `robocasa_evaluation.json` |
+| 4. Denoising dynamics | `edm` | `robocasa_edm.json` |
+| 5. First divergence and action replacement | `first-divergence` | `first_divergence.json` |
+| 6. Cumulative path gaps | `gap-distributions` | `robocasa_evaluation.json`, `gap_distributions.json` |
+| 7. Calibration budgets | `calibration` | `robocasa_evaluation.json` |
 
-The RoboCasa example is `calibration/TurnOnMicrowave-00/chunk-04` from `robocasa-joint-search-20261210/output` on UAI. The cropped image comes from the recorded secondary camera. `data/method-robocasa.json` stores the finalist IDs, both winners, their first 16 gripper positions in millimeters, the scene tolerance, and the calibration frontier. We restored the recorded simulator state and checked the reconstructed 3D gap against the archived replay. The drawing shows the y–z projection at equal scale in both axes. A1–A8 are the one-based archive IDs. The two success rates come from the matched Naive and selected joint entries in `data/robocasa_paper_data.json`, on separate closed-loop starts.
+Figure 1a pairs the two-task mean scores in [Cosmos Policy, Figure 7](https://openreview.net/pdf/2ed054bb4e6122ecbc757ad979ada03813e0dc2b.pdf#page=10) with the ALOHA inference times in [Appendix A.4.2](https://arxiv.org/html/2601.16163v1#A1.SS4.SSS2). Direct uses one H100. Model-based planning uses eight H100s and a rollout-refined world model and value function. Figure 1b stacks the full-schedule Action, Future and Value medians for both platforms on four H200s. The ALOHA row comes from the official mode in `aloha_best_of_four.json`. The solid end marks and numbers show independently measured median decision times, which can differ slightly from the sums of the stage medians. The dashed lines show the simulated or physical time covered by one complete action chunk, 50 commands at 25 Hz on ALOHA and 16 commands at 20 Hz in RoboCasa. The latter uses the [evaluation horizon](https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/experiments/robot/robocasa/run_robocasa_eval.py#L183) and [environment frequency](https://github.com/moojink/robocasa-cosmos-policy/blob/edd9a328b3ec98050f42d194c1419307a79c4d87/robocasa/environments/kitchen/kitchen.py#L223).
 
-## Data provenance
+Figure 5a compares Full with Future-only, Value-only and the jointly searched Future + Value schedule through the first different winner or termination. Figure 5b uses the same matched prefixes for Value-only, restricted to positive winning scores. Both use all six tasks. Figure 5c shows terminal offsets for the eight lost mug placements in the three-task intervention study.
 
-- `data/intro_data.json` contains the paired 165-scene ALOHA scoring draws and timings from the four-GPU introductory comparison.
-- `data/aloha_paper_data.json` contains ALOHA schedule selection, evaluation, timing and stage profiles, plus the 15 RoboCasa first-disagreement records. Sources on juyu are the completed runs `aloha-joint-search-20261210`, `aloha-followup-20261210`, and `robocasa-disagreement-20261210` under `~/dynalite/runs/`.
-- `data/robocasa_paper_data.json` summarizes 500 fingerprint-matched starts across ten tasks for Naive, immediate selection, and the three selected schedules. Counts use one terminal outcome per start. Latency percentiles pool individual planning decisions within a schedule. UAI sources are `robocasa-joint-search-20261210/output` and `robocasa-extension-priority-20261210/main`; immediate selection comes from `robocasa-immediate-20261211/output` on juyu. The separate 142-decision replay evaluation and the original five-task controls (`ablation_original`, including `robocasa-followup-20261210`) retain their own denominators.
+## Report data
+
+To refresh the tables and plots, put `combined.json`, `evaluation-plans.json` and `summary.json` in one directory. Run the following before rendering. Each rollout root contains `Task-00/mode.json` files. Provide one copy of each matched trace across the roots.
+
+```sh
+uv run --locked python import_panels.py /path/to/panels
+uv run --locked python import_disagreements.py /path/to/panels /path/to/new-rollouts /path/to/original-singles /path/to/original-joint
+```
+
+To reproduce the last two columns of the offline selection table, merge the two servers’ disjoint scene directories into one cache directory, keeping the layout `<scene>/<action-mask>.json`. Run `uv run --locked python placement_control.py /path/to/cache`. The script fixes all per-draw depths, enumerates placements and checks the selected schedule against the optimum before writing `data/placement_control.json`. These statistics use only calibration observations.
+
+Success covers complete rollouts. The gripper gap uses the first 16 commands. Figure 4 uses matched pre-aggregation draws at 20 calibration observations. Velocity traces extend to 0.02 and the numerical error uses the native floor of 4 with a 50-call reference.
+
+## Editing Figure 2
+
+Edit the geometry in `method_figure_figma.js` and equations in `prepare_method_figure.py`. Generate the Figma Plugin API script with `uv run --locked python prepare_method_figure.py > /tmp/dynalite-method.js`. The script reuses four archived image fills in the original Figma document. Rename an existing frame of the same name before rebuilding. Export the updated frame to `plots/fig01-stagewise-schedule.pdf` and update its SVG companion.
+
+The four images show a RoboCasa `TurnSinkSpout` observation and three futures from the same action, camera and horizon. The shared checkpoint and full grids depict the sequential planner. The retained dots illustrate placements. Reported budgets come from measured runs.
